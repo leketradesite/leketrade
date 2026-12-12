@@ -2,87 +2,111 @@
 <title>Leke Fitness</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#07122e">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Leke Fitness">
-<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
-<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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"><link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;800&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-system,system-ui,-apple-system,"Segoe UI",sans-serif;color:#f7f9ff;background:radial-gradient(900px 520px at 85% -10%,rgba(245,197,66,.28),transparent 60%),radial-gradient(800px 600px at -10% 25%,rgba(0,194,255,.22),transparent 60%),radial-gradient(700px 500px at 110% 80%,rgba(255,77,166,.16),transparent 60%),linear-gradient(160deg,#050b24,#07122e 45%,#0a1a42);min-height:100vh}
-main{max-width:760px;margin:auto;padding:28px 18px 56px}
-.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:11px;font-weight:800;color:#f5c542}
-h1{font-size:clamp(38px,9vw,58px);line-height:.98;margin:10px 0 12px;letter-spacing:-.03em}
-h1 .accent{background:linear-gradient(90deg,#f5c542,#ff8a3d,#ff4da6,#00c2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lede{color:#c7d2f2;font-size:17px;line-height:1.55;margin:0 0 8px}
-.card{background:linear-gradient(165deg,rgba(255,255,255,.09),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:22px;margin:16px 0;box-shadow:0 24px 60px rgba(0,0,0,.35);backdrop-filter:blur(14px)}
-.card h2{margin:0 0 10px;font-size:21px;letter-spacing:-.01em}
-button{background:linear-gradient(135deg,#ffe08a,#f5c542 55%,#e8a91c);color:#201503;border:0;border-radius:16px;padding:14px 18px;font-weight:800;font-size:16px;margin:5px 4px 5px 0;cursor:pointer;box-shadow:0 10px 26px rgba(245,197,66,.28)}
-button:active{transform:translateY(1px)}button.alt{background:rgba(255,255,255,.08);color:#eef3ff;border:1px solid rgba(255,255,255,.18);box-shadow:none}
-.big{font-size:46px;font-weight:850;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-li{margin:10px 0;color:#e6ecff}code{word-break:break-all;color:#9fd8ff;font-size:12px}.ok{color:#57e389}.bad{color:#ff8f8f}small{color:#aebadd;line-height:1.5}
-input[type=checkbox]{width:20px;height:20px;accent-color:#f5c542;vertical-align:-4px;margin-right:8px}
-.rainbow{height:5px;border-radius:99px;background:linear-gradient(90deg,#00c2ff,#35e0a1,#f5c542,#ff8a3d,#ff4da6,#8b5cff);margin:18px 0 4px}
-#installSteps{font-size:18px;line-height:1.6;background:rgba(5,11,36,.65);border:1px solid rgba(245,197,66,.55);border-radius:18px;padding:16px}
-</style></head>
-<body><main>
-<p class="eyebrow">SUMMUM X · Leke Fitness</p>
-<h1>Train. Fast.<br><span class="accent">Earn your medal.</span></h1>
-<p class="lede">Fasting timer · daily routine · medals · trust chain. Free. No payment.</p><div class="rainbow"></div>
+:root{--bg:#f6f6f4;--surface:#fff;--surface2:#eeeeea;--ink:#131512;--muted:#686d66;--line:#e2e2dc;--orange:#e8490f;--orangebg:#fff0e9;--teal:#0f766e;--tealbg:#e6f4f1;--navy:#07122e;--gold:#f5c542}
+*{box-sizing:border-box}body{margin:0;font-family:Barlow,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.brand{background:var(--navy);color:#fff;text-align:center;padding:18px 14px 14px}.brand .wm{font-size:42px;font-weight:800;letter-spacing:-.02em;line-height:1}.brand .fit{font-family:"Barlow Condensed";font-size:26px;letter-spacing:.42em;font-weight:700;margin-top:2px}.brand .est{color:var(--gold);font-size:11px;letter-spacing:.34em;font-weight:700;margin-top:5px}
+.rainbow{height:6px;background:linear-gradient(90deg,#ff4d6d,#ffc21c,#22c55e,#1e9bff,#ff7a1a,#9b5cff,#12b5cb)}
+.wrap{max-width:980px;margin:auto;padding:20px 18px 48px}
+.eyebrow{color:var(--orange);font-weight:800;letter-spacing:.16em;font-size:12px;text-transform:uppercase}
+h1{font-family:"Barlow Condensed";font-size:clamp(52px,13vw,92px);line-height:.92;margin:6px 0;text-transform:uppercase}h1 .grey{color:#9aa096}
+.sub{font-size:18px}.sub b{display:block}.sub span{color:var(--muted)}
+.head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.clock{font-family:"Barlow Condensed";font-size:54px;font-weight:700;line-height:1;text-align:right}.clock small{display:block;font-size:13px;letter-spacing:.2em;color:var(--muted)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.pill{background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-weight:600}
+.rule{height:3px;background:var(--ink);margin:14px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}.tab{border:2px solid var(--ink);background:#fff;border-radius:99px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer}.tab.on{background:var(--ink);color:#fff}.dot{color:var(--gold)}
+.upnext{background:var(--ink);color:#fff;border-radius:18px;padding:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}.upnext small{color:#b9beb5;letter-spacing:.18em;font-weight:700}.upnext .t{font-size:24px;font-weight:800}.upnext .when{font-family:"Barlow Condensed";font-size:34px;font-weight:700}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0}
+.big{font-family:"Barlow Condensed";font-size:56px;font-weight:700;line-height:1}.orange{color:var(--orange)}small{color:var(--muted)}
+.bar{height:8px;background:var(--surface2);border-radius:99px;margin:14px 0 6px}.bar i{display:block;height:100%;width:3%;background:var(--orange);border-radius:99px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:680px){.grid{grid-template-columns:1fr}.clock{text-align:left}}
+.badge{display:inline-block;border-radius:99px;padding:5px 12px;font-weight:800;font-size:12px;letter-spacing:.08em}.b-orange{background:var(--orangebg);color:var(--orange);border:1px solid var(--orange)}.b-teal{background:var(--tealbg);color:var(--teal);border:1px solid var(--teal)}
+h2{font-family:"Barlow Condensed";text-transform:uppercase;font-size:32px;margin:4px 0 8px}h3{font-family:"Barlow Condensed";text-transform:uppercase;font-size:26px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin:28px 0 10px}
+ol{padding-left:22px}li{margin:9px 0;font-size:17px}
+button.act{background:var(--orange);color:#fff;border:0;border-radius:99px;padding:13px 20px;font:inherit;font-weight:800;cursor:pointer;margin:4px 4px 4px 0}
+button.alt{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:99px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer;margin:4px 4px 4px 0}
+.timer{font-family:"Barlow Condensed";font-size:64px;font-weight:700;font-variant-numeric:tabular-nums}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--orange);vertical-align:-4px}
+.install{background:var(--navy);color:#fff;border-radius:18px;padding:20px;margin:16px 0}.install button{background:var(--gold);color:#201503;border:0;border-radius:14px;padding:16px 20px;font:inherit;font-weight:800;width:100%;font-size:19px;cursor:pointer}
+code{word-break:break-all;color:var(--teal);font-size:12px}.ok{color:var(--teal);font-weight:700}
+</style></head><body>
+<header class="brand"><div class="wm"><span style="color:#ff4d6d">L</span><span style="color:#ffc21c">e</span><span style="color:#22c55e">k</span><span style="color:#1e9bff">e</span><span style="color:#ff7a1a">T</span><span style="color:#9b5cff">r</span><span style="color:#12b5cb">a</span><span style="color:#ffc21c">d</span><span style="color:#ff4d6d">e</span></div><div class="fit">FITNESS</div><div class="est">EST. CAERPHILLY · SUMMUM X</div></header><div class="rainbow"></div>
+<main class="wrap">
+<div class="eyebrow">Abraham — Daily Workout</div>
+<div class="head"><div><h1 id="h1">Today</h1><p class="sub"><b id="dateline"></b><span id="summary"></span></p>
+<div class="pills"><span class="pill">Flat treadmill</span><span class="pill">25kg dumbbells</span><span class="pill">Bench</span></div></div>
+<div class="clock"><span id="clock">--:--</span><small id="clockday"></small></div></div>
+<div class="rule"></div>
+<nav class="tabs"><button class="tab on" data-tab="workout">Workout</button><button class="tab" data-tab="fasting"><span class="dot">●</span> Fasting medals</button><button class="tab" data-tab="routine"><span class="dot">●</span> My personal routine</button></nav>
 
-<section class="card" id="installCard"><h2>Put Leke Fitness on your phone</h2>
-<button id="installBtn" style="display:block;width:100%;font-size:22px;padding:18px;border-radius:14px">PUT ON MY PHONE</button>
-<p id="installHelp" style="font-size:18px">Tap the gold button. Then tap <b>Add to Home Screen</b>.</p>
-<div id="installSteps" hidden style="font-size:19px;line-height:1.5;background:#07122e;border:2px solid #f5c542;border-radius:14px;padding:14px">
-<b>iPhone:</b> 1️⃣ Tap <b>Share ⬆️</b> (bottom of Safari)<br>2️⃣ Tap <b>Add to Home Screen</b><br>3️⃣ Tap <b>Add</b> — icon appears like Facebook ✅<br><br>
-<b>Android:</b> tap <b>Install app</b>, or menu <b>⋮ → Add to Home screen</b>.</div></section>
-<section class="card" id="gate"><h2>Sign up first</h2>
-<p>30 seconds: name, contact (optional), your goal.</p>
-<p><a href="https://docs.google.com/forms/d/e/1FAIpQLScyCSXl8u6xWX0e402OhLXUCbLkWbd2DZVX8itwuq-bmNrDEg/viewform" target="_blank" rel="noopener"><button type="button" style="font-size:18px;padding:16px">1 · Quick sign up</button></a>
-<button id="unlock" type="button" style="font-size:18px;padding:16px">2 · I signed up — open app</button></p>
-<small>Free prototype. No payment.</small></section>
-<div id="app" hidden><section class="card"><h2>Medals &amp; rank</h2><div class="big" id="rank">No medal yet</div><p id="medals">0 medals · streak 0 days</p><small>Bronze 1 · Silver 7 · Gold 14 · Platinum 30 · Diamond 60 · Grand Master 100 completed days.</small></section>
+<section id="tab-workout">
+<div class="upnext"><div><small>UP NEXT</small><div class="t" id="upTitle"></div></div><div class="when" id="upWhen"></div></div>
+<div class="card"><div class="big">100 kg <span class="orange">→ 78 kg</span></div><small>REPORTED 11 DEC 2026 · 22 KG TO LOSE</small>
+<p>Everything in one place: training, what to eat (photo or no photo), your weight trend, sleep and recovery — one fitness + health team, one plan. You don't need to go elsewhere.</p>
+<div class="bar"><i></i></div><small>100 start · 95 · 90 · 85 · 80 · 78 goal</small>
+<div class="pills"><span class="pill">8-day run to 19 Dec</span><span class="pill">Training</span><span class="pill">What to eat today</span><span class="pill">What's in my kitchen</span><span class="pill">Weight &amp; meal photos</span><span class="pill">Your team &amp; recovery</span><span class="pill">Hourly breaks</span><span class="pill">Fasting medals</span><span class="pill">My personal routine</span></div></div>
+<div class="grid" id="sessions"></div>
+<h3>8-day run to 19 Dec</h3><div class="card"><p>Nightly 30-minute jog + garri &amp; peanuts portion (350–420 kcal estimate). Honest expectation: about 1–2 kg. Tick each night done.</p><label><input type="checkbox"> 30-min jog done</label><br><label><input type="checkbox"> Garri portion kept</label></div>
+<h3>What to eat today</h3><div class="card"><p><b>One meal, late evening.</b> Plate shape: 1½ palms protein · ½ plate veg · 1 fist carbs · measured sauce. About 150–180g protein (estimate).</p></div>
+<h3>Hourly breaks</h3><div class="card"><p>09:00–20:00, 3 minutes: goblet squats · sit-ups · push-ups · walking in place.</p></div>
+<h3>Rules</h3><div class="card"><p>Form first. Stop on sharp pain. First milestone: a full week — 14 sessions.</p><small>General fitness information only; check with a clinician before extended fasts.</small></div>
+</section>
 
-<section class="card"><h2>Fasting</h2><div class="big" id="timer">Not fasting</div><p id="fastInfo">Press start when your fast begins. Milestones 12h · 16h · 20h · 24h, then daily.</p>
-<button id="startFast">I started fast</button><button class="alt" id="endFast">End fast &amp; claim medal</button></section>
+<section id="tab-fasting" hidden>
+<div class="card"><h2>Medals &amp; rank</h2><div class="big" id="rank">No medal yet</div><p id="medals">0 medals</p><small>Bronze 1 · Silver 7 · Gold 14 · Platinum 30 · Diamond 60 · Grand Master 100 completed days.</small></div>
+<div class="card"><h2>Today's fast</h2><div class="timer" id="timer">00:00:00</div><p>Milestones 12h · 16h · 20h · 24h, then daily. Herb-tea fast.</p>
+<button class="act" id="startFast">I started fast</button><button class="alt" id="endFast">End fast &amp; claim medal</button></div>
+<div class="card"><h2>Trust chain</h2><p id="chainStatus" class="ok">Chain empty — log something.</p><ol id="chain"></ol>
+<button class="alt" id="verify">Verify chain</button><button class="alt" id="tamper">Tamper test</button>
+<p><small>Tamper-evident record on this phone. It proves edits, not identity.</small></p></div>
+</section>
 
-<section class="card"><h2>Today's routine</h2><ul id="routine"></ul><button id="doneRoutine">Log routine done</button></section>
+<section id="tab-routine" hidden>
+<div class="card"><h2>My personal routine</h2><p id="routinePct">0% · 0 of 17 parts</p><ol id="routineList" style="list-style:none;padding:0"></ol>
+<button class="act" id="doneRoutine">Log routine done</button></div>
+</section>
 
-<section class="card"><h2>Trust chain</h2><p id="chainStatus" class="ok">Chain empty — log something.</p><ol id="chain"></ol>
-<button class="alt" id="verify">Verify chain</button><button class="alt" id="tamper">Tamper test (edit history)</button>
-<p><small>Prototype honesty: chain lives in this browser tab (localStorage). It proves tamper-evidence, not identity — anyone with the device could rewrite the whole chain. Server anchoring is the next frozen test, not a claim today. General fitness information only; check with a clinician before extended fasts.</small></p></section>
-</div></main><script>
+<section class="install" id="installCard"><h2 style="color:#fff">Put Leke Fitness on your phone</h2>
+<button id="installBtn">PUT ON MY PHONE</button><p id="installHelp">Tap, then <b>Add to Home Screen</b> → <b>Add</b>. Icon like Facebook.</p>
+<p><a href="https://docs.google.com/forms/d/e/1FAIpQLScyCSXl8u6xWX0e402OhLXUCbLkWbd2DZVX8itwuq-bmNrDEg/viewform" target="_blank" rel="noopener" style="color:#f5c542;font-weight:800">Quick sign up (30 seconds)</a> <span style="color:#c7d2f2">· free · no payment</span></p></section>
+</main><script>
 const $=id=>document.getElementById(id);
-const routineItems=["Hourly 3-minute fitness breaks","12:00 session (strength/run by day)","21:00 session","One meal, late evening","Weight / sleep check-in"];
-let chain=JSON.parse(localStorage.getItem("lekeFitnessChain")||"[]");
-let fastStart=+localStorage.getItem("lekeFastStart")||0;
+const now=new Date(),even=now.getDate()%2===0;
+const days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+$("h1").innerHTML=days[now.getDay()]+" <span class='grey'>"+now.getDate()+" "+months[now.getMonth()]+"</span>";
+$("dateline").textContent=days[now.getDay()]+", "+now.getDate()+" "+now.toLocaleString("en-GB",{month:"long"})+" "+now.getFullYear()+" — "+(even?"Even":"Odd")+" day.";
+const strengthB={t:"Strength B — Lower Body + Core",badge:"STRENGTH B",cls:"b-orange",meta:"3 rounds · 10–12 reps · Rest 60–90 seconds · Effort 7/10",steps:["Warm-up: 5 min walk","Goblet squat","Dumbbell Romanian deadlift","Walking lunges","Sit-ups 3×10–15"],foot:"Stop each set with about 2 reps still in you."};
+const strengthA={t:"Strength A — Upper Body + Core",badge:"STRENGTH A",cls:"b-orange",meta:"3 rounds · 10–12 reps · Rest 60–90 seconds · Effort 7/10",steps:["Warm-up: 5 min walk","Dumbbell press","Bent-over row","Shoulder press","Sit-ups 3×10–15"],foot:"Stop each set with about 2 reps still in you."};
+const run={t:"Treadmill Run",badge:"TREADMILL RUN",cls:"b-teal",meta:"25–30 minutes total · Effort 6–7 out of 10",steps:["Warm-up walk 5 min","Run 15–20 min, talk pace","Cool-down walk 5 min"],foot:"Progress: add about 2 minutes a week."};
+const noon=even?strengthB:run,evening=even?run:strengthA;
+$("summary").textContent="Noon: "+noon.t+". Evening: "+evening.t+".";
+const hr=now.getHours(),up=hr<12?{s:noon,w:"Today at noon · 12:00"}:hr<21?{s:evening,w:"Today evening · 21:00"}:{s:noon,w:"Tomorrow noon · 12:00"};
+$("upTitle").textContent=up.s.t;$("upWhen").textContent=up.w;
+$("sessions").innerHTML=[["12:00 NOON",noon],["21:00 EVENING",evening]].map(([when,s])=>`<div class="card"><small>${when}</small> <span class="badge ${s.cls}">${s.badge}</span><h2>${s.t}</h2><p>${s.meta}</p><ol>${s.steps.map(x=>`<li>${x}</li>`).join("")}</ol><small>${s.foot}</small></div>`).join("");
+function tick(){const d=new Date();$("clock").textContent=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");$("clockday").textContent=days[d.getDay()].toUpperCase()}
+tick();setInterval(tick,20000);
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));["workout","fasting","routine"].forEach(t=>$("tab-"+t).hidden=t!==b.dataset.tab);scrollTo({top:0,behavior:"smooth"})});
+const routineItems=["08:46 House song","Herb-tea fast (all day)","09:00 Fitness break","10:00 Fitness break","11:00 Fitness break","12:00 Session","13:00 Fitness break","14:00 Fitness break","15:00 Fitness break","16:00 Fitness break","17:00 Fitness break","18:00 Fitness break","19:00 Fitness break","20:00 Fitness break","21:00 Session","One meal, late evening","Before bed: weight & sleep check"];
+$("routineList").innerHTML=routineItems.map(r=>`<li><label><input type="checkbox" class="rt"> ${r}</label></li>`).join("");
+document.addEventListener("change",e=>{if(e.target.classList.contains("rt")){const n=document.querySelectorAll(".rt:checked").length;$("routinePct").textContent=Math.round(n/17*100)+"% · "+n+" of 17 parts"}});
+let chain=JSON.parse(localStorage.getItem("lekeFitnessChain")||"[]"),fastStart=+localStorage.getItem("lekeFastStart")||0;
 async function hash(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 async function add(type,detail){const prev=chain.length?chain[chain.length-1].hash:"GENESIS";const e={n:chain.length+1,type,detail,at:new Date().toISOString(),prev};e.hash=await hash(JSON.stringify(e));chain.push(e);localStorage.setItem("lekeFitnessChain",JSON.stringify(chain));render()}
 function ranks(d){return d>=100?"Grand Master":d>=60?"Diamond":d>=30?"Platinum":d>=14?"Gold":d>=7?"Silver":d>=1?"Bronze":"No medal yet"}
-function render(){const days=new Set(chain.filter(e=>e.type==="medal").map(e=>e.at.slice(0,10))).size;
-$("rank").textContent=ranks(days);$("medals").textContent=`${days} medal${days===1?"":"s"} · ${chain.length} chained entries`;
-$("chain").innerHTML=chain.map(e=>`<li><b>${e.type}</b> — ${e.detail}<br><small>${e.at}</small><br><code>${e.hash.slice(0,24)}… ← ${String(e.prev).slice(0,24)}…</code></li>`).join("")}
-$("routine").innerHTML=routineItems.map(r=>`<li><label><input type="checkbox"> ${r}</label></li>`).join("");
+function render(){const daysN=new Set(chain.filter(e=>e.type==="medal").map(e=>e.at.slice(0,10))).size;$("rank").textContent=ranks(daysN);$("medals").textContent=daysN+" medals · "+chain.length+" chained entries";$("chain").innerHTML=chain.map(e=>`<li><b>${e.type}</b> — ${e.detail}<br><small>${e.at}</small><br><code>${e.hash.slice(0,24)}…</code></li>`).join("")}
 $("doneRoutine").onclick=()=>add("workout","Daily routine logged done");
 $("startFast").onclick=async()=>{fastStart=Date.now();localStorage.setItem("lekeFastStart",fastStart);await add("fast-start","Fast started "+new Date(fastStart).toLocaleString("en-GB"))};
-$("endFast").onclick=async()=>{if(!fastStart)return alert("Start a fast first");const h=((Date.now()-fastStart)/36e5).toFixed(1);await add("medal",`Fast completed ${h}h — medal earned`);fastStart=0;localStorage.removeItem("lekeFastStart");alert("Medal earned. Rank: "+$("rank").textContent)};
+$("endFast").onclick=async()=>{if(!fastStart)return alert("Start a fast first");const h=((Date.now()-fastStart)/36e5).toFixed(1);await add("medal","Fast completed "+h+"h — medal earned");fastStart=0;localStorage.removeItem("lekeFastStart");alert("Medal earned. Rank: "+$("rank").textContent)};
 async function verify(){let prev="GENESIS";for(const e of chain){const{hash:h,...rest}=e;if(e.prev!==prev||await hash(JSON.stringify(rest))!==h)return false;prev=h}return true}
-$("verify").onclick=async()=>{const ok=await verify();$("chainStatus").textContent=ok?"✅ Chain verified — nothing edited.":"❌ Chain BROKEN — history was edited.";$("chainStatus").className=ok?"ok":"bad"};
+$("verify").onclick=async()=>{const ok=await verify();$("chainStatus").textContent=ok?"Chain verified — nothing edited.":"Chain BROKEN — history was edited."};
 $("tamper").onclick=async()=>{if(!chain.length)return alert("Log something first");chain[0].detail+=" (edited)";localStorage.setItem("lekeFitnessChain",JSON.stringify(chain));render();$("verify").click()};
-setInterval(()=>{if(!fastStart){$("timer").textContent="Not fasting";return}const s=Math.floor((Date.now()-fastStart)/1e3);$("timer").textContent=`${String(Math.floor(s/3600)).padStart(2,"0")}:${String(Math.floor(s/60)%60).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`},1000);
+setInterval(()=>{if(!fastStart){$("timer").textContent="00:00:00";return}const s=Math.floor((Date.now()-fastStart)/1e3);$("timer").textContent=[s/3600,s/60%60,s%60].map(v=>String(Math.floor(v)).padStart(2,"0")).join(":")},1000);
 render();
-const gate=$("gate"),app=$("app");
 const installedApp=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true||new URLSearchParams(location.search).has("installed");
-function unlocked(){gate.hidden=true;app.hidden=false;const ic=$("installCard");if(ic)ic.hidden=true}
-if(installedApp){localStorage.setItem("lekeFitnessSignup","1");unlocked()}
-else if(localStorage.getItem("lekeFitnessSignup")==="1")unlocked();
-$("unlock").onclick=()=>{localStorage.setItem("lekeFitnessSignup","1");unlocked()};
-let deferred=null;const ib=$("installBtn"),ih=$("installHelp"),steps=$("installSteps");
-const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=installedApp;
-if(standalone){ib.textContent="✅ ON YOUR PHONE";ih.textContent="You opened it from your home screen. Nothing else to do."}
-addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});
-ib.onclick=async()=>{
- if(standalone){ih.textContent="✅ Already on your phone.";return}
- if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;return}
- steps.hidden=false;steps.scrollIntoView({behavior:"smooth",block:"center"});
- ih.innerHTML=isIOS?"👇 Now tap <b>Share ⬆️</b> at the bottom of Safari, then <b>Add to Home Screen</b> → <b>Add</b>.":"👇 Follow the steps below.";
- if(isIOS&&navigator.share){try{await navigator.share({title:"Leke Fitness",url:location.href})}catch(e){}}
-};
+if(installedApp)$("installCard").hidden=true;
+let deferred=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});
+$("installBtn").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;return}$("installHelp").innerHTML="iPhone: tap <b>Share</b> at the bottom of Safari → <b>Add to Home Screen</b> → <b>Add</b>.<br>Android: menu <b>⋮ → Install app</b>.";if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&navigator.share){try{await navigator.share({title:"Leke Fitness",url:location.href})}catch(e){}}};
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script></body></html>
