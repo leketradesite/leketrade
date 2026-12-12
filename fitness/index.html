@@ -144,11 +144,12 @@ body[data-house=fitness] .ver{background:rgba(233,255,240,.94);color:#0a2e1a}
 #view-fitness .mealitem button{color:#14532d}
 #view-fitness code{color:#14532d}
 
-/* v25 Kemi enrichment only (Abraham approved preview v4, 12 Dec): same icons/layout, saturated/gloss/contrast, plain top LekeTrade */
+/* v26 Kemi/Maya (Abraham 12 Dec): white rim removed, colours maintained, same icons/layout/enrichment */
 #view-hub h1{background:none;box-shadow:none;border:0}
-.house{filter:saturate(1.28) contrast(1.06);border:1px solid rgba(255,255,255,.75);border-radius:26px;box-shadow:0 18px 34px rgba(0,0,0,.38),inset 0 2px 0 rgba(255,255,255,.75),inset 0 -14px 24px rgba(0,0,0,.20)}
-.house:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(160deg,rgba(255,255,255,.38),rgba(255,255,255,.06) 42%,transparent 60%);pointer-events:none}
-.house .ic{background:rgba(7,18,46,.28);border:1px solid rgba(255,255,255,.65);border-radius:18px;box-shadow:0 8px 18px rgba(0,0,0,.28),inset 0 2px 0 rgba(255,255,255,.55);filter:saturate(1.2)}
+.house{filter:saturate(1.28) contrast(1.06);border:0;border-radius:26px;box-shadow:0 18px 34px rgba(0,0,0,.38),inset 0 -14px 24px rgba(0,0,0,.20)}
+.house:hover,.house:focus-visible{box-shadow:0 20px 38px rgba(0,0,0,.32),inset 0 -14px 24px rgba(0,0,0,.20)}
+.house:before{content:none}
+.house .ic{background:rgba(7,18,46,.28);border:0;border-radius:18px;box-shadow:0 8px 18px rgba(0,0,0,.28);filter:saturate(1.2)}
 .house b,.house span{position:relative;text-shadow:0 1px 2px rgba(0,0,0,.18)}
 a.house[href="#fitness"]{filter:saturate(1.15) contrast(1.05)}
 </style></head><body>
@@ -246,7 +247,7 @@ a.house[href="#fitness"]{filter:saturate(1.15) contrast(1.05)}
 <p><b>No “Add to Home Screen” in the list?</b> Scroll to the very bottom of that list → <b>Edit Actions</b> → turn <b>Add to Home Screen</b> on → back → tap it → <b>Add</b>.</p>
 <p><b>Android (Chrome):</b> menu <b>⋮ → Install app</b> (or Add to Home screen).</p></div>
 <p><a href="https://docs.google.com/forms/d/e/1FAIpQLScyCSXl8u6xWX0e402OhLXUCbLkWbd2DZVX8itwuq-bmNrDEg/viewform" target="_blank" rel="noopener" style="color:#f5c542;font-weight:800">Quick sign up (30 seconds)</a> <span style="color:#c7d2f2">· free · no payment · optional</span></p></section>
-</div><section class="card tellUs" id="tellUs" aria-labelledby="tellUsH"><h2 id="tellUsH">Tell us what to add</h2><p>Send a voice note with anything you think we should add. Max 2 minutes.</p><p class="tellPrivacy">Nothing is sent until you tap Send and choose an app. We do not store your recording here. Your email is used only to reply — no spam.</p><label>Your name (optional)<input id="tellName" autocomplete="name" placeholder="Name"></label><label>Your email (required, so we can reply)<input id="tellEmail" type="email" required autocomplete="email" inputmode="email" placeholder="you@example.com"></label><label>Or type your idea (optional)<textarea id="tellText" placeholder="What should we add?"></textarea></label><div class="tellBtns"><button type="button" class="act" id="tellRecord">● Record voice note</button><button type="button" class="act" id="tellStop" hidden>■ Stop</button><span class="tellTimer" id="tellTimer" aria-live="polite">0:00</span></div><audio id="tellAudio" controls hidden></audio><div class="tellBtns"><button type="button" class="act" id="tellDelete" hidden>Delete / re-record</button><button type="button" class="act" id="tellSend">Send suggestion</button></div><p class="tellStatus" id="tellStatus" aria-live="polite"></p><p id="tellFallback" class="tellPrivacy" hidden>Voice recording is not supported in this browser. Type your idea above, then tap Send suggestion to email or share it.</p></section></main><div class="ver">LekeTrade app · version <span id="appVersion">v25</span> · updates automatically</div><div id="updateBanner" hidden><span><b>Update ready — tap to update</b><br>No deleting. Your saved data stays.</span><button id="updateBtn">Update now</button></div><script>
+</div><section class="card tellUs" id="tellUs" aria-labelledby="tellUsH"><h2 id="tellUsH">Tell us what to add</h2><p>Send a voice note with anything you think we should add. Max 2 minutes.</p><p class="tellPrivacy">Nothing is sent until you tap Send and choose an app. We do not store your recording here. Your email is used only to reply — no spam.</p><label>Your name (optional)<input id="tellName" autocomplete="name" placeholder="Name"></label><label>Your email (required, so we can reply)<input id="tellEmail" type="email" required autocomplete="email" inputmode="email" placeholder="you@example.com"></label><label>Or type your idea (optional)<textarea id="tellText" placeholder="What should we add?"></textarea></label><div class="tellBtns"><button type="button" class="act" id="tellRecord">● Record voice note</button><button type="button" class="act" id="tellStop" hidden>■ Stop</button><span class="tellTimer" id="tellTimer" aria-live="polite">0:00</span></div><audio id="tellAudio" controls hidden></audio><div class="tellBtns"><button type="button" class="act" id="tellDelete" hidden>Delete / re-record</button><button type="button" class="act" id="tellSend">Send suggestion</button></div><p class="tellStatus" id="tellStatus" aria-live="polite"></p><p id="tellFallback" class="tellPrivacy" hidden>Voice recording is not supported in this browser. Type your idea above, then tap Send suggestion to email or share it.</p></section></main><div class="ver">LekeTrade app · version <span id="appVersion">v26</span> · updates automatically</div><div id="updateBanner" hidden><span><b>Update ready — tap to update</b><br>No deleting. Your saved data stays.</span><button id="updateBtn">Update now</button></div><script>
 const $=id=>document.getElementById(id);
 const now=new Date(),even=now.getDate()%2===0;
 const days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -490,7 +491,7 @@ const installedApp=matchMedia("(display-mode: standalone)").matches||navigator.s
 if(installedApp)$("installCard").hidden=true;
 let deferred=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});
 $("installBtn").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;return}$("installHelp").scrollIntoView({behavior:"smooth",block:"center"})};
-const APP_VERSION="v25";document.getElementById("appVersion").textContent=APP_VERSION;
+const APP_VERSION="v26";document.getElementById("appVersion").textContent=APP_VERSION;
 const versionNum=v=>{const m=String(v||"").match(/(\d+)/);return m?+m[1]:0};
 const isNewerVersion=(latest,current)=>versionNum(latest)>versionNum(current);
 let swReg=null,updateWorker=null,refreshing=false;
