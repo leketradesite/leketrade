@@ -1,4 +1,4 @@
-<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LekeTrade — Fitness · Movies · Games · Music & more</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#061a10">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="LekeTrade">
@@ -520,7 +520,7 @@ const installedApp=matchMedia("(display-mode: standalone)").matches||navigator.s
 if(installedApp)$("installCard").hidden=true;
 let deferred=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});
 $("installBtn").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;return}$("installHelp").scrollIntoView({behavior:"smooth",block:"center"})};
-const APP_VERSION="v29";document.getElementById("appVersion").textContent=APP_VERSION;
+const APP_VERSION="v30";document.getElementById("appVersion").textContent=APP_VERSION;
 const versionNum=v=>{const m=String(v||"").match(/(\d+)/);return m?+m[1]:0};
 const isNewerVersion=(latest,current)=>versionNum(latest)>versionNum(current);
 let swReg=null,updateWorker=null,refreshing=false;
@@ -530,10 +530,10 @@ document.getElementById("updateBtn").onclick=async()=>{
  try{if(swReg)await swReg.update()}catch(e){}
  const w=updateWorker||(swReg&&swReg.waiting);
  if(w){w.postMessage({type:"SKIP_WAITING"});setTimeout(()=>{if(!refreshing){refreshing=true;location.reload()}},900)}
- else{try{const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){} refreshing=true;location.replace(location.pathname+"?v=v29-"+Date.now())}};
+ else{try{const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){} refreshing=true;location.replace(location.pathname+"?v=v30-"+Date.now())}};
 async function checkVersion(){
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;
-  const j=await r.json();if(isNewerVersion(j.version,APP_VERSION)){if(swReg)swReg.update().catch(()=>{});showUpdate(swReg&&swReg.waiting)}}catch(e){}}
+  const j=await r.json();if(isNewerVersion(j.version,APP_VERSION)){try{if(swReg)await swReg.update()}catch(e){} const k="autoReloadedFor"+j.version; if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1"); try{const ks=await caches.keys();await Promise.all(ks.map(x=>caches.delete(x)))}catch(e){} location.replace(location.pathname+"?v="+j.version+"-"+Date.now());return} showUpdate(swReg&&swReg.waiting)}}catch(e){}}
 if("serviceWorker" in navigator){
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(refreshing)return;refreshing=true;location.reload()});
  navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(reg=>{swReg=reg;
