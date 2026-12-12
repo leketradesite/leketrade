@@ -55,7 +55,7 @@ section[id^=tab-] .bar i{background:var(--page)}section[id^=tab-] input[type=che
 #meals .card{border-top:6px solid var(--meal)}
 .letterlegend{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 14px;font-size:13px;font-weight:700;color:var(--muted)}
 .letterlegend .chip{border-radius:99px;padding:4px 10px;color:#07122e}.letterlegend .chip b{font-size:15px}
-.foodresult{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--lt-d);border-radius:14px;padding:13px 15px;margin:8px 0;font:inherit;cursor:pointer}.foodresult b{display:block;font-size:17px}.foodresult span{color:var(--muted)}details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}summary{font-weight:800;cursor:pointer;padding:8px 0}.install{border-top:8px solid var(--lt-k)}.install button{background:var(--lt-k)}
+.qtymodes{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.qtymodes button{flex:1;padding:12px;border-radius:12px;border:2px solid var(--lt-d);background:#fff;font:inherit;font-weight:800;cursor:pointer}.qtymodes button.on{background:var(--lt-d);color:#2a0e04}.foodresult{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--lt-d);border-radius:14px;padding:13px 15px;margin:8px 0;font:inherit;cursor:pointer}.foodresult b{display:block;font-size:17px}.foodresult span{color:var(--muted)}details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}summary{font-weight:800;cursor:pointer;padding:8px 0}.install{border-top:8px solid var(--lt-k)}.install button{background:var(--lt-k)}
 
 /* Workout cartoon demonstrations */
 .demoToggle{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0}.demoToggle b{margin-right:2px}
@@ -124,8 +124,9 @@ section[id^=tab-] .bar i{background:var(--page)}section[id^=tab-] input[type=che
 <p id="foodSearchMsg"><small>Searches Open Food Facts (free community data — estimate, check the label).</small></p>
 <div id="foodResults"></div>
 <div id="selectedFood" hidden><h3 id="selectedName"></h3><p id="selectedInfo"></p>
-<div class="row"><div><label class="f">How many servings?</label><input id="foodQty" type="number" min="0.25" step="0.25" value="1"></div>
-<div><label class="f">Grams per serving</label><input id="foodServingGrams" type="number" min="1" step="1"></div></div>
+<div class="qtymodes" role="group" aria-label="Amount type"><button type="button" data-qmode="quantity" class="on">How many?</button><button type="button" data-qmode="grams">Grams</button><button type="button" data-qmode="servings">Servings</button></div>
+<div class="row"><div><label class="f" id="foodQtyLabel">How many?</label><input id="foodQty" type="number" min="0" step="1" value="1" inputmode="decimal"></div>
+<div id="foodEachWrap"><label class="f" id="foodEachLabel">Grams each</label><input id="foodServingGrams" type="number" min="0" step="1" inputmode="decimal" placeholder="From packet"></div></div>
 <p id="selectedTotal" style="font-size:19px"></p>
 <button class="act" id="addSelectedFood">Add to meal</button></div>
 <details><summary>Scan barcode instead</summary>
@@ -175,7 +176,7 @@ section[id^=tab-] .bar i{background:var(--page)}section[id^=tab-] input[type=che
 <p><b>No “Add to Home Screen” in the list?</b> Scroll to the very bottom of that list → <b>Edit Actions</b> → turn <b>Add to Home Screen</b> on → back → tap it → <b>Add</b>.</p>
 <p><b>Android (Chrome):</b> menu <b>⋮ → Install app</b> (or Add to Home screen).</p></div>
 <p><a href="https://docs.google.com/forms/d/e/1FAIpQLScyCSXl8u6xWX0e402OhLXUCbLkWbd2DZVX8itwuq-bmNrDEg/viewform" target="_blank" rel="noopener" style="color:#f5c542;font-weight:800">Quick sign up (30 seconds)</a> <span style="color:#c7d2f2">· free · no payment · optional</span></p></section>
-</main><div class="ver">Leke Fitness · version <span id="appVersion">v14</span> · updates automatically</div><div id="updateBanner" hidden><span><b>Update ready — tap to update</b><br>No deleting. Your saved data stays.</span><button id="updateBtn">Update now</button></div><script>
+</main><div class="ver">Leke Fitness · version <span id="appVersion">v15</span> · updates automatically</div><div id="updateBanner" hidden><span><b>Update ready — tap to update</b><br>No deleting. Your saved data stays.</span><button id="updateBtn">Update now</button></div><script>
 const $=id=>document.getElementById(id);
 const now=new Date(),even=now.getDate()%2===0;
 const days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -280,7 +281,7 @@ $("calEaten").textContent=eaten;$("calNeed").textContent=need||"—";
 $("calLeft").textContent=need?(eaten<=need?(need-eaten)+" kcal left today (estimate).":(eaten-need)+" kcal over today's estimate."):"Add your details below to see your estimated daily need.";
 $("calBar").style.width=(need?Math.min(100,eaten/need*100):3)+"%";
 $("meals").innerHTML=Object.keys(mealNames).map(m=>{const items=calLog.items.map((it,idx)=>({...it,idx})).filter(i=>i.meal===m);const tot=items.reduce((t,i)=>t+i.kcal,0);
-return `<div class="card meal-${m}"><h2>${mealNames[m]} · ${tot} kcal</h2>${items.length?items.map(i=>`<div class="mealitem"><span>${esc(i.name)}${i.grams?" · "+i.grams+"g":""}${i.protein!=null?"<br><small>P "+i.protein+"g · C "+i.carbs+"g · F "+i.fat+"g</small>":""}</span><span><b>${i.kcal} kcal</b> <button data-del="${i.idx}">✕</button></span></div>`).join(""):"<p><small>Nothing logged yet.</small></p>"}</div>`}).join("");
+return `<div class="card meal-${m}"><h2>${mealNames[m]} · ${tot} kcal</h2>${items.length?items.map(i=>`<div class="mealitem"><span>${esc(i.name)}${i.qty?" · "+i.qty+" × "+esc(i.unit||"item"):""}${i.grams?" · "+i.grams+"g":""}${i.protein!=null?"<br><small>P "+i.protein+"g · C "+i.carbs+"g · F "+i.fat+"g</small>":""}</span><span><b>${i.kcal} kcal</b> <button data-del="${i.idx}">✕</button></span></div>`).join(""):"<p><small>Nothing logged yet.</small></p>"}</div>`}).join("");
 document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{calLog.items.splice(+b.dataset.del,1);saveCal()});
 if(profile){const bmi=(profile.w/((profile.h/100)**2)).toFixed(1);$("profileOut").innerHTML=`Weight <b>${profile.w} kg</b> · BMI <b>${bmi}</b><br>Estimated daily need: <b>${dailyNeed()} kcal</b>`}}
 function saveCal(){localStorage.setItem("lekeCalLog",JSON.stringify(calLog));renderCal()}
@@ -300,19 +301,51 @@ let selectedFood=null,searchTimer=null;
 const cleanBrand=b=>(Array.isArray(b)?b:[b]).filter(Boolean).map(x=>String(x).replace(/^[a-z]{2}:/,"")).join(", ");
 const num=v=>{const n=parseFloat(String(v??"").replace(",","."));return isFinite(n)?n:null};
 function servingGramsOf(pr){const q=num(pr.serving_quantity);if(q)return q;const m=String(pr.serving_size||"").replace(",",".").match(/([\d.]+)\s*g/i);return m?parseFloat(m[1]):null}
-function foodTotals(){if(!selectedFood)return null;const qty=Math.max(.25,+$("foodQty").value||1),grams=+$("foodServingGrams").value||selectedFood.servingGrams||100;
- const base=(keyServ,key100)=>selectedFood[key100]!=null?selectedFood[key100]*grams/100:selectedFood[keyServ];
- const kcal=base("kcalServing","kcal100");if(kcal==null)return null;
- const macro=(a,b)=>{const v=base(a,b);return v==null?null:Math.round(v*qty*10)/10};
- return{kcal:Math.round(kcal*qty),grams:Math.round(grams*qty),protein:macro("proteinServing","protein100"),carbs:macro("carbsServing","carbs100"),fat:macro("fatServing","fat100")}}
-function renderSelected(){const t=foodTotals();if(!t)return;const m=[t.protein!=null?"Protein "+t.protein+"g":null,t.carbs!=null?"Carbs "+t.carbs+"g":null,t.fat!=null?"Fat "+t.fat+"g":null].filter(Boolean).join(" · ");
-$("selectedTotal").innerHTML="<b>"+t.kcal+" kcal</b> for "+t.grams+"g"+(m?"<br><small>"+m+"</small>":"")}
+let foodMode="quantity";
+function servingCountOf(pr){const m=String(pr.serving_size||"").trim().replace(",",".").match(/^(\d+(?:\.\d+)?)\s*(?:x\s*)?(?:biscuit|cookie|bar|slice|piece|item|unit|egg|apple|banana|potato|sausage|rasher|fillet|portion|serving)s?\b/i);return m?parseFloat(m[1]):1}
+function unitOf(pr){const m=String(pr.serving_size||"").match(/\b(biscuit|cookie|bar|slice|piece|egg|apple|banana|potato|sausage|rasher|fillet)s?\b/i);if(m)return m[1].toLowerCase();
+ const n=String(pr.product_name||"").toLowerCase();const u=["biscuit","cookie","bar","slice","egg","apple","banana","potato","sausage"].find(x=>n.includes(x));return u||"item"}
+function setFoodMode(m){const prev=foodMode;if(selectedFood&&m!==prev){const amt=+$("foodQty").value||0,each=+$("foodServingGrams").value||0;if(m==="grams"&&prev!=="grams"&&amt&&each)$("foodQty").value=Math.round(amt*each*(prev==="quantity"?1:1));else if(prev==="grams"&&m!=="grams")$("foodQty").value=1}foodMode=m;document.querySelectorAll("[data-qmode]").forEach(b=>b.classList.toggle("on",b.dataset.qmode===m));
+ const q=$("foodQty");$("foodEachWrap").hidden=m==="grams";
+ if(m==="quantity"){$("foodQtyLabel").textContent="How many?";$("foodEachLabel").textContent="Grams each";q.step="1";q.min="0"}
+ if(m==="grams"){$("foodQtyLabel").textContent="How many grams total?";q.step="1";q.min="0"}
+ if(m==="servings"){$("foodQtyLabel").textContent="How many servings?";$("foodEachLabel").textContent="Grams per serving";q.step="0.25";q.min="0";if(selectedFood&&selectedFood.servingGrams)$("foodServingGrams").value=selectedFood.servingGrams}
+ if(m==="quantity"&&selectedFood&&selectedFood.servingGrams)$("foodServingGrams").value=Math.round(selectedFood.servingGrams/(selectedFood.servingCount||1)*10)/10;
+ renderSelected()}
+document.querySelectorAll("[data-qmode]").forEach(b=>b.onclick=()=>setFoodMode(b.dataset.qmode));
+function foodTotals(){if(!selectedFood)return null;const amount=+$("foodQty").value||0;if(amount<=0)return{need:"Enter how many."};
+ const each=+$("foodServingGrams").value||null;let grams=null,qty=null,unit=null,servings=null;
+ if(foodMode==="grams"){grams=amount;unit="g";qty=amount}
+ else if(foodMode==="servings"){servings=amount;qty=amount;unit="serving";grams=each?each*amount:null}
+ else{qty=amount;unit=selectedFood.unit||"item";grams=each?each*amount:null}
+ const per100=selectedFood.kcal100,perServing=selectedFood.kcalServing;
+ let kcal=null,eachKcal=null;
+ if(grams!=null&&per100!=null)kcal=per100*grams/100;
+ else if(perServing!=null&&(foodMode==="servings"||foodMode==="quantity")){const divisor=foodMode==="quantity"?(selectedFood.servingCount||1):1;kcal=perServing*amount/divisor;eachKcal=perServing/divisor}
+ else if(grams!=null&&perServing!=null&&selectedFood.servingGrams)kcal=perServing*grams/selectedFood.servingGrams;
+ if(kcal==null)return{need:foodMode==="quantity"?"Enter grams each from the packet — source has no serving weight, so we won't guess.":"Enter grams from the packet to calculate."};
+ if(eachKcal==null&&qty)eachKcal=kcal/qty;
+ if(foodMode!=="grams"&&qty&&eachKcal!=null){eachKcal=Math.round(eachKcal);kcal=eachKcal*qty}
+ const macro=(servKey,k100)=>{let v=null;if(grams!=null&&selectedFood[k100]!=null)v=selectedFood[k100]*grams/100;
+  else if(selectedFood[servKey]!=null&&(foodMode==="servings"||foodMode==="quantity"))v=selectedFood[servKey]*amount/(foodMode==="quantity"?(selectedFood.servingCount||1):1);
+  else if(grams!=null&&selectedFood[servKey]!=null&&selectedFood.servingGrams)v=selectedFood[servKey]*grams/selectedFood.servingGrams;
+  return v==null?null:Math.round(v*10)/10};
+ return{kcal:Math.round(kcal),eachKcal:Math.round(eachKcal),grams:grams==null?null:Math.round(grams),qty,unit,servings,mode:foodMode,protein:macro("proteinServing","protein100"),carbs:macro("carbsServing","carbs100"),fat:macro("fatServing","fat100")}}
+function renderSelected(){if(!selectedFood)return;const t=foodTotals();
+ if(!t||t.need){$("selectedTotal").innerHTML="<small>"+esc(t?t.need:"Enter amount.")+"</small>";$("addSelectedFood").disabled=true;return}
+ $("addSelectedFood").disabled=false;
+ const m=[t.protein!=null?"Protein "+t.protein+"g":null,t.carbs!=null?"Carbs "+t.carbs+"g":null,t.fat!=null?"Fat "+t.fat+"g":null].filter(Boolean).join(" · ");
+ let head;
+ if(t.mode==="quantity")head=t.qty+" × ~"+t.eachKcal+" = <b>~"+t.kcal+" kcal</b>"+(t.grams?" ("+t.grams+"g)":"");
+ else if(t.mode==="servings")head=t.qty+" serving"+(t.qty==1?"":"s")+" × ~"+t.eachKcal+" = <b>~"+t.kcal+" kcal</b>"+(t.grams?" ("+t.grams+"g)":"");
+ else head="<b>~"+t.kcal+" kcal</b> for "+t.grams+"g";
+ $("selectedTotal").innerHTML=head+(m?"<br><small>"+m+"</small>":"")}
 function selectFood(pr){const n=pr.nutriments||{},sg=servingGramsOf(pr);
-selectedFood={name:[cleanBrand(pr.brands),pr.product_name].filter(Boolean).join(" ")||"Food",servingGrams:sg,servingLabel:pr.serving_size||"",
+selectedFood={name:[cleanBrand(pr.brands),pr.product_name].filter(Boolean).join(" ")||"Food",servingGrams:sg,servingCount:servingCountOf(pr),unit:unitOf(pr),servingLabel:pr.serving_size||"",
 kcalServing:num(n["energy-kcal_serving"]),kcal100:num(n["energy-kcal_100g"]),
 proteinServing:num(n.proteins_serving),protein100:num(n.proteins_100g),carbsServing:num(n.carbohydrates_serving),carbs100:num(n.carbohydrates_100g),fatServing:num(n.fat_serving),fat100:num(n.fat_100g)};
 $("selectedFood").hidden=false;$("selectedName").textContent=selectedFood.name;$("foodQty").value=1;
-$("foodServingGrams").value=sg||100;$("foodServingGrams").disabled=selectedFood.kcal100==null;
+const gramsEach=sg?sg/(selectedFood.servingCount||1):null;$("foodServingGrams").value=gramsEach?Math.round(gramsEach*10)/10:"";$("foodServingGrams").placeholder=gramsEach?"":"From packet — not in source";setFoodMode("quantity");
 $("selectedInfo").innerHTML="<small>Source: Open Food Facts community data — estimate, check label."+(selectedFood.kcal100!=null?" "+Math.round(selectedFood.kcal100)+" kcal per 100g.":"")+(selectedFood.servingLabel?" Serving: "+esc(selectedFood.servingLabel)+".":"")+"</small>";
 renderSelected();$("selectedFood").scrollIntoView({behavior:"smooth",block:"center"})}
 async function searchFoods(){const q=$("foodSearch").value.trim();if(q.length<3){$("foodSearchMsg").textContent="Type at least 3 letters, e.g. bourbon biscuit.";return}
@@ -331,8 +364,8 @@ $("foodSearchBtn").onclick=searchFoods;
 $("foodSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();searchFoods()}});
 $("foodSearch").addEventListener("input",()=>{clearTimeout(searchTimer);if($("foodSearch").value.trim().length>=3)searchTimer=setTimeout(searchFoods,700)});
 $("foodQty").oninput=renderSelected;$("foodServingGrams").oninput=renderSelected;
-$("addSelectedFood").onclick=()=>{const t=foodTotals();if(!selectedFood||!t)return;
-calLog.items.push({meal:$("scanMeal").value,name:selectedFood.name,kcal:t.kcal,grams:t.grams,protein:t.protein,carbs:t.carbs,fat:t.fat});saveCal();
+$("addSelectedFood").onclick=()=>{const t=foodTotals();if(!selectedFood||!t||t.need)return;
+calLog.items.push({meal:$("scanMeal").value,name:selectedFood.name,kcal:t.kcal,grams:t.grams,qty:t.mode==="grams"?null:t.qty,unit:t.mode==="grams"?null:t.unit,protein:t.protein,carbs:t.carbs,fat:t.fat});saveCal();
 $("foodSearchMsg").innerHTML="<span class='ok'>Added "+esc(selectedFood.name)+" · "+t.kcal+" kcal to "+$("scanMeal").selectedOptions[0].text+".</span>";
 $("selectedFood").hidden=true;selectedFood=null};
 async function lookupBarcode(code){code=String(code).replace(/\D/g,"");if(!code)return;
@@ -364,7 +397,7 @@ const installedApp=matchMedia("(display-mode: standalone)").matches||navigator.s
 if(installedApp)$("installCard").hidden=true;
 let deferred=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});
 $("installBtn").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;return}$("installHelp").scrollIntoView({behavior:"smooth",block:"center"})};
-const APP_VERSION="v14";document.getElementById("appVersion").textContent=APP_VERSION;
+const APP_VERSION="v15";document.getElementById("appVersion").textContent=APP_VERSION;
 const versionNum=v=>{const m=String(v||"").match(/(\d+)/);return m?+m[1]:0};
 const isNewerVersion=(latest,current)=>versionNum(latest)>versionNum(current);
 let swReg=null,updateWorker=null,refreshing=false;
