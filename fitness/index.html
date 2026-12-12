@@ -26,6 +26,7 @@ h1{font-family:"Barlow Condensed";font-size:clamp(52px,13vw,92px);line-height:.9
 h2{font-family:"Barlow Condensed";text-transform:uppercase;font-size:32px;margin:4px 0 8px}h3{font-family:"Barlow Condensed";text-transform:uppercase;font-size:26px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin:28px 0 10px}
 ol{padding-left:22px}li{margin:9px 0;font-size:17px}
 button.act{background:var(--orange);color:#fff;border:0;border-radius:99px;padding:13px 20px;font:inherit;font-weight:800;cursor:pointer;margin:4px 4px 4px 0}
+input,select{font:inherit;padding:12px;border:1px solid var(--line);border-radius:12px;width:100%;margin:4px 0 10px;background:#fff}label.f{font-weight:700;font-size:14px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:680px){.row{grid-template-columns:1fr}}video#scanVid{width:100%;border-radius:14px;background:#000}.mealitem{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.mealitem button{border:0;background:none;color:var(--orange);font-weight:800;cursor:pointer}
 button.alt{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:99px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer;margin:4px 4px 4px 0}
 .timer{font-family:"Barlow Condensed";font-size:64px;font-weight:700;font-variant-numeric:tabular-nums}
 input[type=checkbox]{width:20px;height:20px;accent-color:var(--orange);vertical-align:-4px}
@@ -39,7 +40,7 @@ code{word-break:break-all;color:var(--teal);font-size:12px}.ok{color:var(--teal)
 <div class="pills"><span class="pill">Flat treadmill</span><span class="pill">25kg dumbbells</span><span class="pill">Bench</span></div></div>
 <div class="clock"><span id="clock">--:--</span><small id="clockday"></small></div></div>
 <div class="rule"></div>
-<nav class="tabs"><button class="tab on" data-tab="workout">Workout</button><button class="tab" data-tab="fasting"><span class="dot">●</span> Fasting medals</button><button class="tab" data-tab="routine"><span class="dot">●</span> My personal routine</button></nav>
+<nav class="tabs"><button class="tab on" data-tab="workout">Workout</button><button class="tab" data-tab="calories"><span class="dot">●</span> Calories</button><button class="tab" data-tab="fasting"><span class="dot">●</span> Fasting medals</button><button class="tab" data-tab="routine"><span class="dot">●</span> My personal routine</button></nav>
 
 <section id="tab-workout">
 <div class="upnext"><div><small>UP NEXT</small><div class="t" id="upTitle"></div></div><div class="when" id="upWhen"></div></div>
@@ -52,6 +53,40 @@ code{word-break:break-all;color:var(--teal);font-size:12px}.ok{color:var(--teal)
 <h3>What to eat today</h3><div class="card"><p><b>One meal, late evening.</b> Plate shape: 1½ palms protein · ½ plate veg · 1 fist carbs · measured sauce. About 150–180g protein (estimate).</p></div>
 <h3>Hourly breaks</h3><div class="card"><p>09:00–20:00, 3 minutes: goblet squats · sit-ups · push-ups · walking in place.</p></div>
 <h3>Rules</h3><div class="card"><p>Form first. Stop on sharp pain. First milestone: a full week — 14 sessions.</p><small>General fitness information only; check with a clinician before extended fasts.</small></div>
+</section>
+
+<section id="tab-calories" hidden>
+<div class="card"><div class="eyebrow">Calorie counting</div><h2>Today</h2>
+<div class="big"><span id="calEaten">0</span> <span class="orange">/ <span id="calNeed">—</span> kcal</span></div>
+<p id="calLeft">Add your details below to see your estimated daily need.</p><div class="bar"><i id="calBar"></i></div>
+<small>Estimate only — general information, not medical advice.</small></div>
+
+<div class="card"><h2>Scan a food product</h2>
+<label class="f">Meal</label><select id="scanMeal"><option value="morning">Morning</option><option value="lunch">Lunch</option><option value="dinner">Dinner</option><option value="snacks">Snacks</option></select>
+<video id="scanVid" playsinline muted hidden></video>
+<button class="act" id="scanBtn">📷 Scan barcode</button><button class="alt" id="scanStop" hidden>Stop camera</button>
+<p id="scanMsg"><small>Point camera at barcode. If scanning is not available on this phone, type the barcode numbers below.</small></p>
+<label class="f">Barcode numbers</label><input id="barcode" inputmode="numeric" placeholder="e.g. 5000112637922">
+<button class="alt" id="lookupBtn">Look up barcode</button>
+<div class="row"><div><label class="f">Food name</label><input id="foodName" placeholder="Food name"></div>
+<div><label class="f">Calories (kcal) for portion</label><input id="foodKcal" type="number" min="0" placeholder="e.g. 250"></div></div>
+<div class="row"><div><label class="f">Portion (grams, if known)</label><input id="foodGrams" type="number" min="0" placeholder="100"></div>
+<div><label class="f">Calories per 100g (from label/scan)</label><input id="foodPer100" type="number" min="0" placeholder="optional"></div></div>
+<button class="act" id="addFood">Add to meal</button>
+<p><small>Barcode lookup uses Open Food Facts (free, community data — check the label). No match? Type calories from the packet.</small></p></div>
+
+<div id="meals"></div>
+
+<div class="card"><h2>Your weight &amp; daily need</h2>
+<div class="row"><div><label class="f">Weight (kg)</label><input id="pWeight" type="number" step="0.1" placeholder="100"></div>
+<div><label class="f">Height (cm)</label><input id="pHeight" type="number" placeholder="175"></div></div>
+<div class="row"><div><label class="f">Age</label><input id="pAge" type="number" placeholder="35"></div>
+<div><label class="f">Sex</label><select id="pSex"><option value="male">Male</option><option value="female">Female</option></select></div></div>
+<div class="row"><div><label class="f">Activity</label><select id="pAct"><option value="1.2">Light (desk, little exercise)</option><option value="1.375">Light exercise 1–3 days/week</option><option value="1.55" selected>Moderate exercise 3–5 days/week</option><option value="1.725">Hard exercise 6–7 days/week</option></select></div>
+<div><label class="f">Goal</label><select id="pGoal"><option value="0">Stay same weight</option><option value="-500">Lose weight (−500 kcal)</option><option value="300">Gain weight (+300 kcal)</option></select></div></div>
+<button class="act" id="saveProfile">Save &amp; calculate</button>
+<p id="profileOut" style="font-size:18px"></p>
+<small>BMI = weight ÷ height². Daily need estimated with the standard Mifflin–St Jeor formula × activity. Estimate only, not medical advice.</small></div>
 </section>
 
 <section id="tab-fasting" hidden>
@@ -87,7 +122,7 @@ $("upTitle").textContent=up.s.t;$("upWhen").textContent=up.w;
 $("sessions").innerHTML=[["12:00 NOON",noon],["21:00 EVENING",evening]].map(([when,s])=>`<div class="card"><small>${when}</small> <span class="badge ${s.cls}">${s.badge}</span><h2>${s.t}</h2><p>${s.meta}</p><ol>${s.steps.map(x=>`<li>${x}</li>`).join("")}</ol><small>${s.foot}</small></div>`).join("");
 function tick(){const d=new Date();$("clock").textContent=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");$("clockday").textContent=days[d.getDay()].toUpperCase()}
 tick();setInterval(tick,20000);
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));["workout","fasting","routine"].forEach(t=>$("tab-"+t).hidden=t!==b.dataset.tab);scrollTo({top:0,behavior:"smooth"})});
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));["workout","calories","fasting","routine"].forEach(t=>$("tab-"+t).hidden=t!==b.dataset.tab);scrollTo({top:0,behavior:"smooth"})});
 const routineItems=["08:46 House song","Herb-tea fast (all day)","09:00 Fitness break","10:00 Fitness break","11:00 Fitness break","12:00 Session","13:00 Fitness break","14:00 Fitness break","15:00 Fitness break","16:00 Fitness break","17:00 Fitness break","18:00 Fitness break","19:00 Fitness break","20:00 Fitness break","21:00 Session","One meal, late evening","Before bed: weight & sleep check"];
 $("routineList").innerHTML=routineItems.map(r=>`<li><label><input type="checkbox" class="rt"> ${r}</label></li>`).join("");
 document.addEventListener("change",e=>{if(e.target.classList.contains("rt")){const n=document.querySelectorAll(".rt:checked").length;$("routinePct").textContent=Math.round(n/17*100)+"% · "+n+" of 17 parts"}});
@@ -104,6 +139,59 @@ $("verify").onclick=async()=>{const ok=await verify();$("chainStatus").textConte
 $("tamper").onclick=async()=>{if(!chain.length)return alert("Log something first");chain[0].detail+=" (edited)";localStorage.setItem("lekeFitnessChain",JSON.stringify(chain));render();$("verify").click()};
 setInterval(()=>{if(!fastStart){$("timer").textContent="00:00:00";return}const s=Math.floor((Date.now()-fastStart)/1e3);$("timer").textContent=[s/3600,s/60%60,s%60].map(v=>String(Math.floor(v)).padStart(2,"0")).join(":")},1000);
 render();
+// --- Calorie system (our own) ---
+const mealNames={morning:"🌅 Morning",lunch:"☀️ Lunch",dinner:"🌙 Dinner",snacks:"🍎 Snacks"};
+let calLog=JSON.parse(localStorage.getItem("lekeCalLog")||"null");
+const todayKey=new Date().toISOString().slice(0,10);
+if(!calLog||calLog.date!==todayKey)calLog={date:todayKey,items:[]};
+let profile=JSON.parse(localStorage.getItem("lekeCalProfile")||"null");
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function dailyNeed(){if(!profile)return 0;const{w,h,a,sex,act,goal}=profile;const bmr=10*w+6.25*h-5*a+(sex==="male"?5:-161);return Math.max(1200,Math.round(bmr*act+goal))}
+function renderCal(){const eaten=calLog.items.reduce((t,i)=>t+i.kcal,0),need=dailyNeed();
+$("calEaten").textContent=eaten;$("calNeed").textContent=need||"—";
+$("calLeft").textContent=need?(eaten<=need?(need-eaten)+" kcal left today (estimate).":(eaten-need)+" kcal over today's estimate."):"Add your details below to see your estimated daily need.";
+$("calBar").style.width=(need?Math.min(100,eaten/need*100):3)+"%";
+$("meals").innerHTML=Object.keys(mealNames).map(m=>{const items=calLog.items.map((it,idx)=>({...it,idx})).filter(i=>i.meal===m);const tot=items.reduce((t,i)=>t+i.kcal,0);
+return `<div class="card"><h2>${mealNames[m]} · ${tot} kcal</h2>${items.length?items.map(i=>`<div class="mealitem"><span>${esc(i.name)}${i.grams?" · "+i.grams+"g":""}</span><span><b>${i.kcal} kcal</b> <button data-del="${i.idx}">✕</button></span></div>`).join(""):"<p><small>Nothing logged yet.</small></p>"}</div>`}).join("");
+document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{calLog.items.splice(+b.dataset.del,1);saveCal()});
+if(profile){const bmi=(profile.w/((profile.h/100)**2)).toFixed(1);$("profileOut").innerHTML=`Weight <b>${profile.w} kg</b> · BMI <b>${bmi}</b><br>Estimated daily need: <b>${dailyNeed()} kcal</b>`}}
+function saveCal(){localStorage.setItem("lekeCalLog",JSON.stringify(calLog));renderCal()}
+if(profile){$("pWeight").value=profile.w;$("pHeight").value=profile.h;$("pAge").value=profile.a;$("pSex").value=profile.sex;$("pAct").value=profile.act;$("pGoal").value=profile.goal}
+$("saveProfile").onclick=()=>{const w=+$("pWeight").value,h=+$("pHeight").value,a=+$("pAge").value;
+if(!w||!h||!a)return alert("Enter weight, height and age");
+profile={w,h,a,sex:$("pSex").value,act:+$("pAct").value,goal:+$("pGoal").value};
+localStorage.setItem("lekeCalProfile",JSON.stringify(profile));renderCal();add("weight","Weight "+w+"kg, BMI "+(w/((h/100)**2)).toFixed(1)+", daily need est. "+dailyNeed()+" kcal")};
+$("addFood").onclick=()=>{let kcal=+$("foodKcal").value;const per100=+$("foodPer100").value,grams=+$("foodGrams").value;
+if(!kcal&&per100)kcal=Math.round(per100*(grams||100)/100);
+const name=$("foodName").value.trim()||"Food";
+if(!kcal)return alert("Enter calories, or calories per 100g");
+calLog.items.push({meal:$("scanMeal").value,name,kcal,grams:grams||0});saveCal();
+$("foodName").value="";$("foodKcal").value="";$("scanMsg").innerHTML="<span class='ok'>Added "+esc(name)+" · "+kcal+" kcal.</span>"};
+async function lookupBarcode(code){code=String(code).replace(/\D/g,"");if(!code)return;
+$("barcode").value=code;$("scanMsg").textContent="Looking up "+code+"…";
+try{const r=await fetch("https://world.openfoodfacts.org/api/v2/product/"+code+".json?fields=product_name,brands,nutriments,serving_size");
+const j=await r.json();const pr=j.product;
+if(!pr)throw 0;
+const n=pr.nutriments||{};const per100=n["energy-kcal_100g"],serv=n["energy-kcal_serving"];
+$("foodName").value=[pr.brands,pr.product_name].filter(Boolean).join(" ")||"Scanned food";
+if(per100)$("foodPer100").value=Math.round(per100);
+if(serv){$("foodKcal").value=Math.round(serv);$("scanMsg").innerHTML="<span class='ok'>Found it. Serving "+esc(pr.serving_size||"")+" = "+Math.round(serv)+" kcal. Check label, then Add to meal.</span>"}
+else if(per100){$("foodGrams").value=$("foodGrams").value||100;$("scanMsg").innerHTML="<span class='ok'>Found it: "+Math.round(per100)+" kcal per 100g. Set grams, then Add to meal.</span>"}
+else $("scanMsg").textContent="Found product but no calories listed — type calories from the packet.";
+}catch(e){$("scanMsg").textContent="No match found for that barcode — type the food name and calories from the packet."}}
+$("lookupBtn").onclick=()=>lookupBarcode($("barcode").value);
+let scanStream=null,scanTimer=null;
+function stopScan(){if(scanTimer)clearInterval(scanTimer);if(scanStream)scanStream.getTracks().forEach(t=>t.stop());scanStream=null;$("scanVid").hidden=true;$("scanStop").hidden=true}
+$("scanStop").onclick=stopScan;
+$("scanBtn").onclick=async()=>{if(!("BarcodeDetector" in window)){$("scanMsg").innerHTML="Camera scanning is not available in this browser (common on iPhone). Type the barcode numbers below, or open in Chrome on Android to scan.";$("barcode").focus();return}
+try{const det=new BarcodeDetector({formats:["ean_13","ean_8","upc_a","upc_e","code_128"]});
+scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
+const v=$("scanVid");v.srcObject=scanStream;v.hidden=false;$("scanStop").hidden=false;await v.play();
+$("scanMsg").textContent="Scanning… hold barcode steady in view.";
+scanTimer=setInterval(async()=>{try{const codes=await det.detect(v);if(codes.length){stopScan();lookupBarcode(codes[0].rawValue)}}catch(e){}},400);
+}catch(e){stopScan();$("scanMsg").textContent="Camera not allowed or unavailable — type the barcode numbers below."}};
+renderCal();
+
 const installedApp=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true||new URLSearchParams(location.search).has("installed");
 if(installedApp)$("installCard").hidden=true;
 let deferred=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});
