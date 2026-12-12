@@ -8,16 +8,19 @@
 <body><main>
 <p class="gold"><b>SUMMUM X · Software prototype · £0</b></p>
 <h1>Leke Fitness Chain</h1>
-<p>Amara Diallo (Blockchain Innovation) built the app and the edge test. Nia Okafor (Chain Link Architect) owns the main trust chain underneath it. Every workout, fast and medal is hash-chained to the one before — edit history and the chain breaks visibly. No token, no money, no account.</p>
+<p>Fasting timer · daily routine · medals. Free. No payment.</p>
 
 <section class="card" id="installCard"><h2>📲 Put Leke Fitness on your phone</h2>
-<p id="installHelp">Tap Install and it sits on your home screen with its own icon, like Facebook.</p>
-<button id="installBtn" hidden>Install app</button></section>
+<button id="installBtn" style="display:block;width:100%;font-size:22px;padding:18px;border-radius:14px">📲 PUT ON MY PHONE</button>
+<p id="installHelp" style="font-size:18px">Tap the gold button. Then tap <b>Add to Home Screen</b>.</p>
+<div id="installSteps" hidden style="font-size:19px;line-height:1.5;background:#07122e;border:2px solid #f5c542;border-radius:14px;padding:14px">
+<b>iPhone:</b> 1️⃣ Tap <b>Share ⬆️</b> (bottom of Safari)<br>2️⃣ Tap <b>Add to Home Screen</b><br>3️⃣ Tap <b>Add</b> — icon appears like Facebook ✅<br><br>
+<b>Android:</b> tap <b>Install app</b>, or menu <b>⋮ → Add to Home screen</b>.</div></section>
 <section class="card" id="gate"><h2>✍️ Sign up first</h2>
-<p>Join the waitlist, then come back and unlock the app. Abraham has allowed download when ready — no sale and no fee charged yet.</p>
-<p><a href="https://docs.google.com/forms/d/e/1FAIpQLScDGrjO_XMZu6Zn1Dvsa0-aRQv3TR89Ge8CvFoHz6kYW9ob_Q/viewform" target="_blank" rel="noopener"><button type="button">1 · Join the waitlist</button></a>
-<button id="unlock" type="button">2 · I signed up — unlock</button></p>
-<small>Waitlist entries are checked about every 4 hours. This unlock is stored only on this phone.</small></section>
+<p>30 seconds: name, contact (optional), your goal.</p>
+<p><a href="https://docs.google.com/forms/d/e/1FAIpQLScyCSXl8u6xWX0e402OhLXUCbLkWbd2DZVX8itwuq-bmNrDEg/viewform" target="_blank" rel="noopener"><button type="button" style="font-size:18px;padding:16px">1 · Quick sign up</button></a>
+<button id="unlock" type="button" style="font-size:18px;padding:16px">2 · I signed up — open app</button></p>
+<small>Free prototype. No payment.</small></section>
 <div id="app" hidden><section class="card"><h2>🏅 Medals &amp; rank</h2><div class="big" id="rank">No medal yet</div><p id="medals">0 medals · streak 0 days</p><small>Bronze 1 · Silver 7 · Gold 14 · Platinum 30 · Diamond 60 · Grand Master 100 completed days.</small></section>
 
 <section class="card"><h2>⏱️ Fasting</h2><div class="big" id="timer">Not fasting</div><p id="fastInfo">Press start when your fast begins. Milestones 12h · 16h · 20h · 24h, then daily.</p>
@@ -52,12 +55,16 @@ const gate=$("gate"),app=$("app");
 function unlocked(){gate.hidden=true;app.hidden=false}
 if(localStorage.getItem("lekeFitnessSignup")==="1")unlocked();
 $("unlock").onclick=()=>{localStorage.setItem("lekeFitnessSignup","1");unlocked()};
-let deferred=null;const ib=$("installBtn"),ih=$("installHelp");
+let deferred=null;const ib=$("installBtn"),ih=$("installHelp"),steps=$("installSteps");
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
-if(standalone)ih.textContent="✅ Installed — you opened Leke Fitness from your home screen.";
-else if(isIOS)ih.innerHTML="On iPhone/iPad: tap <b>Share</b> in Safari, then <b>Add to Home Screen</b>. It gets its own Leke Fitness icon, like Facebook.";
-else ih.innerHTML="On Android: tap <b>Install app</b> if it appears, or Chrome menu <b>⋮ → Install app / Add to Home screen</b>.";
-addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;ib.hidden=false});
-ib.onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;ib.hidden=true};
+if(standalone){ib.textContent="✅ ON YOUR PHONE";ih.textContent="You opened it from your home screen. Nothing else to do."}
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});
+ib.onclick=async()=>{
+ if(standalone){ih.textContent="✅ Already on your phone.";return}
+ if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;return}
+ steps.hidden=false;steps.scrollIntoView({behavior:"smooth",block:"center"});
+ ih.innerHTML=isIOS?"👇 Now tap <b>Share ⬆️</b> at the bottom of Safari, then <b>Add to Home Screen</b> → <b>Add</b>.":"👇 Follow the steps below.";
+ if(isIOS&&navigator.share){try{await navigator.share({title:"Leke Fitness",url:location.href})}catch(e){}}
+};
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script></body></html>
