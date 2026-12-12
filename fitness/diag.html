@@ -1,0 +1,21 @@
+<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>Leke app check</title>
+<body style="font-family:-apple-system,sans-serif;padding:24px;background:#061a10;color:#fff">
+<h1>Leke app check</h1><pre id="o" style="white-space:pre-wrap;font-size:18px;line-height:1.5">Checking…</pre>
+<button onclick="fix()" style="font-size:22px;padding:16px 24px;border-radius:14px">Fix update now</button>
+<script>
+async function show(){let v='?';try{v=(await(await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json()).version}catch(e){v='fetch failed '+e}
+let regs=[];try{regs=await navigator.serviceWorker.getRegistrations()}catch(e){}
+let cachesList=[];try{cachesList=await caches.keys()}catch(e){}
+document.getElementById('o').textContent=[
+'Server version: '+v,
+'Page URL: '+location.href,
+'Standalone app: '+(matchMedia('(display-mode: standalone)').matches||navigator.standalone?'YES':'NO (Safari tab)'),
+'Service worker controlling: '+(navigator.serviceWorker&&navigator.serviceWorker.controller?navigator.serviceWorker.controller.scriptURL:'none'),
+'Registrations: '+regs.map(r=>r.scope+' active='+(r.active&&r.active.state)+' waiting='+!!r.waiting).join(' | '),
+'Caches: '+cachesList.join(', '),
+'Time: '+new Date().toLocaleString('en-GB')].join('\n')}
+async function fix(){try{for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister()}catch(e){}
+try{for(const k of await caches.keys())await caches.delete(k)}catch(e){}
+location.replace('./?v=31-'+Date.now())}
+show();
+</script></body>
