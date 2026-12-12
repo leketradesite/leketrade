@@ -129,9 +129,12 @@ section[id^=tab-] .bar i{background:var(--page)}section[id^=tab-] input[type=che
 </section>
 
 <section class="install" id="installCard"><h2 style="color:#fff">Put Leke Fitness on your phone</h2>
-<button id="installBtn">PUT ON MY PHONE</button><p id="installHelp">Tap, then <b>Add to Home Screen</b> → <b>Add</b>. Icon like Facebook.</p>
-<p><a href="https://docs.google.com/forms/d/e/1FAIpQLScyCSXl8u6xWX0e402OhLXUCbLkWbd2DZVX8itwuq-bmNrDEg/viewform" target="_blank" rel="noopener" style="color:#f5c542;font-weight:800">Quick sign up (30 seconds)</a> <span style="color:#c7d2f2">· free · no payment</span></p></section>
-</main><div class="ver">Leke Fitness · version <span id="appVersion">v11</span> · updates automatically</div><div id="updateBanner" hidden><span><b>Update ready</b><br>Tap refresh — your saved data stays.</span><button id="updateBtn">Refresh</button></div><script>
+<button id="installBtn">PUT ON MY PHONE</button><div id="installHelp">
+<p><b>iPhone:</b> open this page in <b>Safari</b> first — if you tapped the link inside WhatsApp/Instagram, tap <b>••• → Open in Safari</b>, or copy the link and paste it in Safari. Then tap Safari's <b>Share</b> button (square with arrow up), scroll the grey list down → <b>Add to Home Screen</b> → <b>Add</b>.</p>
+<p><b>No “Add to Home Screen” in the list?</b> Scroll to the very bottom of that list → <b>Edit Actions</b> → turn <b>Add to Home Screen</b> on → back → tap it → <b>Add</b>.</p>
+<p><b>Android (Chrome):</b> menu <b>⋮ → Install app</b> (or Add to Home screen).</p></div>
+<p><a href="https://docs.google.com/forms/d/e/1FAIpQLScyCSXl8u6xWX0e402OhLXUCbLkWbd2DZVX8itwuq-bmNrDEg/viewform" target="_blank" rel="noopener" style="color:#f5c542;font-weight:800">Quick sign up (30 seconds)</a> <span style="color:#c7d2f2">· free · no payment · optional</span></p></section>
+</main><div class="ver">Leke Fitness · version <span id="appVersion">v12</span> · updates automatically</div><div id="updateBanner" hidden><span><b>Update ready</b><br>Tap refresh — your saved data stays.</span><button id="updateBtn">Refresh</button></div><script>
 const $=id=>document.getElementById(id);
 const now=new Date(),even=now.getDate()%2===0;
 const days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -220,8 +223,8 @@ renderCal();
 const installedApp=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true||new URLSearchParams(location.search).has("installed");
 if(installedApp)$("installCard").hidden=true;
 let deferred=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});
-$("installBtn").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;return}$("installHelp").innerHTML="iPhone: tap <b>Share</b> at the bottom of Safari → <b>Add to Home Screen</b> → <b>Add</b>.<br>Android: menu <b>⋮ → Install app</b>.";if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&navigator.share){try{await navigator.share({title:"Leke Fitness",url:location.href})}catch(e){}}};
-const APP_VERSION="v10";document.getElementById("appVersion").textContent=APP_VERSION;
+$("installBtn").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;return}$("installHelp").scrollIntoView({behavior:"smooth",block:"center"})};
+const APP_VERSION="v12";document.getElementById("appVersion").textContent=APP_VERSION;
 if("serviceWorker" in navigator){let refreshing=false;const hadController=!!navigator.serviceWorker.controller;
 navigator.serviceWorker.addEventListener("controllerchange",()=>{if(refreshing||!hadController)return;refreshing=true;location.reload()});
 navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(reg=>{
