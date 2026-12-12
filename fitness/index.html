@@ -59,9 +59,9 @@ section[id^=tab-] .bar i{background:var(--page)}section[id^=tab-] input[type=che
 </style></head><body>
 <header class="brand"><img src="icon.svg" alt="LekeTrade" width="180" height="180" style="display:block;margin:auto;border-radius:28px"></header><div class="rainbow"></div>
 <main class="wrap">
-<div class="eyebrow">Abraham — Daily Workout</div>
+<div class="eyebrow">Leke Fitness — Daily Workout</div>
 <div class="head"><div><h1 id="h1">Today</h1><p class="sub"><b id="dateline"></b><span id="summary"></span></p>
-<div class="pills"><span class="pill">Flat treadmill</span><span class="pill">25kg dumbbells</span><span class="pill">Bench</span></div></div>
+<div class="pills"><span class="pill">Your equipment</span><span class="pill">Your pace</span><span class="pill">Your goal</span></div></div>
 <div class="clock"><span id="clock">--:--</span><small id="clockday"></small></div></div>
 <div class="rule"></div>
 <nav class="tabs"><button class="tab on" data-tab="workout"><span class="dot">●</span> Workout</button><button class="tab" data-tab="calories"><span class="dot">●</span> Calories</button><button class="tab" data-tab="fasting"><span class="dot">●</span> Fasting medals</button><button class="tab" data-tab="routine"><span class="dot">●</span> My personal routine</button></nav>
@@ -69,13 +69,13 @@ section[id^=tab-] .bar i{background:var(--page)}section[id^=tab-] input[type=che
 
 <section id="tab-workout">
 <div class="upnext"><div><small>UP NEXT</small><div class="t" id="upTitle"></div></div><div class="when" id="upWhen"></div></div>
-<div class="card"><div class="big">100 kg <span class="orange">→ 78 kg</span></div><small>REPORTED 11 DEC 2026 · 22 KG TO LOSE</small>
+<div class="card"><div class="big">Your start <span class="orange">→ your goal</span></div><small>YOUR OWN PLAN · SAVED ONLY ON YOUR PHONE</small>
 <p>Everything in one place: training, what to eat (photo or no photo), your weight trend, sleep and recovery — one fitness + health team, one plan. You don't need to go elsewhere.</p>
-<div class="bar"><i></i></div><small>100 start · 95 · 90 · 85 · 80 · 78 goal</small>
-<div class="pills"><span class="pill">8-day run to 19 Dec</span><span class="pill">Training</span><span class="pill">What to eat today</span><span class="pill">What's in my kitchen</span><span class="pill">Weight &amp; meal photos</span><span class="pill">Your team &amp; recovery</span><span class="pill">Hourly breaks</span><span class="pill">Fasting medals</span><span class="pill">My personal routine</span></div></div>
+<div class="bar"><i></i></div><small>Add your weight in Calories to calculate BMI and estimated daily need.</small>
+<div class="pills"><span class="pill">Start today</span><span class="pill">Training</span><span class="pill">What to eat today</span><span class="pill">What's in my kitchen</span><span class="pill">Weight &amp; meal photos</span><span class="pill">Your team &amp; recovery</span><span class="pill">Hourly breaks</span><span class="pill">Fasting medals</span><span class="pill">My personal routine</span></div></div>
 <div class="grid" id="sessions"></div>
-<h3>8-day run to 19 Dec</h3><div class="card"><p>Nightly 30-minute jog + garri &amp; peanuts portion (350–420 kcal estimate). Honest expectation: about 1–2 kg. Tick each night done.</p><label><input type="checkbox"> 30-min jog done</label><br><label><input type="checkbox"> Garri portion kept</label></div>
-<h3>What to eat today</h3><div class="card"><p><b>One meal, late evening.</b> Plate shape: 1½ palms protein · ½ plate veg · 1 fist carbs · measured sauce. About 150–180g protein (estimate).</p></div>
+<h3>Today's starter</h3><div class="card"><p>Choose a session below, move at a pace you can sustain, and tick it off when done.</p><label><input type="checkbox"> Session done</label><br><label><input type="checkbox"> Meals logged</label></div>
+<h3>What to eat today</h3><div class="card"><p>Log morning, lunch, dinner and snacks in Calories. Build plates around protein, vegetables and measured portions that suit you.</p></div>
 <h3>Hourly breaks</h3><div class="card"><p>09:00–20:00, 3 minutes: goblet squats · sit-ups · push-ups · walking in place.</p></div>
 <h3>Rules</h3><div class="card"><p>Form first. Stop on sharp pain. First milestone: a full week — 14 sessions.</p><small>General fitness information only; check with a clinician before extended fasts.</small></div>
 </section>
@@ -95,7 +95,7 @@ section[id^=tab-] .bar i{background:var(--page)}section[id^=tab-] input[type=che
 <button class="alt" id="lookupBtn">Look up barcode</button>
 <div class="row"><div><label class="f">Food name</label><input id="foodName" placeholder="Food name"></div>
 <div><label class="f">Calories (kcal) for portion</label><input id="foodKcal" type="number" min="0" placeholder="e.g. 250"></div></div>
-<div class="row"><div><label class="f">Portion (grams, if known)</label><input id="foodGrams" type="number" min="0" placeholder="100"></div>
+<div class="row"><div><label class="f">Portion (grams, if known)</label><input id="foodGrams" type="number" min="0" placeholder="Your weight"></div>
 <div><label class="f">Calories per 100g (from label/scan)</label><input id="foodPer100" type="number" min="0" placeholder="optional"></div></div>
 <button class="act" id="addFood">Add to meal</button>
 <p><small>Barcode lookup uses Open Food Facts (free, community data — check the label). No match? Type calories from the packet.</small></p></div>
@@ -103,12 +103,12 @@ section[id^=tab-] .bar i{background:var(--page)}section[id^=tab-] input[type=che
 <div id="meals"></div>
 
 <div class="card"><h2>Your weight &amp; daily need</h2>
-<div class="row"><div><label class="f">Weight (kg)</label><input id="pWeight" type="number" step="0.1" placeholder="100"></div>
-<div><label class="f">Height (cm)</label><input id="pHeight" type="number" placeholder="175"></div></div>
-<div class="row"><div><label class="f">Age</label><input id="pAge" type="number" placeholder="35"></div>
-<div><label class="f">Sex</label><select id="pSex"><option value="male">Male</option><option value="female">Female</option></select></div></div>
-<div class="row"><div><label class="f">Activity</label><select id="pAct"><option value="1.2">Light (desk, little exercise)</option><option value="1.375">Light exercise 1–3 days/week</option><option value="1.55" selected>Moderate exercise 3–5 days/week</option><option value="1.725">Hard exercise 6–7 days/week</option></select></div>
-<div><label class="f">Goal</label><select id="pGoal"><option value="0">Stay same weight</option><option value="-500">Lose weight (−500 kcal)</option><option value="300">Gain weight (+300 kcal)</option></select></div></div>
+<div class="row"><div><label class="f">Weight (kg)</label><input id="pWeight" type="number" step="0.1" placeholder="Your weight"></div>
+<div><label class="f">Height (cm)</label><input id="pHeight" type="number" placeholder="Your height"></div></div>
+<div class="row"><div><label class="f">Age</label><input id="pAge" type="number" placeholder="Your age"></div>
+<div><label class="f">Sex</label><select id="pSex"><option value="">Choose</option><option value="male">Male</option><option value="female">Female</option></select></div></div>
+<div class="row"><div><label class="f">Activity</label><select id="pAct"><option value="">Choose activity</option><option value="1.2">Light (desk, little exercise)</option><option value="1.375">Light exercise 1–3 days/week</option><option value="1.55">Moderate exercise 3–5 days/week</option><option value="1.725">Hard exercise 6–7 days/week</option></select></div>
+<div><label class="f">Goal</label><select id="pGoal"><option value="">Choose goal</option><option value="0">Stay same weight</option><option value="-500">Lose weight (−500 kcal)</option><option value="300">Gain weight (+300 kcal)</option></select></div></div>
 <button class="act" id="saveProfile">Save &amp; calculate</button>
 <p id="profileOut" style="font-size:18px"></p>
 <small>BMI = weight ÷ height². Daily need estimated with the standard Mifflin–St Jeor formula × activity. Estimate only, not medical advice.</small></div>
@@ -116,7 +116,7 @@ section[id^=tab-] .bar i{background:var(--page)}section[id^=tab-] input[type=che
 
 <section id="tab-fasting" hidden>
 <div class="card"><h2>Medals &amp; rank</h2><div class="big" id="rank">No medal yet</div><p id="medals">0 medals</p><small>Bronze 1 · Silver 7 · Gold 14 · Platinum 30 · Diamond 60 · Grand Master 100 completed days.</small></div>
-<div class="card"><h2>Today's fast</h2><div class="timer" id="timer">00:00:00</div><p>Milestones 12h · 16h · 20h · 24h, then daily. Herb-tea fast.</p>
+<div class="card"><h2>Today's fast</h2><div class="timer" id="timer">00:00:00</div><p>Milestones 12h · 16h · 20h · 24h, then daily. Choose a fasting window that suits you.</p>
 <button class="act" id="startFast">I started fast</button><button class="alt" id="endFast">End fast &amp; claim medal</button></div>
 <div class="card"><h2>Trust chain</h2><p id="chainStatus" class="ok">Chain empty — log something.</p><ol id="chain"></ol>
 <button class="alt" id="verify">Verify chain</button><button class="alt" id="tamper">Tamper test</button>
@@ -124,14 +124,14 @@ section[id^=tab-] .bar i{background:var(--page)}section[id^=tab-] input[type=che
 </section>
 
 <section id="tab-routine" hidden>
-<div class="card"><h2>My personal routine</h2><p id="routinePct">0% · 0 of 17 parts</p><ol id="routineList" style="list-style:none;padding:0"></ol>
+<div class="card"><h2>My personal routine</h2><p id="routinePct">0% · 0 of 12 parts</p><ol id="routineList" style="list-style:none;padding:0"></ol>
 <button class="act" id="doneRoutine">Log routine done</button></div>
 </section>
 
 <section class="install" id="installCard"><h2 style="color:#fff">Put Leke Fitness on your phone</h2>
 <button id="installBtn">PUT ON MY PHONE</button><p id="installHelp">Tap, then <b>Add to Home Screen</b> → <b>Add</b>. Icon like Facebook.</p>
 <p><a href="https://docs.google.com/forms/d/e/1FAIpQLScyCSXl8u6xWX0e402OhLXUCbLkWbd2DZVX8itwuq-bmNrDEg/viewform" target="_blank" rel="noopener" style="color:#f5c542;font-weight:800">Quick sign up (30 seconds)</a> <span style="color:#c7d2f2">· free · no payment</span></p></section>
-</main><div class="ver">Leke Fitness · version <span id="appVersion">v10</span> · updates automatically</div><div id="updateBanner" hidden><span><b>Update ready</b><br>Tap refresh — your saved data stays.</span><button id="updateBtn">Refresh</button></div><script>
+</main><div class="ver">Leke Fitness · version <span id="appVersion">v11</span> · updates automatically</div><div id="updateBanner" hidden><span><b>Update ready</b><br>Tap refresh — your saved data stays.</span><button id="updateBtn">Refresh</button></div><script>
 const $=id=>document.getElementById(id);
 const now=new Date(),even=now.getDate()%2===0;
 const days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -148,9 +148,9 @@ $("sessions").innerHTML=[["12:00 NOON",noon],["21:00 EVENING",evening]].map(([wh
 function tick(){const d=new Date();$("clock").textContent=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");$("clockday").textContent=days[d.getDay()].toUpperCase()}
 tick();setInterval(tick,20000);
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));["workout","calories","fasting","routine"].forEach(t=>$("tab-"+t).hidden=t!==b.dataset.tab);scrollTo({top:0,behavior:"smooth"})});
-const routineItems=["08:46 House song","Herb-tea fast (all day)","09:00 Fitness break","10:00 Fitness break","11:00 Fitness break","12:00 Session","13:00 Fitness break","14:00 Fitness break","15:00 Fitness break","16:00 Fitness break","17:00 Fitness break","18:00 Fitness break","19:00 Fitness break","20:00 Fitness break","21:00 Session","One meal, late evening","Before bed: weight & sleep check"];
+const routineItems=["Morning check-in","Breakfast logged","Movement break","Workout session","Lunch logged","Movement break","Dinner logged","Snacks logged","Water check","Evening walk or stretch","Weight check (optional)","Sleep check"];
 $("routineList").innerHTML=routineItems.map(r=>`<li><label><input type="checkbox" class="rt"> ${r}</label></li>`).join("");
-document.addEventListener("change",e=>{if(e.target.classList.contains("rt")){const n=document.querySelectorAll(".rt:checked").length;$("routinePct").textContent=Math.round(n/17*100)+"% · "+n+" of 17 parts"}});
+document.addEventListener("change",e=>{if(e.target.classList.contains("rt")){const n=document.querySelectorAll(".rt:checked").length;$("routinePct").textContent=Math.round(n/routineItems.length*100)+"% · "+n+" of "+routineItems.length+" parts"}});
 let chain=JSON.parse(localStorage.getItem("lekeFitnessChain")||"[]"),fastStart=+localStorage.getItem("lekeFastStart")||0;
 async function hash(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 async function add(type,detail){const prev=chain.length?chain[chain.length-1].hash:"GENESIS";const e={n:chain.length+1,type,detail,at:new Date().toISOString(),prev};e.hash=await hash(JSON.stringify(e));chain.push(e);localStorage.setItem("lekeFitnessChain",JSON.stringify(chain));render()}
@@ -183,7 +183,7 @@ if(profile){const bmi=(profile.w/((profile.h/100)**2)).toFixed(1);$("profileOut"
 function saveCal(){localStorage.setItem("lekeCalLog",JSON.stringify(calLog));renderCal()}
 if(profile){$("pWeight").value=profile.w;$("pHeight").value=profile.h;$("pAge").value=profile.a;$("pSex").value=profile.sex;$("pAct").value=profile.act;$("pGoal").value=profile.goal}
 $("saveProfile").onclick=()=>{const w=+$("pWeight").value,h=+$("pHeight").value,a=+$("pAge").value;
-if(!w||!h||!a)return alert("Enter weight, height and age");
+if(!w||!h||!a||!$("pSex").value||!$("pAct").value||$("pGoal").value==="")return alert("Enter weight, height, age, sex, activity and goal");
 profile={w,h,a,sex:$("pSex").value,act:+$("pAct").value,goal:+$("pGoal").value};
 localStorage.setItem("lekeCalProfile",JSON.stringify(profile));renderCal();add("weight","Weight "+w+"kg, BMI "+(w/((h/100)**2)).toFixed(1)+", daily need est. "+dailyNeed()+" kcal")};
 $("addFood").onclick=()=>{let kcal=+$("foodKcal").value;const per100=+$("foodPer100").value,grams=+$("foodGrams").value;
