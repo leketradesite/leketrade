@@ -311,7 +311,7 @@ img{image-rendering:auto}
 <p><b>No “Add to Home Screen” in the list?</b> Scroll to the very bottom of that list → <b>Edit Actions</b> → turn <b>Add to Home Screen</b> on → back → tap it → <b>Add</b>.</p>
 <p><b>Android (Chrome):</b> menu <b>⋮ → Install app</b> (or Add to Home screen).</p></div>
 <p><a href="https://docs.google.com/forms/d/e/1FAIpQLScyCSXl8u6xWX0e402OhLXUCbLkWbd2DZVX8itwuq-bmNrDEg/viewform" target="_blank" rel="noopener" style="color:#f5c542;font-weight:800">Quick sign up (30 seconds)</a> <span style="color:#c7d2f2">· free · no payment · optional</span></p></section>
-</div><section id="view-suggestions" class="houseview card tellUs" style="--hc:var(--lt-a)" hidden aria-labelledby="tellUsH"><a class="back" href="#hub">← All houses</a><h2 id="tellUsH">🎙️ Tell Us</h2><p><b>Tell us what to add.</b></p><p>Send a voice note with anything you think we should add. Max 2 minutes.</p><p class="tellPrivacy">Nothing is sent until you tap Send and choose an app. We do not store your recording here. Your email is used only to reply — no spam.</p><label>Your name (optional)<input id="tellName" autocomplete="name" placeholder="Name"></label><label>Your email (required, so we can reply)<input id="tellEmail" type="email" required autocomplete="email" inputmode="email" placeholder="you@example.com"></label><label>Or type your idea (optional)<textarea id="tellText" placeholder="What should we add?"></textarea></label><div class="tellBtns"><button type="button" class="act" id="tellRecord">● Record voice note</button><button type="button" class="act" id="tellStop" hidden>■ Stop</button><span class="tellTimer" id="tellTimer" aria-live="polite">0:00</span></div><audio id="tellAudio" controls hidden></audio><div class="tellBtns"><button type="button" class="act" id="tellDelete" hidden>Delete / re-record</button><button type="button" class="act" id="tellSend">Send suggestion</button></div><p class="tellStatus" id="tellStatus" aria-live="polite"></p><p id="tellFallback" class="tellPrivacy" hidden>Voice recording is not supported in this browser. Type your idea above, then tap Send suggestion to email or share it.</p></section></main><div class="ver">LekeTrade app · version <span id="appVersion">v38</span> · updates automatically</div><div id="updateBanner" hidden><span><b>Update ready — tap to update</b><br>No deleting. Your saved data stays.</span><button id="updateBtn">Update now</button></div><script>
+</div><section id="view-suggestions" class="houseview card tellUs" style="--hc:var(--lt-a)" hidden aria-labelledby="tellUsH"><a class="back" href="#hub">← All houses</a><h2 id="tellUsH">🎙️ Tell Us</h2><p><b>Tell us what to add.</b></p><p>Voice note, idea or complaint — tap Send and it goes straight to us. No sharing, no other app. Max 2 minutes.</p><p class="tellPrivacy">Sent directly to SUMMUM X (summumxltd@gmail.com inbox team). Your email is used only to reply — no spam. Voice notes are sent as audio we can listen to, with a written transcript when your phone provides one.</p><label>Your name (optional)<input id="tellName" autocomplete="name" placeholder="Name"></label><label>Your email (required, so we can reply)<input id="tellEmail" type="email" required autocomplete="email" inputmode="email" placeholder="you@example.com"></label><label>Type<select id="tellType"><option>Suggestion</option><option>Complaint</option><option>Help</option><option>Other</option></select></label><label>Or type your message (optional if voice note)<textarea id="tellText" placeholder="What should we add?"></textarea></label><input id="tellHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><div class="tellBtns"><button type="button" class="act" id="tellRecord">● Record voice note</button><button type="button" class="act" id="tellStop" hidden>■ Stop</button><span class="tellTimer" id="tellTimer" aria-live="polite">0:00</span></div><audio id="tellAudio" controls hidden></audio><div class="tellBtns"><button type="button" class="act" id="tellDelete" hidden>Delete / re-record</button><button type="button" class="act" id="tellSend">Send straight to us</button></div><p class="tellStatus" id="tellStatus" aria-live="polite"></p><p id="tellFallback" class="tellPrivacy" hidden>Voice recording is not supported in this browser. Type your message above, then tap Send straight to us.</p></section></main><div class="ver">LekeTrade app · version <span id="appVersion">v39</span> · updates automatically</div><div id="updateBanner" hidden><span><b>Update ready — tap to update</b><br>No deleting. Your saved data stays.</span><button id="updateBtn">Update now</button></div><script>
 const $=id=>document.getElementById(id);
 const now=new Date(),even=now.getDate()%2===0;
 const days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -611,7 +611,7 @@ const installedApp=matchMedia("(display-mode: standalone)").matches||navigator.s
 if(installedApp)$("installCard").hidden=true;
 let deferred=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});
 $("installBtn").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;return}$("installHelp").scrollIntoView({behavior:"smooth",block:"center"})};
-const APP_VERSION="v38";document.getElementById("appVersion").textContent=APP_VERSION;
+const APP_VERSION="v39";document.getElementById("appVersion").textContent=APP_VERSION;
 const versionNum=v=>{const m=String(v||"").match(/(\d+)/);return m?+m[1]:0};
 const isNewerVersion=(latest,current)=>versionNum(latest)>versionNum(current);
 let swReg=null,updateWorker=null,refreshing=false;
@@ -639,37 +639,41 @@ if("serviceWorker" in navigator){
 }else{checkVersion();addEventListener("focus",checkVersion)}
 </script><script>
 (()=>{const $=id=>document.getElementById(id),recBtn=$('tellRecord'),stopBtn=$('tellStop'),delBtn=$('tellDelete'),sendBtn=$('tellSend'),audio=$('tellAudio'),status=$('tellStatus'),timer=$('tellTimer');
-let recorder=null,stream=null,chunks=[],blob=null,url='',started=0,tick=null;
+let recorder=null,stream=null,chunks=[],blob=null,url='',started=0,tick=null,transcript='',recog=null;
 const supported=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
 if(!supported){recBtn.disabled=true;$('tellFallback').hidden=false}
 const fmt=sec=>Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
 function setStatus(t){status.textContent=t}
-function clearAudio(){if(url)URL.revokeObjectURL(url);url='';blob=null;audio.removeAttribute('src');audio.hidden=true;delBtn.hidden=true;timer.textContent='0:00'}
-function stopStream(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;clearInterval(tick)}
+function clearAudio(){if(url)URL.revokeObjectURL(url);url='';blob=null;transcript='';audio.removeAttribute('src');audio.hidden=true;delBtn.hidden=true;timer.textContent='0:00'}
+function stopStream(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;clearInterval(tick);if(recog){try{recog.stop()}catch(e){}recog=null}}
 recBtn.onclick=async()=>{if(!supported)return;clearAudio();try{stream=await navigator.mediaDevices.getUserMedia({audio:true});
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(SR){try{recog=new SR();recog.continuous=true;recog.interimResults=false;recog.lang='en-GB';recog.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)transcript+=e.results[i][0].transcript+' '};recog.onerror=()=>{};recog.start()}catch(e){recog=null}}
  const types=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'];const mime=types.find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t));
- recorder=new MediaRecorder(stream,mime?{mimeType:mime}:undefined);chunks=[];
+ recorder=new MediaRecorder(stream,Object.assign(mime?{mimeType:mime}:{}, {audioBitsPerSecond:24000}));chunks=[];
  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
- recorder.onstop=()=>{stopStream();blob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});url=URL.createObjectURL(blob);audio.src=url;audio.hidden=false;delBtn.hidden=false;recBtn.hidden=false;stopBtn.hidden=true;setStatus('Voice note ready. Play it back, then tap Send suggestion.')};
+ recorder.onstop=()=>{stopStream();blob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});url=URL.createObjectURL(blob);audio.src=url;audio.hidden=false;delBtn.hidden=false;recBtn.hidden=false;stopBtn.hidden=true;setStatus('Voice note ready. Play it back, add your email, then tap Send straight to us.')};
  recorder.start();started=Date.now();recBtn.hidden=true;stopBtn.hidden=false;setStatus('Recording… tap Stop when finished.');
  tick=setInterval(()=>{const sec=Math.floor((Date.now()-started)/1000);timer.textContent=fmt(Math.min(sec,120));if(sec>=120&&recorder.state==='recording')recorder.stop()},250);
-}catch(e){stopStream();setStatus('Microphone not allowed. You can type your idea instead, then tap Send suggestion.')}};
+}catch(e){stopStream();setStatus('Microphone not allowed. You can type your message instead, then tap Send.')}};
 stopBtn.onclick=()=>{if(recorder&&recorder.state==='recording')recorder.stop()};
-delBtn.onclick=()=>{clearAudio();setStatus('Deleted. Record again or type your idea.')};
+delBtn.onclick=()=>{clearAudio();setStatus('Deleted. Record again or type your message.')};
 function validEmail(){const el=$('tellEmail'),v=el.value.trim();const ok=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);el.setCustomValidity(ok?'':'Enter a valid email so we can reply.');if(!ok){el.reportValidity();el.focus();setStatus('Please add a valid email so we can reply.')}return ok?v:''}
-sendBtn.onclick=async()=>{const email=validEmail();if(!email)return;const name=$('tellName').value.trim(),idea=$('tellText').value.trim();
- if(!blob&&!idea){setStatus('Record a voice note or type your idea first.');return}
- const text='Leke Fitness suggestion'+(name?'\nFrom: '+name:'')+'\nReply to: '+email+(idea?'\nIdea: '+idea:'')+'\n(Email for reply only — no spam.)';
- const mail='mailto:summumxltd@gmail.com?subject='+encodeURIComponent('Leke Fitness suggestion')+'&body='+encodeURIComponent(text+(blob?'\n\nPlease attach the downloaded voice note file before sending.':''));
+const ENDPOINT='https://docs.google.com/forms/d/e/1FAIpQLSdC0IR6ttbNvQ7LET3k8qvLPPbTreD_ypJwtOMwkPbszkHNRA/formResponse';
+async function postField(email,name,type,message){const fd=new FormData();fd.append('entry.105767037',email);fd.append('entry.213451778',name);fd.append('entry.141241802',type);fd.append('entry.1955811252',message);await fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:fd})}
+sendBtn.onclick=async()=>{if($('tellHp').value)return;const email=validEmail();if(!email)return;const name=$('tellName').value.trim(),idea=$('tellText').value.trim(),kind=$('tellType').value;
+ if(!blob&&!idea){setStatus('Record a voice note or type your message first.');return}
+ sendBtn.disabled=true;setStatus('Sending straight to us…');
  try{
-  if(blob){const ext=(blob.type.includes('mp4')?'m4a':blob.type.includes('ogg')?'ogg':'webm');
-   const file=new File([blob],'leke-fitness-voice-note.'+ext,{type:blob.type||'audio/webm'});
-   if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){await navigator.share({title:'Leke Fitness suggestion',text,files:[file]});setStatus('Share sheet opened — choose WhatsApp, email or another app to finish sending.');return}
-   const a=document.createElement('a');a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();
-   setStatus('Voice note downloaded. Email opening — attach the downloaded file, then send.');setTimeout(()=>location.href=mail,600);return}
-  if(navigator.share){await navigator.share({title:'Leke Fitness suggestion',text});setStatus('Share sheet opened — choose an app to finish sending.')}
-  else{location.href=mail;setStatus('Email opening — tap Send in your email app.')}
- }catch(e){if(e&&e.name==='AbortError')setStatus('Not sent. Your suggestion is still here.');else{location.href=mail;setStatus('Sharing did not work. Email opening instead.')}}};
+  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  let msg=(idea||'(voice note only)')+(transcript.trim()?'\n\nVoice transcript: '+transcript.trim():'')+(blob?'\n\n[Voice audio attached in following parts, id '+id+']':'');
+  await postField(email,name,kind+':'+id,msg);
+  if(blob){const buf=new Uint8Array(await blob.arrayBuffer());let bin='';for(let i=0;i<buf.length;i+=8192)bin+=String.fromCharCode.apply(null,buf.subarray(i,i+8192));const b64=btoa(bin);
+   const ext=blob.type.includes('mp4')?'m4a':blob.type.includes('ogg')?'ogg':'webm';const parts=[];for(let i=0;i<b64.length;i+=16000)parts.push(b64.slice(i,i+16000));
+   for(let i=0;i<parts.length;i++){setStatus('Sending voice note… part '+(i+1)+' of '+parts.length);await postField(email,name,'voice-chunk:'+id+':'+(i+1)+'/'+parts.length+':'+ext,parts[i])}}
+  setStatus('Sent ✓ Straight to us — thank you. We reply to '+email+'.');$('tellText').value='';clearAudio();
+ }catch(e){setStatus('Sending failed — check internet and tap Send again. Nothing was shared.')}
+ sendBtn.disabled=false};
 })();
 </script>
 <script>
