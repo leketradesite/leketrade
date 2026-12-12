@@ -87,7 +87,7 @@ section[id^=tab-] .bar i{background:var(--page)}section[id^=tab-] input[type=che
 .anim-armA{animation:demoArmA .8s ease-in-out infinite;transform-origin:50% 0%}
 .anim-armB{animation:demoArmB .8s ease-in-out infinite;transform-origin:50% 0%}
 @media(prefers-reduced-motion:reduce){.demoFig *{animation:none!important}.exBtn .chev{transition:none}}
-</style></head><body>
+.tellUs{border-top:6px solid var(--lt-a,#ab47bc)}.tellUs label{font-weight:700;display:block;margin-top:10px}.tellUs textarea{font:inherit;padding:12px;border:1px solid var(--line);border-radius:12px;width:100%;margin:4px 0 10px;background:#fff;min-height:76px}.tellBtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.tellBtns button{min-height:48px}.tellTimer{font-family:"Barlow Condensed";font-size:30px;font-weight:700}.tellStatus{font-weight:700}.tellUs audio{width:100%;margin:8px 0}.tellPrivacy{color:var(--muted)}</style></head><body>
 <header class="brand"><img src="icon.svg" alt="LekeTrade" width="180" height="180" style="display:block;margin:auto;border-radius:28px"></header><div class="rainbow"></div>
 <main class="wrap">
 <div class="eyebrow">Leke Fitness — Daily Workout</div>
@@ -177,7 +177,7 @@ section[id^=tab-] .bar i{background:var(--page)}section[id^=tab-] input[type=che
 <p><b>No “Add to Home Screen” in the list?</b> Scroll to the very bottom of that list → <b>Edit Actions</b> → turn <b>Add to Home Screen</b> on → back → tap it → <b>Add</b>.</p>
 <p><b>Android (Chrome):</b> menu <b>⋮ → Install app</b> (or Add to Home screen).</p></div>
 <p><a href="https://docs.google.com/forms/d/e/1FAIpQLScyCSXl8u6xWX0e402OhLXUCbLkWbd2DZVX8itwuq-bmNrDEg/viewform" target="_blank" rel="noopener" style="color:#f5c542;font-weight:800">Quick sign up (30 seconds)</a> <span style="color:#c7d2f2">· free · no payment · optional</span></p></section>
-</main><div class="ver">Leke Fitness · version <span id="appVersion">v16</span> · updates automatically</div><div id="updateBanner" hidden><span><b>Update ready — tap to update</b><br>No deleting. Your saved data stays.</span><button id="updateBtn">Update now</button></div><script>
+<section class="card tellUs" id="tellUs" aria-labelledby="tellUsH"><h2 id="tellUsH">Tell us what to add</h2><p>Send a voice note with anything you think Leke Fitness should add. Max 2 minutes.</p><p class="tellPrivacy">Nothing is sent until you tap Send and choose an app. We do not store your recording here. Your email is used only to reply — no spam.</p><label>Your name (optional)<input id="tellName" autocomplete="name" placeholder="Name"></label><label>Your email (required, so we can reply)<input id="tellEmail" type="email" required autocomplete="email" inputmode="email" placeholder="you@example.com"></label><label>Or type your idea (optional)<textarea id="tellText" placeholder="What should we add?"></textarea></label><div class="tellBtns"><button type="button" class="act" id="tellRecord">● Record voice note</button><button type="button" class="act" id="tellStop" hidden>■ Stop</button><span class="tellTimer" id="tellTimer" aria-live="polite">0:00</span></div><audio id="tellAudio" controls hidden></audio><div class="tellBtns"><button type="button" class="act" id="tellDelete" hidden>Delete / re-record</button><button type="button" class="act" id="tellSend">Send suggestion</button></div><p class="tellStatus" id="tellStatus" aria-live="polite"></p><p id="tellFallback" class="tellPrivacy" hidden>Voice recording is not supported in this browser. Type your idea above, then tap Send suggestion to email or share it.</p></section></main><div class="ver">Leke Fitness · version <span id="appVersion">v17</span> · updates automatically</div><div id="updateBanner" hidden><span><b>Update ready — tap to update</b><br>No deleting. Your saved data stays.</span><button id="updateBtn">Update now</button></div><script>
 const $=id=>document.getElementById(id);
 const now=new Date(),even=now.getDate()%2===0;
 const days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -421,7 +421,7 @@ const installedApp=matchMedia("(display-mode: standalone)").matches||navigator.s
 if(installedApp)$("installCard").hidden=true;
 let deferred=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});
 $("installBtn").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;return}$("installHelp").scrollIntoView({behavior:"smooth",block:"center"})};
-const APP_VERSION="v16";document.getElementById("appVersion").textContent=APP_VERSION;
+const APP_VERSION="v17";document.getElementById("appVersion").textContent=APP_VERSION;
 const versionNum=v=>{const m=String(v||"").match(/(\d+)/);return m?+m[1]:0};
 const isNewerVersion=(latest,current)=>versionNum(latest)>versionNum(current);
 let swReg=null,updateWorker=null,refreshing=false;
@@ -447,4 +447,38 @@ if("serviceWorker" in navigator){
    w.addEventListener("statechange",()=>{if(w.state==="installed"&&navigator.serviceWorker.controller)showUpdate(w)})});
  }).catch(()=>{checkVersion()});
 }else{checkVersion();addEventListener("focus",checkVersion)}
+</script><script>
+(()=>{const $=id=>document.getElementById(id),recBtn=$('tellRecord'),stopBtn=$('tellStop'),delBtn=$('tellDelete'),sendBtn=$('tellSend'),audio=$('tellAudio'),status=$('tellStatus'),timer=$('tellTimer');
+let recorder=null,stream=null,chunks=[],blob=null,url='',started=0,tick=null;
+const supported=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+if(!supported){recBtn.disabled=true;$('tellFallback').hidden=false}
+const fmt=sec=>Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
+function setStatus(t){status.textContent=t}
+function clearAudio(){if(url)URL.revokeObjectURL(url);url='';blob=null;audio.removeAttribute('src');audio.hidden=true;delBtn.hidden=true;timer.textContent='0:00'}
+function stopStream(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;clearInterval(tick)}
+recBtn.onclick=async()=>{if(!supported)return;clearAudio();try{stream=await navigator.mediaDevices.getUserMedia({audio:true});
+ const types=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'];const mime=types.find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t));
+ recorder=new MediaRecorder(stream,mime?{mimeType:mime}:undefined);chunks=[];
+ recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+ recorder.onstop=()=>{stopStream();blob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});url=URL.createObjectURL(blob);audio.src=url;audio.hidden=false;delBtn.hidden=false;recBtn.hidden=false;stopBtn.hidden=true;setStatus('Voice note ready. Play it back, then tap Send suggestion.')};
+ recorder.start();started=Date.now();recBtn.hidden=true;stopBtn.hidden=false;setStatus('Recording… tap Stop when finished.');
+ tick=setInterval(()=>{const sec=Math.floor((Date.now()-started)/1000);timer.textContent=fmt(Math.min(sec,120));if(sec>=120&&recorder.state==='recording')recorder.stop()},250);
+}catch(e){stopStream();setStatus('Microphone not allowed. You can type your idea instead, then tap Send suggestion.')}};
+stopBtn.onclick=()=>{if(recorder&&recorder.state==='recording')recorder.stop()};
+delBtn.onclick=()=>{clearAudio();setStatus('Deleted. Record again or type your idea.')};
+function validEmail(){const el=$('tellEmail'),v=el.value.trim();const ok=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);el.setCustomValidity(ok?'':'Enter a valid email so we can reply.');if(!ok){el.reportValidity();el.focus();setStatus('Please add a valid email so we can reply.')}return ok?v:''}
+sendBtn.onclick=async()=>{const email=validEmail();if(!email)return;const name=$('tellName').value.trim(),idea=$('tellText').value.trim();
+ if(!blob&&!idea){setStatus('Record a voice note or type your idea first.');return}
+ const text='Leke Fitness suggestion'+(name?'\nFrom: '+name:'')+'\nReply to: '+email+(idea?'\nIdea: '+idea:'')+'\n(Email for reply only — no spam.)';
+ const mail='mailto:summumxltd@gmail.com?subject='+encodeURIComponent('Leke Fitness suggestion')+'&body='+encodeURIComponent(text+(blob?'\n\nPlease attach the downloaded voice note file before sending.':''));
+ try{
+  if(blob){const ext=(blob.type.includes('mp4')?'m4a':blob.type.includes('ogg')?'ogg':'webm');
+   const file=new File([blob],'leke-fitness-voice-note.'+ext,{type:blob.type||'audio/webm'});
+   if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){await navigator.share({title:'Leke Fitness suggestion',text,files:[file]});setStatus('Share sheet opened — choose WhatsApp, email or another app to finish sending.');return}
+   const a=document.createElement('a');a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();
+   setStatus('Voice note downloaded. Email opening — attach the downloaded file, then send.');setTimeout(()=>location.href=mail,600);return}
+  if(navigator.share){await navigator.share({title:'Leke Fitness suggestion',text});setStatus('Share sheet opened — choose an app to finish sending.')}
+  else{location.href=mail;setStatus('Email opening — tap Send in your email app.')}
+ }catch(e){if(e&&e.name==='AbortError')setStatus('Not sent. Your suggestion is still here.');else{location.href=mail;setStatus('Sharing did not work. Email opening instead.')}}};
+})();
 </script></body></html>
