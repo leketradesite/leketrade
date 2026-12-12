@@ -2232,6 +2232,7 @@
         <a class="btn btn-wa" id="findBtn" href="https://wa.me/447359751743" target="_blank" rel="noopener">Ask on WhatsApp</a>
       </div>
       <p style="color:var(--muted);font-size:.96rem;margin-top:16px">Got something to sell instead? Message us a photo and your price — if it works, we'll make you an offer.</p>
+      <a class="btn btn-wa" style="margin-top:12px" href="https://wa.me/447359751743?text=Hi%20LekeTrade%2C%20I%27ve%20got%20something%20to%20sell.%20Here%27s%20a%20photo%20and%20my%20price%3A" target="_blank" rel="noopener">Sell on WhatsApp</a>
     </div>
   </div>
 </section>
@@ -3259,7 +3260,13 @@
         waBtn("Register interest on WhatsApp", "Hi LekeTrade, I'm interested in Leke Club.")
     },
     {
-      keys: ["finds", "find", "buy and sell", "buy & sell", "trainers", "sell", "selling", "bargain", "hunt"],
+      keys: ["sell my", "selling", "sell", "offer"],
+      html: "Got something to sell? Message us a photo and your price — if it works, we'll make you an offer. " +
+        jump("#finds", "Go to Buy & Sell") + " " +
+        '<a class="wa-link" href="https://wa.me/447359751743?text=Hi%20LekeTrade%2C%20I%27ve%20got%20something%20to%20sell.%20Here%27s%20a%20photo%20and%20my%20price%3A" target="_blank" rel="noopener">Sell on WhatsApp</a>'
+    },
+    {
+      keys: ["finds", "find", "buy and sell", "buy & sell", "trainers", "bargain", "hunt"],
       html: "<b>Leke Finds</b> buys and sells trainers and branded clothing, checked genuine. Tell us the item, size and budget in the Buy &amp; Sell section and we will hunt to order — or, if you have something to sell, message us a photo on WhatsApp for an offer. " +
         jump("#finds", "Go to Buy & Sell") + " " +
         waBtn("Ask on WhatsApp", "Hi LekeTrade, I'm looking for something.")
