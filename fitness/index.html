@@ -33,6 +33,29 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--orange);vertical-
 .install{background:var(--navy);color:#fff;border-radius:18px;padding:20px;margin:16px 0}.install button{background:var(--gold);color:#201503;border:0;border-radius:14px;padding:16px 20px;font:inherit;font-weight:800;width:100%;font-size:19px;cursor:pointer}
 code{word-break:break-all;color:var(--teal);font-size:12px}.ok{color:var(--teal);font-weight:700}
 #updateBanner{position:fixed;left:12px;right:12px;bottom:12px;z-index:99;background:var(--navy);color:#fff;border-radius:16px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;gap:12px;align-items:center;justify-content:space-between}#updateBanner button{background:var(--gold);color:#201503;border:0;border-radius:99px;padding:12px 18px;font:inherit;font-weight:800;cursor:pointer;white-space:nowrap}.ver{text-align:center;color:var(--muted);font-size:13px;padding:10px}
+
+/* §53 LekeTrade letter colours — sampled exact from canonical icon artwork */
+:root{--lt-L:#00bfa5;--lt-e1:#42a5f5;--lt-k:#ffd54f;--lt-e2:#ff7093;--lt-T:#ffffff;--lt-r:#66bb6a;--lt-a:#ab47bc;--lt-d:#ff7043;--lt-e3:#ffc107}
+.rainbow{height:8px;background:linear-gradient(90deg,var(--lt-L) 0 11%,var(--lt-e1) 11% 22%,var(--lt-k) 22% 33%,var(--lt-e2) 33% 44%,var(--lt-T) 44% 55%,var(--lt-r) 55% 66%,var(--lt-a) 66% 77%,var(--lt-d) 77% 88%,var(--lt-e3) 88% 100%)}
+.tab[data-tab=workout]{border-color:var(--lt-L)}.tab[data-tab=workout] .dot{color:var(--lt-L)}.tab[data-tab=workout].on{background:var(--lt-L);color:#03251f}
+.tab[data-tab=calories]{border-color:var(--lt-d)}.tab[data-tab=calories] .dot{color:var(--lt-d)}.tab[data-tab=calories].on{background:var(--lt-d);color:#2a0e04}
+.tab[data-tab=fasting]{border-color:var(--lt-e2)}.tab[data-tab=fasting] .dot{color:var(--lt-e2)}.tab[data-tab=fasting].on{background:var(--lt-e2);color:#2b0a16}
+.tab[data-tab=routine]{border-color:var(--lt-a)}.tab[data-tab=routine] .dot{color:var(--lt-a)}.tab[data-tab=routine].on{background:var(--lt-a);color:#fff}
+#tab-workout{--page:var(--lt-L);--page-ink:#00796b;--page-btn-ink:#03251f}
+#tab-calories{--page:var(--lt-d);--page-ink:#d84315;--page-btn-ink:#2a0e04}
+#tab-fasting{--page:var(--lt-e2);--page-ink:#c2185b;--page-btn-ink:#2b0a16}
+#tab-routine{--page:var(--lt-a);--page-ink:#7b1fa2;--page-btn-ink:#fff}
+section[id^=tab-] .card{border-top:6px solid var(--page)}
+section[id^=tab-] h2{color:var(--page-ink)}section[id^=tab-] h3{border-bottom-color:var(--page)}
+section[id^=tab-] button.act{background:var(--page);color:var(--page-btn-ink)}
+section[id^=tab-] .bar i{background:var(--page)}section[id^=tab-] input[type=checkbox]{accent-color:var(--page)}
+#tab-workout .upnext{border-top:6px solid var(--lt-L)}#tab-workout .orange{color:#00796b}
+#tab-calories .orange{color:#d84315}
+.meal-morning{--meal:var(--lt-k)}.meal-lunch{--meal:var(--lt-r)}.meal-dinner{--meal:var(--lt-e2)}.meal-snacks{--meal:var(--lt-e3)}
+#meals .card{border-top:6px solid var(--meal)}
+.letterlegend{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 14px;font-size:13px;font-weight:700;color:var(--muted)}
+.letterlegend .chip{border-radius:99px;padding:4px 10px;color:#07122e}.letterlegend .chip b{font-size:15px}
+.install{border-top:8px solid var(--lt-k)}.install button{background:var(--lt-k)}
 </style></head><body>
 <header class="brand"><img src="icon.svg" alt="LekeTrade" width="180" height="180" style="display:block;margin:auto;border-radius:28px"></header><div class="rainbow"></div>
 <main class="wrap">
@@ -41,7 +64,8 @@ code{word-break:break-all;color:var(--teal);font-size:12px}.ok{color:var(--teal)
 <div class="pills"><span class="pill">Flat treadmill</span><span class="pill">25kg dumbbells</span><span class="pill">Bench</span></div></div>
 <div class="clock"><span id="clock">--:--</span><small id="clockday"></small></div></div>
 <div class="rule"></div>
-<nav class="tabs"><button class="tab on" data-tab="workout">Workout</button><button class="tab" data-tab="calories"><span class="dot">●</span> Calories</button><button class="tab" data-tab="fasting"><span class="dot">●</span> Fasting medals</button><button class="tab" data-tab="routine"><span class="dot">●</span> My personal routine</button></nav>
+<nav class="tabs"><button class="tab on" data-tab="workout"><span class="dot">●</span> Workout</button><button class="tab" data-tab="calories"><span class="dot">●</span> Calories</button><button class="tab" data-tab="fasting"><span class="dot">●</span> Fasting medals</button><button class="tab" data-tab="routine"><span class="dot">●</span> My personal routine</button></nav>
+<div class="letterlegend"><span>Page colours from the LekeTrade letters:</span><span class="chip" style="background:var(--lt-L)"><b>L</b> Workout</span><span class="chip" style="background:var(--lt-d)"><b>d</b> Calories</span><span class="chip" style="background:var(--lt-e2)"><b>e</b> Fasting medals</span><span class="chip" style="background:var(--lt-a);color:#fff"><b>a</b> Routine</span></div>
 
 <section id="tab-workout">
 <div class="upnext"><div><small>UP NEXT</small><div class="t" id="upTitle"></div></div><div class="when" id="upWhen"></div></div>
@@ -107,7 +131,7 @@ code{word-break:break-all;color:var(--teal);font-size:12px}.ok{color:var(--teal)
 <section class="install" id="installCard"><h2 style="color:#fff">Put Leke Fitness on your phone</h2>
 <button id="installBtn">PUT ON MY PHONE</button><p id="installHelp">Tap, then <b>Add to Home Screen</b> → <b>Add</b>. Icon like Facebook.</p>
 <p><a href="https://docs.google.com/forms/d/e/1FAIpQLScyCSXl8u6xWX0e402OhLXUCbLkWbd2DZVX8itwuq-bmNrDEg/viewform" target="_blank" rel="noopener" style="color:#f5c542;font-weight:800">Quick sign up (30 seconds)</a> <span style="color:#c7d2f2">· free · no payment</span></p></section>
-</main><div class="ver">Leke Fitness · version <span id="appVersion">v9</span> · updates automatically</div><div id="updateBanner" hidden><span><b>Update ready</b><br>Tap refresh — your saved data stays.</span><button id="updateBtn">Refresh</button></div><script>
+</main><div class="ver">Leke Fitness · version <span id="appVersion">v10</span> · updates automatically</div><div id="updateBanner" hidden><span><b>Update ready</b><br>Tap refresh — your saved data stays.</span><button id="updateBtn">Refresh</button></div><script>
 const $=id=>document.getElementById(id);
 const now=new Date(),even=now.getDate()%2===0;
 const days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -153,7 +177,7 @@ $("calEaten").textContent=eaten;$("calNeed").textContent=need||"—";
 $("calLeft").textContent=need?(eaten<=need?(need-eaten)+" kcal left today (estimate).":(eaten-need)+" kcal over today's estimate."):"Add your details below to see your estimated daily need.";
 $("calBar").style.width=(need?Math.min(100,eaten/need*100):3)+"%";
 $("meals").innerHTML=Object.keys(mealNames).map(m=>{const items=calLog.items.map((it,idx)=>({...it,idx})).filter(i=>i.meal===m);const tot=items.reduce((t,i)=>t+i.kcal,0);
-return `<div class="card"><h2>${mealNames[m]} · ${tot} kcal</h2>${items.length?items.map(i=>`<div class="mealitem"><span>${esc(i.name)}${i.grams?" · "+i.grams+"g":""}</span><span><b>${i.kcal} kcal</b> <button data-del="${i.idx}">✕</button></span></div>`).join(""):"<p><small>Nothing logged yet.</small></p>"}</div>`}).join("");
+return `<div class="card meal-${m}"><h2>${mealNames[m]} · ${tot} kcal</h2>${items.length?items.map(i=>`<div class="mealitem"><span>${esc(i.name)}${i.grams?" · "+i.grams+"g":""}</span><span><b>${i.kcal} kcal</b> <button data-del="${i.idx}">✕</button></span></div>`).join(""):"<p><small>Nothing logged yet.</small></p>"}</div>`}).join("");
 document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{calLog.items.splice(+b.dataset.del,1);saveCal()});
 if(profile){const bmi=(profile.w/((profile.h/100)**2)).toFixed(1);$("profileOut").innerHTML=`Weight <b>${profile.w} kg</b> · BMI <b>${bmi}</b><br>Estimated daily need: <b>${dailyNeed()} kcal</b>`}}
 function saveCal(){localStorage.setItem("lekeCalLog",JSON.stringify(calLog));renderCal()}
@@ -197,7 +221,7 @@ const installedApp=matchMedia("(display-mode: standalone)").matches||navigator.s
 if(installedApp)$("installCard").hidden=true;
 let deferred=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});
 $("installBtn").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;return}$("installHelp").innerHTML="iPhone: tap <b>Share</b> at the bottom of Safari → <b>Add to Home Screen</b> → <b>Add</b>.<br>Android: menu <b>⋮ → Install app</b>.";if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&navigator.share){try{await navigator.share({title:"Leke Fitness",url:location.href})}catch(e){}}};
-const APP_VERSION="v9";document.getElementById("appVersion").textContent=APP_VERSION;
+const APP_VERSION="v10";document.getElementById("appVersion").textContent=APP_VERSION;
 if("serviceWorker" in navigator){let refreshing=false;const hadController=!!navigator.serviceWorker.controller;
 navigator.serviceWorker.addEventListener("controllerchange",()=>{if(refreshing||!hadController)return;refreshing=true;location.reload()});
 navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(reg=>{
