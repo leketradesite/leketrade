@@ -55,7 +55,7 @@ section[id^=tab-] .bar i{background:var(--page)}section[id^=tab-] input[type=che
 #meals .card{border-top:6px solid var(--meal)}
 .letterlegend{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 14px;font-size:13px;font-weight:700;color:var(--muted)}
 .letterlegend .chip{border-radius:99px;padding:4px 10px;color:#07122e}.letterlegend .chip b{font-size:15px}
-.install{border-top:8px solid var(--lt-k)}.install button{background:var(--lt-k)}
+.foodresult{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--lt-d);border-radius:14px;padding:13px 15px;margin:8px 0;font:inherit;cursor:pointer}.foodresult b{display:block;font-size:17px}.foodresult span{color:var(--muted)}details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}summary{font-weight:800;cursor:pointer;padding:8px 0}.install{border-top:8px solid var(--lt-k)}.install button{background:var(--lt-k)}
 </style></head><body>
 <header class="brand"><img src="icon.svg" alt="LekeTrade" width="180" height="180" style="display:block;margin:auto;border-radius:28px"></header><div class="rainbow"></div>
 <main class="wrap">
@@ -86,8 +86,18 @@ section[id^=tab-] .bar i{background:var(--page)}section[id^=tab-] input[type=che
 <p id="calLeft">Add your details below to see your estimated daily need.</p><div class="bar"><i id="calBar"></i></div>
 <small>Estimate only — general information, not medical advice.</small></div>
 
-<div class="card"><h2>Scan a food product</h2>
+<div class="card"><h2>Find a food</h2>
 <label class="f">Meal</label><select id="scanMeal"><option value="morning">Morning</option><option value="lunch">Lunch</option><option value="dinner">Dinner</option><option value="snacks">Snacks</option></select>
+<label class="f">Type a food — calories found for you</label><input id="foodSearch" type="search" placeholder="e.g. bourbon biscuit" autocomplete="off">
+<button class="act" id="foodSearchBtn">🔎 Search foods</button>
+<p id="foodSearchMsg"><small>Searches Open Food Facts (free community data — estimate, check the label).</small></p>
+<div id="foodResults"></div>
+<div id="selectedFood" hidden><h3 id="selectedName"></h3><p id="selectedInfo"></p>
+<div class="row"><div><label class="f">How many servings?</label><input id="foodQty" type="number" min="0.25" step="0.25" value="1"></div>
+<div><label class="f">Grams per serving</label><input id="foodServingGrams" type="number" min="1" step="1"></div></div>
+<p id="selectedTotal" style="font-size:19px"></p>
+<button class="act" id="addSelectedFood">Add to meal</button></div>
+<details><summary>Scan barcode instead</summary>
 <video id="scanVid" playsinline muted hidden></video>
 <button class="act" id="scanBtn">📷 Scan barcode</button><button class="alt" id="scanStop" hidden>Stop camera</button>
 <p id="scanMsg"><small>Point camera at barcode. If scanning is not available on this phone, type the barcode numbers below.</small></p>
@@ -98,7 +108,7 @@ section[id^=tab-] .bar i{background:var(--page)}section[id^=tab-] input[type=che
 <div class="row"><div><label class="f">Portion (grams, if known)</label><input id="foodGrams" type="number" min="0" placeholder="Your weight"></div>
 <div><label class="f">Calories per 100g (from label/scan)</label><input id="foodPer100" type="number" min="0" placeholder="optional"></div></div>
 <button class="act" id="addFood">Add to meal</button>
-<p><small>Barcode lookup uses Open Food Facts (free, community data — check the label). No match? Type calories from the packet.</small></p></div>
+<p><small>Manual fallback only: if search/barcode finds nothing, type calories from the packet.</small></p></details></div>
 
 <div id="meals"></div>
 
@@ -134,7 +144,7 @@ section[id^=tab-] .bar i{background:var(--page)}section[id^=tab-] input[type=che
 <p><b>No “Add to Home Screen” in the list?</b> Scroll to the very bottom of that list → <b>Edit Actions</b> → turn <b>Add to Home Screen</b> on → back → tap it → <b>Add</b>.</p>
 <p><b>Android (Chrome):</b> menu <b>⋮ → Install app</b> (or Add to Home screen).</p></div>
 <p><a href="https://docs.google.com/forms/d/e/1FAIpQLScyCSXl8u6xWX0e402OhLXUCbLkWbd2DZVX8itwuq-bmNrDEg/viewform" target="_blank" rel="noopener" style="color:#f5c542;font-weight:800">Quick sign up (30 seconds)</a> <span style="color:#c7d2f2">· free · no payment · optional</span></p></section>
-</main><div class="ver">Leke Fitness · version <span id="appVersion">v12</span> · updates automatically</div><div id="updateBanner" hidden><span><b>Update ready</b><br>Tap refresh — your saved data stays.</span><button id="updateBtn">Refresh</button></div><script>
+</main><div class="ver">Leke Fitness · version <span id="appVersion">v13</span> · updates automatically</div><div id="updateBanner" hidden><span><b>Update ready</b><br>Tap refresh — your saved data stays.</span><button id="updateBtn">Refresh</button></div><script>
 const $=id=>document.getElementById(id);
 const now=new Date(),even=now.getDate()%2===0;
 const days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -180,7 +190,7 @@ $("calEaten").textContent=eaten;$("calNeed").textContent=need||"—";
 $("calLeft").textContent=need?(eaten<=need?(need-eaten)+" kcal left today (estimate).":(eaten-need)+" kcal over today's estimate."):"Add your details below to see your estimated daily need.";
 $("calBar").style.width=(need?Math.min(100,eaten/need*100):3)+"%";
 $("meals").innerHTML=Object.keys(mealNames).map(m=>{const items=calLog.items.map((it,idx)=>({...it,idx})).filter(i=>i.meal===m);const tot=items.reduce((t,i)=>t+i.kcal,0);
-return `<div class="card meal-${m}"><h2>${mealNames[m]} · ${tot} kcal</h2>${items.length?items.map(i=>`<div class="mealitem"><span>${esc(i.name)}${i.grams?" · "+i.grams+"g":""}</span><span><b>${i.kcal} kcal</b> <button data-del="${i.idx}">✕</button></span></div>`).join(""):"<p><small>Nothing logged yet.</small></p>"}</div>`}).join("");
+return `<div class="card meal-${m}"><h2>${mealNames[m]} · ${tot} kcal</h2>${items.length?items.map(i=>`<div class="mealitem"><span>${esc(i.name)}${i.grams?" · "+i.grams+"g":""}${i.protein!=null?"<br><small>P "+i.protein+"g · C "+i.carbs+"g · F "+i.fat+"g</small>":""}</span><span><b>${i.kcal} kcal</b> <button data-del="${i.idx}">✕</button></span></div>`).join(""):"<p><small>Nothing logged yet.</small></p>"}</div>`}).join("");
 document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{calLog.items.splice(+b.dataset.del,1);saveCal()});
 if(profile){const bmi=(profile.w/((profile.h/100)**2)).toFixed(1);$("profileOut").innerHTML=`Weight <b>${profile.w} kg</b> · BMI <b>${bmi}</b><br>Estimated daily need: <b>${dailyNeed()} kcal</b>`}}
 function saveCal(){localStorage.setItem("lekeCalLog",JSON.stringify(calLog));renderCal()}
@@ -195,6 +205,46 @@ const name=$("foodName").value.trim()||"Food";
 if(!kcal)return alert("Enter calories, or calories per 100g");
 calLog.items.push({meal:$("scanMeal").value,name,kcal,grams:grams||0});saveCal();
 $("foodName").value="";$("foodKcal").value="";$("scanMsg").innerHTML="<span class='ok'>Added "+esc(name)+" · "+kcal+" kcal.</span>"};
+
+let selectedFood=null,searchTimer=null;
+const cleanBrand=b=>(Array.isArray(b)?b:[b]).filter(Boolean).map(x=>String(x).replace(/^[a-z]{2}:/,"")).join(", ");
+const num=v=>{const n=parseFloat(String(v??"").replace(",","."));return isFinite(n)?n:null};
+function servingGramsOf(pr){const q=num(pr.serving_quantity);if(q)return q;const m=String(pr.serving_size||"").replace(",",".").match(/([\d.]+)\s*g/i);return m?parseFloat(m[1]):null}
+function foodTotals(){if(!selectedFood)return null;const qty=Math.max(.25,+$("foodQty").value||1),grams=+$("foodServingGrams").value||selectedFood.servingGrams||100;
+ const base=(keyServ,key100)=>selectedFood[key100]!=null?selectedFood[key100]*grams/100:selectedFood[keyServ];
+ const kcal=base("kcalServing","kcal100");if(kcal==null)return null;
+ const macro=(a,b)=>{const v=base(a,b);return v==null?null:Math.round(v*qty*10)/10};
+ return{kcal:Math.round(kcal*qty),grams:Math.round(grams*qty),protein:macro("proteinServing","protein100"),carbs:macro("carbsServing","carbs100"),fat:macro("fatServing","fat100")}}
+function renderSelected(){const t=foodTotals();if(!t)return;const m=[t.protein!=null?"Protein "+t.protein+"g":null,t.carbs!=null?"Carbs "+t.carbs+"g":null,t.fat!=null?"Fat "+t.fat+"g":null].filter(Boolean).join(" · ");
+$("selectedTotal").innerHTML="<b>"+t.kcal+" kcal</b> for "+t.grams+"g"+(m?"<br><small>"+m+"</small>":"")}
+function selectFood(pr){const n=pr.nutriments||{},sg=servingGramsOf(pr);
+selectedFood={name:[cleanBrand(pr.brands),pr.product_name].filter(Boolean).join(" ")||"Food",servingGrams:sg,servingLabel:pr.serving_size||"",
+kcalServing:num(n["energy-kcal_serving"]),kcal100:num(n["energy-kcal_100g"]),
+proteinServing:num(n.proteins_serving),protein100:num(n.proteins_100g),carbsServing:num(n.carbohydrates_serving),carbs100:num(n.carbohydrates_100g),fatServing:num(n.fat_serving),fat100:num(n.fat_100g)};
+$("selectedFood").hidden=false;$("selectedName").textContent=selectedFood.name;$("foodQty").value=1;
+$("foodServingGrams").value=sg||100;$("foodServingGrams").disabled=selectedFood.kcal100==null;
+$("selectedInfo").innerHTML="<small>Source: Open Food Facts community data — estimate, check label."+(selectedFood.kcal100!=null?" "+Math.round(selectedFood.kcal100)+" kcal per 100g.":"")+(selectedFood.servingLabel?" Serving: "+esc(selectedFood.servingLabel)+".":"")+"</small>";
+renderSelected();$("selectedFood").scrollIntoView({behavior:"smooth",block:"center"})}
+async function searchFoods(){const q=$("foodSearch").value.trim();if(q.length<3){$("foodSearchMsg").textContent="Type at least 3 letters, e.g. bourbon biscuit.";return}
+$("foodSearchMsg").textContent="Searching for “"+q+"”…";$("foodResults").innerHTML="";
+try{const url="https://search.openfoodfacts.org/search?q="+encodeURIComponent(q)+"&page_size=12&fields=product_name,brands,nutriments,serving_size,serving_quantity,code";
+const r=await fetch(url);if(!r.ok)throw 0;const j=await r.json();
+const hits=(j.hits||[]).filter(pr=>{const n=pr.nutriments||{};return pr.product_name&&(n["energy-kcal_100g"]!=null||n["energy-kcal_serving"]!=null)});
+if(!hits.length){$("foodSearchMsg").textContent="No foods with calories found for “"+q+"”. Try a shorter name, scan the barcode, or use manual fallback below.";return}
+$("foodSearchMsg").innerHTML="<small>Tap your food — calories fill in automatically. Open Food Facts estimate, check label.</small>";
+$("foodResults").innerHTML=hits.map((pr,i)=>{const n=pr.nutriments||{},sg=servingGramsOf(pr),per100=num(n["energy-kcal_100g"]),serv=num(n["energy-kcal_serving"])??(per100!=null&&sg?per100*sg/100:null);
+const macros=[n.proteins_100g!=null?"P "+n.proteins_100g+"g":null,n.carbohydrates_100g!=null?"C "+n.carbohydrates_100g+"g":null,n.fat_100g!=null?"F "+n.fat_100g+"g":null].filter(Boolean).join(" · ");
+return `<button class="foodresult" data-food="${i}"><b>${esc([cleanBrand(pr.brands),pr.product_name].filter(Boolean).join(" "))}</b><span>${serv!=null?Math.round(serv)+" kcal per serving"+(pr.serving_size?" ("+esc(pr.serving_size)+")":"")+" · ":""}${per100!=null?Math.round(per100)+" kcal / 100g":""}${macros?"<br>"+macros+" per 100g":""}</span></button>`}).join("");
+document.querySelectorAll("[data-food]").forEach(b=>b.onclick=()=>selectFood(hits[+b.dataset.food]));
+}catch(e){$("foodSearchMsg").textContent="Search unavailable (offline or source busy). Scan barcode or use manual fallback below."}}
+$("foodSearchBtn").onclick=searchFoods;
+$("foodSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();searchFoods()}});
+$("foodSearch").addEventListener("input",()=>{clearTimeout(searchTimer);if($("foodSearch").value.trim().length>=3)searchTimer=setTimeout(searchFoods,700)});
+$("foodQty").oninput=renderSelected;$("foodServingGrams").oninput=renderSelected;
+$("addSelectedFood").onclick=()=>{const t=foodTotals();if(!selectedFood||!t)return;
+calLog.items.push({meal:$("scanMeal").value,name:selectedFood.name,kcal:t.kcal,grams:t.grams,protein:t.protein,carbs:t.carbs,fat:t.fat});saveCal();
+$("foodSearchMsg").innerHTML="<span class='ok'>Added "+esc(selectedFood.name)+" · "+t.kcal+" kcal to "+$("scanMeal").selectedOptions[0].text+".</span>";
+$("selectedFood").hidden=true;selectedFood=null};
 async function lookupBarcode(code){code=String(code).replace(/\D/g,"");if(!code)return;
 $("barcode").value=code;$("scanMsg").textContent="Looking up "+code+"…";
 try{const r=await fetch("https://world.openfoodfacts.org/api/v2/product/"+code+".json?fields=product_name,brands,nutriments,serving_size");
@@ -224,7 +274,7 @@ const installedApp=matchMedia("(display-mode: standalone)").matches||navigator.s
 if(installedApp)$("installCard").hidden=true;
 let deferred=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});
 $("installBtn").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;return}$("installHelp").scrollIntoView({behavior:"smooth",block:"center"})};
-const APP_VERSION="v12";document.getElementById("appVersion").textContent=APP_VERSION;
+const APP_VERSION="v13";document.getElementById("appVersion").textContent=APP_VERSION;
 if("serviceWorker" in navigator){let refreshing=false;const hadController=!!navigator.serviceWorker.controller;
 navigator.serviceWorker.addEventListener("controllerchange",()=>{if(refreshing||!hadController)return;refreshing=true;location.reload()});
 navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(reg=>{
