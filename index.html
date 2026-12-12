@@ -1083,7 +1083,154 @@
   .pc-history-empty{margin-top:12px;font-size:.875rem;color:var(--pc-dim)}
   .pc-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
-<script src="assets.js"></script><script src="media.js"></script></head>
+<script src="assets.js"></script><script src="media.js"></script><style>
+  /* ===== Tickets & Results — wax-seal ticket blocks =====
+     One parchment ticket block per day, grouping that day's Top 5
+     together. Tap the block and it drops down to every game, each
+     with its own mark, and a big historical wax seal stamped at
+     the bottom: CORRECT, WRONG or PENDING. Same graphics as the
+     Leke Picks space and the app. */
+  .tickets{margin-top:30px;border-top:1px solid rgba(168,148,255,.4);padding-top:26px}
+  .tickets-head{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:flex-end;justify-content:space-between}
+  .tickets-head h3{color:#fff;font-size:1.55rem;font-weight:800}
+  .tickets-head p{color:var(--muted);font-size:.94rem;max-width:36rem}
+  .ticket-cat{
+    margin:24px 0 12px;display:flex;align-items:center;gap:12px;
+    font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);
+  }
+  .ticket-cat::after{content:"";flex:1;height:1px;background:rgba(168,148,255,.4)}
+  .ticket-block{
+    background:linear-gradient(170deg,#fdf6e3,#f3e5c3 70%,#ecd9ae);
+    color:#2b1d08;border-radius:18px;overflow:hidden;
+    box-shadow:0 16px 36px rgba(2,0,18,.45), inset 0 1px 0 #fffdf4;
+    margin-bottom:16px;
+  }
+  .ticket-block summary{
+    list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;
+    padding:18px 20px;min-height:76px;
+  }
+  .ticket-block summary::-webkit-details-marker{display:none}
+  .ticket-block summary:focus-visible{outline:3px solid var(--yellow);outline-offset:-3px}
+  .ticket-when{min-width:0;flex:1}
+  .ticket-when b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.3rem;line-height:1.12;color:#241704}
+  .ticket-when span{display:block;font-size:.86rem;font-weight:700;color:#6d5522;margin-top:3px;overflow-wrap:break-word}
+  .ticket-chevron{
+    flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+    border:2px solid rgba(109,85,34,.45);color:#6d5522;font-size:1.15rem;font-weight:800;
+    transition:transform .2s ease;
+  }
+  .ticket-block[open ] .ticket-chevron{transform:rotate(180deg)}
+  .ticket-body{border-top:2px dashed rgba(109,85,34,.45);padding:6px 20px 24px}
+  .ticket-games{list-style:none;margin:0;padding:0}
+  .ticket-games li{
+    display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;
+    padding:13px 0;border-bottom:1px solid rgba(109,85,34,.22);
+  }
+  .ticket-games li:last-child{border-bottom:none}
+  .game-mark{
+    width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+    font-weight:900;font-size:.95rem;color:#fff;flex:none;
+    box-shadow:inset 0 -3px 6px rgba(0,0,0,.28), inset 0 2px 3px rgba(255,255,255,.35);
+  }
+  .mark-ok{background:radial-gradient(circle at 35% 30%,#4cc96f,#1e7d3c 72%)}
+  .mark-no{background:radial-gradient(circle at 35% 30%,#d6455a,#8f1226 72%)}
+  .mark-wait{background:radial-gradient(circle at 35% 30%,#e8b64c,#9a6b12 72%)}
+  .mark-none{background:radial-gradient(circle at 35% 30%,#b8a888,#7d6f4e 72%)}
+  .game-main{min-width:0}
+  .game-main b{display:block;color:#241704;font-size:1rem;line-height:1.25;overflow-wrap:break-word}
+  .game-main span{display:block;color:#6d5522;font-size:.86rem;font-weight:600;line-height:1.4;overflow-wrap:break-word}
+  .game-score{
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.15rem;
+    color:#241704;white-space:nowrap;text-align:right;
+  }
+  .game-score small{display:block;font-family:"Manrope",sans-serif;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#6d5522}
+  /* The big historical wax seal — melted red wax, pressed by hand,
+     so no two edges are quite round. */
+  .seal-row{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:20px;text-align:center}
+  .wax-seal{
+    position:relative;width:158px;height:158px;flex:none;
+    display:grid;place-items:center;transform:rotate(-8deg);
+    border-radius:47% 53% 55% 45% / 52% 46% 54% 48%;
+    background:
+      radial-gradient(circle at 34% 28%, rgba(255,190,160,.75), transparent 42%),
+      radial-gradient(circle at 68% 78%, rgba(90,4,18,.55), transparent 55%),
+      radial-gradient(circle at 50% 50%, #c81f36 0%, #a31228 58%, #7c0b1e 100%);
+    box-shadow:
+      inset 0 6px 14px rgba(255,205,180,.45),
+      inset 0 -10px 18px rgba(60,0,10,.55),
+      0 10px 22px rgba(60,20,4,.38);
+    color:#ffe7d6;
+  }
+  .wax-seal::before{
+    content:"";position:absolute;inset:13px;
+    border:2px solid rgba(255,214,188,.6);
+    border-radius:52% 48% 46% 54% / 47% 54% 46% 53%;
+    box-shadow:inset 0 2px 6px rgba(60,0,10,.5), 0 1px 2px rgba(255,214,188,.35);
+  }
+  .wax-seal::after{
+    content:"";position:absolute;right:6px;bottom:-7px;width:34px;height:26px;
+    border-radius:58% 42% 62% 38% / 66% 58% 42% 34%;
+    background:radial-gradient(circle at 40% 32%, #c81f36, #7c0b1e 85%);
+    box-shadow:inset 0 3px 6px rgba(255,205,180,.4), 0 5px 10px rgba(60,20,4,.3);
+  }
+  .wax-seal .seal-in{position:relative;z-index:1;display:grid;gap:2px;justify-items:center;padding:0 16px}
+  .wax-seal .seal-stars{font-size:.72rem;letter-spacing:.5em;text-indent:.5em;color:#ffd9c2;opacity:.9}
+  .wax-seal .seal-word{
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.42rem;
+    letter-spacing:.1em;text-indent:.1em;line-height:1.05;
+    text-shadow:0 2px 3px rgba(60,0,10,.65), 0 -1px 1px rgba(255,220,200,.45);
+  }
+  .wax-seal .seal-sub{font-size:.68rem;font-weight:800;letter-spacing:.16em;text-indent:.16em;text-transform:uppercase;color:#ffd9c2}
+  .wax-seal.seal-pending{
+    background:
+      radial-gradient(circle at 34% 28%, rgba(255,238,190,.8), transparent 42%),
+      radial-gradient(circle at 68% 78%, rgba(96,58,2,.55), transparent 55%),
+      radial-gradient(circle at 50% 50%, #d99a26 0%, #b57a14 58%, #8a5a0a 100%);
+    color:#fff3d6;
+  }
+  .wax-seal.seal-pending::after{background:radial-gradient(circle at 40% 32%, #d99a26, #8a5a0a 85%)}
+  .wax-seal.seal-pending .seal-word{text-shadow:0 2px 3px rgba(80,48,0,.65), 0 -1px 1px rgba(255,244,210,.5)}
+  .wax-seal.seal-wrong{
+    background:
+      radial-gradient(circle at 34% 28%, rgba(255,170,170,.55), transparent 42%),
+      radial-gradient(circle at 68% 78%, rgba(30,0,6,.65), transparent 55%),
+      radial-gradient(circle at 50% 50%, #8f1226 0%, #6d0a1c 58%, #4a0512 100%);
+  }
+  .wax-seal.seal-wrong::after{background:radial-gradient(circle at 40% 32%, #8f1226, #4a0512 85%)}
+  /* Small seal on the closed block, so the verdict shows at a glance */
+  .mini-seal{
+    flex:none;width:58px;height:58px;display:grid;place-items:center;transform:rotate(-8deg);
+    border-radius:47% 53% 55% 45% / 52% 46% 54% 48%;
+    background:
+      radial-gradient(circle at 34% 28%, rgba(255,190,160,.75), transparent 42%),
+      radial-gradient(circle at 50% 50%, #c81f36 0%, #a31228 60%, #7c0b1e 100%);
+    box-shadow:inset 0 3px 7px rgba(255,205,180,.45), inset 0 -5px 9px rgba(60,0,10,.55), 0 5px 12px rgba(60,20,4,.35);
+    color:#ffe7d6;font-weight:900;font-size:1.25rem;
+    text-shadow:0 1px 2px rgba(60,0,10,.65);
+  }
+  .mini-seal.seal-pending{background:radial-gradient(circle at 34% 28%, rgba(255,238,190,.8), transparent 42%),radial-gradient(circle at 50% 50%, #d99a26 0%, #b57a14 60%, #8a5a0a 100%);color:#fff3d6}
+  .mini-seal.seal-wrong{background:radial-gradient(circle at 34% 28%, rgba(255,170,170,.55), transparent 42%),radial-gradient(circle at 50% 50%, #8f1226 0%, #6d0a1c 60%, #4a0512 100%)}
+  .seal-caption{font-size:.9rem;font-weight:700;color:#6d5522;max-width:26rem}
+  .ticket-empty-grid{display:grid;gap:16px}
+  @media(min-width:680px){.ticket-empty-grid{grid-template-columns:1fr 1fr}}
+  .ticket-empty{
+    border:2px dashed rgba(168,148,255,.5);border-radius:18px;padding:20px;color:var(--muted);
+  }
+  .ticket-empty h4{color:#fff;font-size:1.1rem;margin-bottom:6px}
+  .ticket-empty p{font-size:.92rem;line-height:1.55}
+  @media(max-width:480px){
+    .ticket-block summary{padding:16px;gap:11px}
+    .ticket-body{padding:4px 16px 22px}
+    .ticket-when b{font-size:1.16rem}
+    .mini-seal{width:50px;height:50px;font-size:1.1rem}
+    .ticket-chevron{width:34px;height:34px}
+    .ticket-games li{grid-template-columns:32px 1fr auto;gap:10px}
+    .game-score{font-size:1.05rem}
+    .wax-seal{width:146px;height:146px}
+  }
+  @media (prefers-reduced-motion: reduce){ .ticket-chevron{transition:none} }
+</style>
+</head>
 <body>
 
 <!-- PAGE SWITCHER — each department its own page, in one home -->
@@ -1831,6 +1978,180 @@
       <p style="margin-top:18px;font-size:.85rem;color:var(--muted)">Picks update every morning — the date at the top always shows which day you're looking at. Scores are live from ESPN while matches are playing, and each pick is marked correct or wrong at full time from the final score. Leke Picks is information only and is not a betting service.</p>
     </div>
   </div>
+<div class="tickets" id="tickets">
+        <div class="tickets-head">
+          <div>
+            <h3>Tickets &amp; Results</h3>
+            <p style="margin-top:6px">Every ticket gets its own number and its own block. Tap a day's ticket and it drops down to show all five games together, each with its mark — and the big wax seal at the bottom stamps the whole ticket.</p>
+          </div>
+        </div>
+
+        <p class="ticket-cat">Daily Top 5</p>
+
+        <details class="ticket-block" open>
+          <summary aria-label="Saturday 12 December daily ticket LP-20261212-D, all five correct. Tap to open or close.">
+            <span class="ticket-when">
+              <b>Sat 12 Dec — Daily Top 5</b>
+              <span>Ticket LP-20261212-D · 5 games · All five correct</span>
+            </span>
+            <span class="mini-seal" aria-hidden="true">✓</span>
+            <span class="ticket-chevron" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="ticket-body">
+            <ul class="ticket-games">
+              <li>
+                <span class="game-mark mark-ok" aria-label="Correct">✓</span>
+                <span class="game-main"><b>Barcelona — win or draw (X2)</b><span>Málaga vs Barcelona</span></span>
+                <span class="game-score">0–6<small>Full time</small></span>
+              </li>
+              <li>
+                <span class="game-mark mark-ok" aria-label="Correct">✓</span>
+                <span class="game-main"><b>Galatasaray — win or draw (X2)</b><span>Eyüpspor vs Galatasaray</span></span>
+                <span class="game-score">0–4<small>Full time</small></span>
+              </li>
+              <li>
+                <span class="game-mark mark-ok" aria-label="Correct">✓</span>
+                <span class="game-main"><b>Rapid Vienna — win or draw (1X)</b><span>Rapid Vienna vs SV Josko Ried</span></span>
+                <span class="game-score">5–0<small>Full time</small></span>
+              </li>
+              <li>
+                <span class="game-mark mark-ok" aria-label="Correct">✓</span>
+                <span class="game-main"><b>West Ham United — win or draw (1X)</b><span>West Ham United vs Bristol City</span></span>
+                <span class="game-score">2–0<small>Full time</small></span>
+              </li>
+              <li>
+                <span class="game-mark mark-ok" aria-label="Correct">✓</span>
+                <span class="game-main"><b>Middlesbrough — win or draw (X2)</b><span>Preston North End vs Middlesbrough</span></span>
+                <span class="game-score">1–3<small>Full time</small></span>
+              </li>
+            </ul>
+            <div class="seal-row">
+              <div class="wax-seal" role="img" aria-label="Wax seal stamped CORRECT — all five games correct">
+                <span class="seal-in">
+                  <span class="seal-stars" aria-hidden="true">★★★</span>
+                  <span class="seal-word">CORRECT</span>
+                  <span class="seal-sub">All five</span>
+                </span>
+              </div>
+              <p class="seal-caption">Sealed correct — every game on Saturday's ticket landed.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="ticket-block">
+          <summary aria-label="Sunday 13 December daily ticket LP-20261213-D, pending. Tap to open or close.">
+            <span class="ticket-when">
+              <b>Sun 13 Dec — Daily Top 5</b>
+              <span>Ticket LP-20261213-D · 5 games · To play</span>
+            </span>
+            <span class="mini-seal seal-pending" aria-hidden="true">◷</span>
+            <span class="ticket-chevron" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="ticket-body">
+            <ul class="ticket-games">
+              <li>
+                <span class="game-mark mark-wait" aria-label="Pending">◷</span>
+                <span class="game-main"><b>PSV Eindhoven</b><span>Daily Top 5 · Sun 13 Dec</span></span>
+                <span class="game-score">—<small>To play</small></span>
+              </li>
+              <li>
+                <span class="game-mark mark-wait" aria-label="Pending">◷</span>
+                <span class="game-main"><b>Bodø/Glimt</b><span>Daily Top 5 · Sun 13 Dec</span></span>
+                <span class="game-score">—<small>To play</small></span>
+              </li>
+              <li>
+                <span class="game-mark mark-wait" aria-label="Pending">◷</span>
+                <span class="game-main"><b>AEK Athens</b><span>Daily Top 5 · Sun 13 Dec</span></span>
+                <span class="game-score">—<small>To play</small></span>
+              </li>
+              <li>
+                <span class="game-mark mark-wait" aria-label="Pending">◷</span>
+                <span class="game-main"><b>Real Madrid</b><span>Daily Top 5 · Sun 13 Dec</span></span>
+                <span class="game-score">—<small>To play</small></span>
+              </li>
+              <li>
+                <span class="game-mark mark-wait" aria-label="Pending">◷</span>
+                <span class="game-main"><b>Porto</b><span>Daily Top 5 · Sun 13 Dec</span></span>
+                <span class="game-score">—<small>To play</small></span>
+              </li>
+            </ul>
+            <div class="seal-row">
+              <div class="wax-seal seal-pending" role="img" aria-label="Wax seal stamped PENDING — Sunday's games are still to play">
+                <span class="seal-in">
+                  <span class="seal-stars" aria-hidden="true">★★★</span>
+                  <span class="seal-word">PENDING</span>
+                  <span class="seal-sub">To play</span>
+                </span>
+              </div>
+              <p class="seal-caption">Sealed pending — the stamp changes when Sunday's games are done.</p>
+            </div>
+          </div>
+        </details>
+
+        <p class="ticket-cat">Weekly Top 5</p>
+
+        <details class="ticket-block">
+          <summary aria-label="Weekly Top 5 ticket, week 8 to 14 December, wrong — the Bayern Munich leg lost. Tap to open or close.">
+            <span class="ticket-when">
+              <b>Week 8–14 Dec — Weekly Top 5</b>
+              <span>All five to win · Combined odds 1.81x · Ticket lost</span>
+            </span>
+            <span class="mini-seal seal-wrong" aria-hidden="true">✗</span>
+            <span class="ticket-chevron" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="ticket-body">
+            <ul class="ticket-games">
+              <li>
+                <span class="game-mark mark-none" aria-hidden="true">·</span>
+                <span class="game-main"><b>PSV Eindhoven — to win</b><span>PSV Eindhoven vs Telstar</span></span>
+                <span class="game-score">—<small>Leg</small></span>
+              </li>
+              <li>
+                <span class="game-mark mark-no" aria-label="Wrong">✗</span>
+                <span class="game-main"><b>Bayern Munich — to win</b><span>Bayern Munich vs Slavia Prague — Bayern lost</span></span>
+                <span class="game-score">Lost<small>Full time</small></span>
+              </li>
+              <li>
+                <span class="game-mark mark-none" aria-hidden="true">·</span>
+                <span class="game-main"><b>Benfica — to win</b><span>Benfica vs OFI Crete</span></span>
+                <span class="game-score">—<small>Leg</small></span>
+              </li>
+              <li>
+                <span class="game-mark mark-none" aria-hidden="true">·</span>
+                <span class="game-main"><b>AEK Athens — to win</b><span>AEK Athens vs Volos NFC</span></span>
+                <span class="game-score">—<small>Leg</small></span>
+              </li>
+              <li>
+                <span class="game-mark mark-ok" aria-label="Correct">✓</span>
+                <span class="game-main"><b>Barcelona — to win</b><span>Málaga vs Barcelona</span></span>
+                <span class="game-score">0–6<small>Full time</small></span>
+              </li>
+            </ul>
+            <div class="seal-row">
+              <div class="wax-seal seal-wrong" role="img" aria-label="Wax seal stamped WRONG — the Bayern Munich leg lost, so this ticket cannot land">
+                <span class="seal-in">
+                  <span class="seal-stars" aria-hidden="true">★★★</span>
+                  <span class="seal-word">WRONG</span>
+                  <span class="seal-sub">Week 8–14 Dec</span>
+                </span>
+              </div>
+              <p class="seal-caption">Sealed wrong — the Bayern Munich leg lost, so this ticket can't land. Next weekly ticket: Tuesday 15 Dec.</p>
+            </div>
+          </div>
+        </details>
+
+        <p class="ticket-cat">More categories</p>
+        <div class="ticket-empty-grid">
+          <div class="ticket-empty">
+            <h4>Scoreline</h4>
+            <p>No scoreline ticket sealed yet. When one is issued it lands here in its own block, with its ticket number, every game in the dropdown, and its wax seal at the bottom.</p>
+          </div>
+          <div class="ticket-empty">
+            <h4>Lottery</h4>
+            <p>No lottery ticket sealed yet. When one is issued it lands here in its own block, with its ticket number, every line in the dropdown, and its wax seal at the bottom.</p>
+          </div>
+        </div>
+      </div>
 </section>
 
 <!-- LEKE NEWS -->
