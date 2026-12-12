@@ -56,6 +56,37 @@ section[id^=tab-] .bar i{background:var(--page)}section[id^=tab-] input[type=che
 .letterlegend{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 14px;font-size:13px;font-weight:700;color:var(--muted)}
 .letterlegend .chip{border-radius:99px;padding:4px 10px;color:#07122e}.letterlegend .chip b{font-size:15px}
 .foodresult{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--lt-d);border-radius:14px;padding:13px 15px;margin:8px 0;font:inherit;cursor:pointer}.foodresult b{display:block;font-size:17px}.foodresult span{color:var(--muted)}details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}summary{font-weight:800;cursor:pointer;padding:8px 0}.install{border-top:8px solid var(--lt-k)}.install button{background:var(--lt-k)}
+
+/* Workout cartoon demonstrations */
+.demoToggle{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0}.demoToggle b{margin-right:2px}
+.charBtn{border:2px solid var(--lt-L);background:#fff;border-radius:99px;padding:9px 16px;font:inherit;font-weight:800;cursor:pointer}
+.charBtn.on{background:var(--lt-L);color:#03251f}
+.exList{list-style:none;padding:0;margin:10px 0}.exItem{border:1px solid var(--line);border-radius:14px;margin:8px 0;overflow:hidden;background:#fff}
+.exBtn{width:100%;display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;background:#fff;border:0;padding:14px 16px;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.exBtn .chev{color:#00796b;font-size:22px;transition:transform .25s}.exBtn[aria-expanded=true] .chev{transform:rotate(180deg)}
+.exDemo{border-top:4px solid var(--lt-L);background:linear-gradient(180deg,#e6f7f3,#fff);padding:12px 16px 16px}
+.exDemo[hidden]{display:none}.demoStage{display:flex;justify-content:center}.demoStage svg{width:min(320px,100%);height:auto}
+.demoCues{margin:6px 0 0;padding-left:20px}.demoCues li{font-size:16px;margin:5px 0}
+.demoFig *{transform-box:fill-box}
+@keyframes demoBob{0%,100%{transform:translateY(0)}50%{transform:translateY(14px)}}
+@keyframes demoHinge{0%,100%{transform:rotate(0deg)}50%{transform:rotate(38deg)}}
+@keyframes demoPress{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes demoSit{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-42deg)}}
+@keyframes demoPush{0%,100%{transform:translateY(0)}50%{transform:translateY(9px)}}
+@keyframes demoLegA{0%,100%{transform:rotate(24deg)}50%{transform:rotate(-24deg)}}
+@keyframes demoLegB{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(24deg)}}
+@keyframes demoArmA{0%,100%{transform:rotate(-20deg)}50%{transform:rotate(20deg)}}
+@keyframes demoArmB{0%,100%{transform:rotate(20deg)}50%{transform:rotate(-20deg)}}
+.anim-bob{animation:demoBob 1.6s ease-in-out infinite;transform-origin:50% 100%}
+.anim-hinge{animation:demoHinge 1.8s ease-in-out infinite;transform-origin:15% 90%}
+.anim-press{animation:demoPress 1.5s ease-in-out infinite}
+.anim-sit{animation:demoSit 1.8s ease-in-out infinite;transform-origin:90% 95%}
+.anim-push{animation:demoPush 1.4s ease-in-out infinite}
+.anim-legA{animation:demoLegA .8s ease-in-out infinite;transform-origin:50% 0%}
+.anim-legB{animation:demoLegB .8s ease-in-out infinite;transform-origin:50% 0%}
+.anim-armA{animation:demoArmA .8s ease-in-out infinite;transform-origin:50% 0%}
+.anim-armB{animation:demoArmB .8s ease-in-out infinite;transform-origin:50% 0%}
+@media(prefers-reduced-motion:reduce){.demoFig *{animation:none!important}.exBtn .chev{transition:none}}
 </style></head><body>
 <header class="brand"><img src="icon.svg" alt="LekeTrade" width="180" height="180" style="display:block;margin:auto;border-radius:28px"></header><div class="rainbow"></div>
 <main class="wrap">
@@ -73,7 +104,7 @@ section[id^=tab-] .bar i{background:var(--page)}section[id^=tab-] input[type=che
 <p>Everything in one place: training, what to eat (photo or no photo), your weight trend, sleep and recovery — one fitness + health team, one plan. You don't need to go elsewhere.</p>
 <div class="bar"><i></i></div><small>Add your weight in Calories to calculate BMI and estimated daily need.</small>
 <div class="pills"><span class="pill">Start today</span><span class="pill">Training</span><span class="pill">What to eat today</span><span class="pill">What's in my kitchen</span><span class="pill">Weight &amp; meal photos</span><span class="pill">Your team &amp; recovery</span><span class="pill">Hourly breaks</span><span class="pill">Fasting medals</span><span class="pill">My personal routine</span></div></div>
-<div class="grid" id="sessions"></div>
+<div class="demoToggle" role="group" aria-label="Demonstration character"><b>Show me with:</b><button class="charBtn" id="charMan" type="button">Man</button><button class="charBtn" id="charWoman" type="button">Woman</button><small>Tap any exercise to see the cartoon demonstration.</small></div><div class="grid" id="sessions"></div>
 <h3>Today's starter</h3><div class="card"><p>Choose a session below, move at a pace you can sustain, and tick it off when done.</p><label><input type="checkbox"> Session done</label><br><label><input type="checkbox"> Meals logged</label></div>
 <h3>What to eat today</h3><div class="card"><p>Log morning, lunch, dinner and snacks in Calories. Build plates around protein, vegetables and measured portions that suit you.</p></div>
 <h3>Hourly breaks</h3><div class="card"><p>09:00–20:00, 3 minutes: goblet squats · sit-ups · push-ups · walking in place.</p></div>
@@ -144,7 +175,7 @@ section[id^=tab-] .bar i{background:var(--page)}section[id^=tab-] input[type=che
 <p><b>No “Add to Home Screen” in the list?</b> Scroll to the very bottom of that list → <b>Edit Actions</b> → turn <b>Add to Home Screen</b> on → back → tap it → <b>Add</b>.</p>
 <p><b>Android (Chrome):</b> menu <b>⋮ → Install app</b> (or Add to Home screen).</p></div>
 <p><a href="https://docs.google.com/forms/d/e/1FAIpQLScyCSXl8u6xWX0e402OhLXUCbLkWbd2DZVX8itwuq-bmNrDEg/viewform" target="_blank" rel="noopener" style="color:#f5c542;font-weight:800">Quick sign up (30 seconds)</a> <span style="color:#c7d2f2">· free · no payment · optional</span></p></section>
-</main><div class="ver">Leke Fitness · version <span id="appVersion">v13</span> · updates automatically</div><div id="updateBanner" hidden><span><b>Update ready</b><br>Tap refresh — your saved data stays.</span><button id="updateBtn">Refresh</button></div><script>
+</main><div class="ver">Leke Fitness · version <span id="appVersion">v14</span> · updates automatically</div><div id="updateBanner" hidden><span><b>Update ready — tap to update</b><br>No deleting. Your saved data stays.</span><button id="updateBtn">Update now</button></div><script>
 const $=id=>document.getElementById(id);
 const now=new Date(),even=now.getDate()%2===0;
 const days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -157,7 +188,66 @@ const noon=even?strengthB:run,evening=even?run:strengthA;
 $("summary").textContent="Noon: "+noon.t+". Evening: "+evening.t+".";
 const hr=now.getHours(),up=hr<12?{s:noon,w:"Today at noon · 12:00"}:hr<21?{s:evening,w:"Today evening · 21:00"}:{s:noon,w:"Tomorrow noon · 12:00"};
 $("upTitle").textContent=up.s.t;$("upWhen").textContent=up.w;
-$("sessions").innerHTML=[["12:00 NOON",noon],["21:00 EVENING",evening]].map(([when,s])=>`<div class="card"><small>${when}</small> <span class="badge ${s.cls}">${s.badge}</span><h2>${s.t}</h2><p>${s.meta}</p><ol>${s.steps.map(x=>`<li>${x}</li>`).join("")}</ol><small>${s.foot}</small></div>`).join("");
+
+let demoChar=localStorage.getItem("lekeDemoChar")||"";
+if(!demoChar){try{const pf=JSON.parse(localStorage.getItem("lekeCalProfile")||"null");demoChar=pf&&pf.sex==="female"?"woman":"man"}catch(e){demoChar="man"}}
+function demoType(x){x=x.toLowerCase();
+ if(/sit-up|sit up|crunch/.test(x))return["situp",["Lie on your back, knees bent, feet flat.","Curl your shoulders up using your tummy, not your neck.","Lower slowly. Breathe out as you rise."]];
+ if(/push-up|push up/.test(x))return["pushup",["Hands under shoulders, body in one straight line.","Bend elbows to lower your chest.","Push the floor away to come back up."]];
+ if(/romanian|deadlift|bent-over row|\brow\b/.test(x))return["hinge",["Soft knees, push hips back, flat back.","Keep weights close to your legs.","Squeeze glutes to stand tall."]];
+ if(/shoulder press|dumbbell press|\bpress\b/.test(x))return["press",["Stand tall, tummy braced.","Press weights up without leaning back.","Lower slowly to shoulder height."]];
+ if(/lunge/.test(x))return["lunge",["Step forward, torso tall.","Bend both knees, front knee tracks over toes.","Push through front foot to stand."]];
+ if(/squat/.test(x))return["squat",["Feet shoulder-width, chest up.","Sit hips down and back, knees track over toes.","Drive through heels to stand."]];
+ if(/run/.test(x))return["run",["Tall posture, relaxed shoulders.","Land lightly under your body.","Talk pace — you can speak in short sentences."]];
+ if(/walk|warm-up|cool-down/.test(x))return["walk",["Walk tall, swing arms naturally.","Easy pace you can talk at.","Breathe steady, shoulders relaxed."]];
+ return["squat",["Move slowly with control.","Keep good form over speed.","Stop on sharp pain."]]}
+function demoSVG(type){
+ const woman=demoChar==="woman",skin="#8d5524",hair="#17120e",top=woman?"#ff7093":"#00bfa5",shorts=woman?"#ab47bc":"#07122e";
+ const head=(cx,cy)=>woman
+  ?`<path d="M${cx-13} ${cy-8} q-4 34 4 48 l10 0 q-6-24-2-44z" fill="${hair}"/><circle cx="${cx}" cy="${cy}" r="15" fill="${skin}"/><path d="M${cx-15} ${cy-4} a15 15 0 0 1 30 0 l0-6 a15 12 0 0 0-30 0z" fill="${hair}"/><circle cx="${cx-5}" cy="${cy+1}" r="1.8" fill="#17120e"/><circle cx="${cx+5}" cy="${cy+1}" r="1.8" fill="#17120e"/><path d="M${cx-5} ${cy+7} q5 4 10 0" stroke="#17120e" fill="none" stroke-width="2" stroke-linecap="round"/>`
+  :`<circle cx="${cx}" cy="${cy}" r="15" fill="${skin}"/><circle cx="${cx-10}" cy="${cy-11}" r="6" fill="${hair}"/><circle cx="${cx-3}" cy="${cy-14}" r="6" fill="${hair}"/><circle cx="${cx+5}" cy="${cy-14}" r="6" fill="${hair}"/><circle cx="${cx+11}" cy="${cy-10}" r="5" fill="${hair}"/><path d="M${cx-11} ${cy+6} a12 10 0 0 0 22 0 l-3 8 a10 7 0 0 1-16 0z" fill="${hair}"/><circle cx="${cx-5}" cy="${cy}" r="1.8" fill="#17120e"/><circle cx="${cx+5}" cy="${cy}" r="1.8" fill="#17120e"/>`;
+ const limb=(x1,y1,x2,y2,w,c,cls="")=>`<line class="${cls}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+ let body="";
+ if(type==="situp"){
+  body=`<g class="anim-sit">${head(72,82)}<path d="M82 92 L122 118 L128 104 L92 80z" fill="${top}"/>${limb(92,88,62,104,9,skin)}</g>
+  <path d="M118 106 L142 106 L146 122 L122 122z" fill="${shorts}"/>${limb(140,112,166,96,11,skin)}${limb(166,96,170,126,10,skin)}${limb(132,118,158,126,10,skin)}`;
+ }else if(type==="pushup"){
+  body=`<g class="anim-push">${head(48,72)}<path d="M58 78 L126 92 L122 108 L56 94z" fill="${top}"/><path d="M120 90 L146 96 L144 112 L120 108z" fill="${shorts}"/>${limb(142,102,178,116,11,skin)}${limb(70,92,66,126,9,skin)}</g>${limb(66,126,66,132,7,"#333")}`;
+ }else if(type==="hinge"){
+  body=`${limb(96,96,92,130,12,skin)}${limb(112,96,118,130,12,skin)}<path d="M88 82 L120 82 L118 104 L90 104z" fill="${shorts}"/>
+  <g class="anim-hinge"><path d="M92 84 L96 44 L118 44 L120 84z" fill="${top}"/>${head(107,30)}${limb(112,54,132,92,9,skin)}<circle cx="136" cy="98" r="11" fill="#333"/><circle cx="136" cy="98" r="4" fill="#ffd54f"/></g>`;
+ }else if(type==="press"){
+  body=`${limb(94,100,90,132,12,skin)}${limb(112,100,118,132,12,skin)}<path d="M88 84 L120 84 L118 106 L90 106z" fill="${shorts}"/>
+  <path d="M92 86 L96 46 L116 46 L120 86z" fill="${top}"/>${head(106,32)}
+  <g class="anim-press">${limb(96,54,76,34,9,skin)}${limb(116,54,136,34,9,skin)}<circle cx="72" cy="30" r="10" fill="#333"/><circle cx="140" cy="30" r="10" fill="#333"/></g>`;
+ }else if(type==="lunge"){
+  body=`<g class="anim-bob"><path d="M92 84 L96 46 L116 46 L120 84z" fill="${top}"/>${head(106,32)}${limb(96,56,80,82,9,skin)}${limb(116,56,132,82,9,skin)}
+  <path d="M88 82 L122 82 L124 102 L88 102z" fill="${shorts}"/>${limb(98,100,76,116,12,skin)}${limb(76,116,76,134,11,skin)}${limb(114,100,140,112,12,skin)}${limb(140,112,162,132,11,skin)}</g>`;
+ }else if(type==="walk"||type==="run"){
+  const fast=type==="run";
+  body=`<path d="M92 84 L96 46 L116 46 L120 84z" fill="${top}"/>${head(106,32)}
+  ${limb(96,56,82,82,9,skin,"anim-armA")}${limb(116,56,130,82,9,skin,"anim-armB")}
+  <path d="M88 82 L122 82 L120 102 L90 102z" fill="${shorts}"/>
+  ${limb(98,100,92,132,12,skin,"anim-legA")}${limb(114,100,120,132,12,skin,"anim-legB")}
+  ${fast?'<path d="M28 62 h34 M20 84 h42 M30 106 h30" stroke="#42a5f5" stroke-width="5" stroke-linecap="round"/>':''}`;
+ }else{ // squat
+  body=`<g class="anim-bob"><path d="M92 82 L96 44 L116 44 L120 82z" fill="${top}"/>${head(106,30)}
+  ${limb(96,54,104,76,9,skin)}${limb(116,54,108,76,9,skin)}<circle cx="106" cy="82" r="10" fill="#333"/><circle cx="106" cy="82" r="3.5" fill="#ffd54f"/>
+  <path d="M88 80 L122 80 L126 100 L86 100z" fill="${shorts}"/>${limb(94,98,76,114,12,skin)}${limb(76,114,76,134,11,skin)}${limb(118,98,136,114,12,skin)}${limb(136,114,136,134,11,skin)}</g>`;
+ }
+ return `<svg class="demoFig" viewBox="0 0 200 150" role="img" aria-label="Animated cartoon demonstration"><rect x="8" y="8" width="184" height="126" rx="18" fill="#e6f7f3"/><line x1="18" y1="134" x2="182" y2="134" stroke="#00bfa5" stroke-width="5" stroke-linecap="round"/>${body}</svg>`}
+function renderSessions(){
+ $("charMan").classList.toggle("on",demoChar==="man");$("charWoman").classList.toggle("on",demoChar==="woman");
+ $("sessions").innerHTML=[["12:00 NOON",noon],["21:00 EVENING",evening]].map(([when,s],si)=>`<div class="card"><small>${when}</small> <span class="badge ${s.cls}">${s.badge}</span><h2>${s.t}</h2><p>${s.meta}</p><ul class="exList">${s.steps.map((x,i)=>{const[type,cues]=demoType(x);const id="demo-"+si+"-"+i;
+ return `<li class="exItem"><button class="exBtn" type="button" aria-expanded="false" aria-controls="${id}" data-demo="${id}"><span>${i+1}. ${x}</span><span class="chev">⌄</span></button><div class="exDemo" id="${id}" hidden><div class="demoStage">${demoSVG(type)}</div><ul class="demoCues">${cues.map(c=>`<li>${c}</li>`).join("")}</ul></div></li>`}).join("")}</ul><small>${s.foot}</small></div>`).join("");
+ document.querySelectorAll("[data-demo]").forEach(b=>b.onclick=()=>{const panel=document.getElementById(b.dataset.demo),open=panel.hidden;
+  document.querySelectorAll(".exDemo").forEach(x=>x.hidden=true);
+  document.querySelectorAll("[data-demo]").forEach(x=>x.setAttribute("aria-expanded","false"));
+  panel.hidden=!open;b.setAttribute("aria-expanded",String(open))})}
+$("charMan").onclick=()=>{demoChar="man";localStorage.setItem("lekeDemoChar",demoChar);renderSessions()};
+$("charWoman").onclick=()=>{demoChar="woman";localStorage.setItem("lekeDemoChar",demoChar);renderSessions()};
+renderSessions();
+
 function tick(){const d=new Date();$("clock").textContent=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");$("clockday").textContent=days[d.getDay()].toUpperCase()}
 tick();setInterval(tick,20000);
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));["workout","calories","fasting","routine"].forEach(t=>$("tab-"+t).hidden=t!==b.dataset.tab);scrollTo({top:0,behavior:"smooth"})});
@@ -274,16 +364,30 @@ const installedApp=matchMedia("(display-mode: standalone)").matches||navigator.s
 if(installedApp)$("installCard").hidden=true;
 let deferred=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});
 $("installBtn").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;return}$("installHelp").scrollIntoView({behavior:"smooth",block:"center"})};
-const APP_VERSION="v13";document.getElementById("appVersion").textContent=APP_VERSION;
-if("serviceWorker" in navigator){let refreshing=false;const hadController=!!navigator.serviceWorker.controller;
-navigator.serviceWorker.addEventListener("controllerchange",()=>{if(refreshing||!hadController)return;refreshing=true;location.reload()});
-navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(reg=>{
- const check=()=>reg.update().catch(()=>{});
- check();setInterval(check,15*60*1000);
- document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")check()});
- addEventListener("focus",check);addEventListener("online",check);
- const showBanner=w=>{const b=document.getElementById("updateBanner");b.hidden=false;document.getElementById("updateBtn").onclick=()=>{if(w)w.postMessage({type:"SKIP_WAITING"});setTimeout(()=>location.reload(),600)}};
- if(reg.waiting&&navigator.serviceWorker.controller)showBanner(reg.waiting);
- reg.addEventListener("updatefound",()=>{const w=reg.installing;if(!w)return;w.addEventListener("statechange",()=>{if(w.state==="installed"&&navigator.serviceWorker.controller)showBanner(w)})});
-}).catch(()=>{})}
+const APP_VERSION="v14";document.getElementById("appVersion").textContent=APP_VERSION;
+const versionNum=v=>{const m=String(v||"").match(/(\d+)/);return m?+m[1]:0};
+const isNewerVersion=(latest,current)=>versionNum(latest)>versionNum(current);
+let swReg=null,updateWorker=null,refreshing=false;
+function showUpdate(worker){if(worker)updateWorker=worker;document.getElementById("updateBanner").hidden=false}
+document.getElementById("updateBtn").onclick=async()=>{
+ const btn=document.getElementById("updateBtn");btn.textContent="Updating…";btn.disabled=true;
+ try{if(swReg)await swReg.update()}catch(e){}
+ const w=updateWorker||(swReg&&swReg.waiting);
+ if(w){w.postMessage({type:"SKIP_WAITING"});setTimeout(()=>{if(!refreshing){refreshing=true;location.reload()}},900)}
+ else{refreshing=true;location.reload()}};
+async function checkVersion(){
+ try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;
+  const j=await r.json();if(isNewerVersion(j.version,APP_VERSION)){if(swReg)swReg.update().catch(()=>{});showUpdate(swReg&&swReg.waiting)}}catch(e){}}
+if("serviceWorker" in navigator){
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{if(refreshing)return;refreshing=true;location.reload()});
+ navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(reg=>{swReg=reg;
+  const check=()=>{reg.update().catch(()=>{});checkVersion()};
+  check();setInterval(check,5*60*1000);
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")check()});
+  addEventListener("focus",check);addEventListener("online",check);
+  if(reg.waiting&&navigator.serviceWorker.controller)showUpdate(reg.waiting);
+  reg.addEventListener("updatefound",()=>{const w=reg.installing;if(!w)return;
+   w.addEventListener("statechange",()=>{if(w.state==="installed"&&navigator.serviceWorker.controller)showUpdate(w)})});
+ }).catch(()=>{checkVersion()});
+}else{checkVersion();addEventListener("focus",checkVersion)}
 </script></body></html>
