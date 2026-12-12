@@ -32,6 +32,7 @@ button.alt{background:#fff;color:var(--ink);border:2px solid var(--ink);border-r
 input[type=checkbox]{width:20px;height:20px;accent-color:var(--orange);vertical-align:-4px}
 .install{background:var(--navy);color:#fff;border-radius:18px;padding:20px;margin:16px 0}.install button{background:var(--gold);color:#201503;border:0;border-radius:14px;padding:16px 20px;font:inherit;font-weight:800;width:100%;font-size:19px;cursor:pointer}
 code{word-break:break-all;color:var(--teal);font-size:12px}.ok{color:var(--teal);font-weight:700}
+#updateBanner{position:fixed;left:12px;right:12px;bottom:12px;z-index:99;background:var(--navy);color:#fff;border-radius:16px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;gap:12px;align-items:center;justify-content:space-between}#updateBanner button{background:var(--gold);color:#201503;border:0;border-radius:99px;padding:12px 18px;font:inherit;font-weight:800;cursor:pointer;white-space:nowrap}.ver{text-align:center;color:var(--muted);font-size:13px;padding:10px}
 </style></head><body>
 <header class="brand"><img src="icon.svg" alt="LekeTrade FITNESS" width="180" height="180" style="display:block;margin:auto;border-radius:28px"></header><div class="rainbow"></div>
 <main class="wrap">
@@ -106,7 +107,7 @@ code{word-break:break-all;color:var(--teal);font-size:12px}.ok{color:var(--teal)
 <section class="install" id="installCard"><h2 style="color:#fff">Put Leke Fitness on your phone</h2>
 <button id="installBtn">PUT ON MY PHONE</button><p id="installHelp">Tap, then <b>Add to Home Screen</b> → <b>Add</b>. Icon like Facebook.</p>
 <p><a href="https://docs.google.com/forms/d/e/1FAIpQLScyCSXl8u6xWX0e402OhLXUCbLkWbd2DZVX8itwuq-bmNrDEg/viewform" target="_blank" rel="noopener" style="color:#f5c542;font-weight:800">Quick sign up (30 seconds)</a> <span style="color:#c7d2f2">· free · no payment</span></p></section>
-</main><script>
+</main><div class="ver">Leke Fitness · version <span id="appVersion">v7</span> · updates automatically</div><div id="updateBanner" hidden><span><b>Update ready</b><br>Tap refresh — your saved data stays.</span><button id="updateBtn">Refresh</button></div><script>
 const $=id=>document.getElementById(id);
 const now=new Date(),even=now.getDate()%2===0;
 const days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -196,5 +197,16 @@ const installedApp=matchMedia("(display-mode: standalone)").matches||navigator.s
 if(installedApp)$("installCard").hidden=true;
 let deferred=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});
 $("installBtn").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;return}$("installHelp").innerHTML="iPhone: tap <b>Share</b> at the bottom of Safari → <b>Add to Home Screen</b> → <b>Add</b>.<br>Android: menu <b>⋮ → Install app</b>.";if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&navigator.share){try{await navigator.share({title:"Leke Fitness",url:location.href})}catch(e){}}};
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+const APP_VERSION="v7";document.getElementById("appVersion").textContent=APP_VERSION;
+if("serviceWorker" in navigator){let refreshing=false;const hadController=!!navigator.serviceWorker.controller;
+navigator.serviceWorker.addEventListener("controllerchange",()=>{if(refreshing||!hadController)return;refreshing=true;location.reload()});
+navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(reg=>{
+ const check=()=>reg.update().catch(()=>{});
+ check();setInterval(check,15*60*1000);
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")check()});
+ addEventListener("focus",check);addEventListener("online",check);
+ const showBanner=w=>{const b=document.getElementById("updateBanner");b.hidden=false;document.getElementById("updateBtn").onclick=()=>{if(w)w.postMessage({type:"SKIP_WAITING"});setTimeout(()=>location.reload(),600)}};
+ if(reg.waiting&&navigator.serviceWorker.controller)showBanner(reg.waiting);
+ reg.addEventListener("updatefound",()=>{const w=reg.installing;if(!w)return;w.addEventListener("statechange",()=>{if(w.state==="installed"&&navigator.serviceWorker.controller)showBanner(w)})});
+}).catch(()=>{})}
 </script></body></html>
