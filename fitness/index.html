@@ -230,9 +230,12 @@ img{image-rendering:auto}
 <p id="selectedTotal" style="font-size:19px"></p>
 <button class="act" id="addSelectedFood">Add to meal</button></div>
 <details><summary>Scan barcode instead</summary>
-<video id="scanVid" playsinline muted hidden></video>
-<button class="act" id="scanBtn">📷 Scan barcode</button><button class="alt" id="scanStop" hidden>Stop camera</button>
-<p id="scanMsg"><small>Point camera at barcode. If scanning is not available on this phone, type the barcode numbers below.</small></p>
+<video id="scanVid" playsinline muted hidden style="width:100%;border-radius:12px"></video>
+<img id="scanPhoto" alt="Barcode photo" hidden style="width:100%;border-radius:12px">
+<button class="act" id="scanBtn">📷 Scan barcode with camera</button><button class="alt" id="scanStop" hidden>Stop camera</button>
+<button class="alt" id="photoBtn">🖼️ Take a photo of the barcode</button>
+<input id="photoInput" type="file" accept="image/*" capture="environment" hidden>
+<p id="scanMsg"><small>Tap Scan and hold the barcode flat, filling the view, no glare. If live camera will not start, tap “Take a photo of the barcode” — the app reads the photo and fills the calories.</small></p>
 <label class="f">Barcode numbers</label><input id="barcode" inputmode="numeric" placeholder="e.g. 5000112637922">
 <button class="alt" id="lookupBtn">Look up barcode</button>
 <div class="row"><div><label class="f">Food name</label><input id="foodName" placeholder="Food name"></div>
@@ -276,7 +279,7 @@ img{image-rendering:auto}
 <p><b>No “Add to Home Screen” in the list?</b> Scroll to the very bottom of that list → <b>Edit Actions</b> → turn <b>Add to Home Screen</b> on → back → tap it → <b>Add</b>.</p>
 <p><b>Android (Chrome):</b> menu <b>⋮ → Install app</b> (or Add to Home screen).</p></div>
 <p><a href="https://docs.google.com/forms/d/e/1FAIpQLScyCSXl8u6xWX0e402OhLXUCbLkWbd2DZVX8itwuq-bmNrDEg/viewform" target="_blank" rel="noopener" style="color:#f5c542;font-weight:800">Quick sign up (30 seconds)</a> <span style="color:#c7d2f2">· free · no payment · optional</span></p></section>
-</div><section id="view-suggestions" class="houseview card tellUs" style="--hc:var(--lt-a)" hidden aria-labelledby="tellUsH"><a class="back" href="#hub">← All houses</a><h2 id="tellUsH">🎙️ Tell Us</h2><p><b>Tell us what to add.</b></p><p>Send a voice note with anything you think we should add. Max 2 minutes.</p><p class="tellPrivacy">Nothing is sent until you tap Send and choose an app. We do not store your recording here. Your email is used only to reply — no spam.</p><label>Your name (optional)<input id="tellName" autocomplete="name" placeholder="Name"></label><label>Your email (required, so we can reply)<input id="tellEmail" type="email" required autocomplete="email" inputmode="email" placeholder="you@example.com"></label><label>Or type your idea (optional)<textarea id="tellText" placeholder="What should we add?"></textarea></label><div class="tellBtns"><button type="button" class="act" id="tellRecord">● Record voice note</button><button type="button" class="act" id="tellStop" hidden>■ Stop</button><span class="tellTimer" id="tellTimer" aria-live="polite">0:00</span></div><audio id="tellAudio" controls hidden></audio><div class="tellBtns"><button type="button" class="act" id="tellDelete" hidden>Delete / re-record</button><button type="button" class="act" id="tellSend">Send suggestion</button></div><p class="tellStatus" id="tellStatus" aria-live="polite"></p><p id="tellFallback" class="tellPrivacy" hidden>Voice recording is not supported in this browser. Type your idea above, then tap Send suggestion to email or share it.</p></section></main><div class="ver">LekeTrade app · version <span id="appVersion">v32</span> · updates automatically</div><div id="updateBanner" hidden><span><b>Update ready — tap to update</b><br>No deleting. Your saved data stays.</span><button id="updateBtn">Update now</button></div><script>
+</div><section id="view-suggestions" class="houseview card tellUs" style="--hc:var(--lt-a)" hidden aria-labelledby="tellUsH"><a class="back" href="#hub">← All houses</a><h2 id="tellUsH">🎙️ Tell Us</h2><p><b>Tell us what to add.</b></p><p>Send a voice note with anything you think we should add. Max 2 minutes.</p><p class="tellPrivacy">Nothing is sent until you tap Send and choose an app. We do not store your recording here. Your email is used only to reply — no spam.</p><label>Your name (optional)<input id="tellName" autocomplete="name" placeholder="Name"></label><label>Your email (required, so we can reply)<input id="tellEmail" type="email" required autocomplete="email" inputmode="email" placeholder="you@example.com"></label><label>Or type your idea (optional)<textarea id="tellText" placeholder="What should we add?"></textarea></label><div class="tellBtns"><button type="button" class="act" id="tellRecord">● Record voice note</button><button type="button" class="act" id="tellStop" hidden>■ Stop</button><span class="tellTimer" id="tellTimer" aria-live="polite">0:00</span></div><audio id="tellAudio" controls hidden></audio><div class="tellBtns"><button type="button" class="act" id="tellDelete" hidden>Delete / re-record</button><button type="button" class="act" id="tellSend">Send suggestion</button></div><p class="tellStatus" id="tellStatus" aria-live="polite"></p><p id="tellFallback" class="tellPrivacy" hidden>Voice recording is not supported in this browser. Type your idea above, then tap Send suggestion to email or share it.</p></section></main><div class="ver">LekeTrade app · version <span id="appVersion">v33</span> · updates automatically</div><div id="updateBanner" hidden><span><b>Update ready — tap to update</b><br>No deleting. Your saved data stays.</span><button id="updateBtn">Update now</button></div><script>
 const $=id=>document.getElementById(id);
 const now=new Date(),even=now.getDate()%2===0;
 const days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -504,23 +507,38 @@ else if(per100){$("foodGrams").value=$("foodGrams").value||100;$("scanMsg").inne
 else $("scanMsg").textContent="Found product but no calories listed — type calories from the packet.";
 }catch(e){$("scanMsg").textContent="No match found for that barcode — type the food name and calories from the packet."}}
 $("lookupBtn").onclick=()=>lookupBarcode($("barcode").value);
-let scanStream=null,scanTimer=null;
-function stopScan(){if(scanTimer)clearInterval(scanTimer);if(scanStream)scanStream.getTracks().forEach(t=>t.stop());scanStream=null;$("scanVid").hidden=true;$("scanStop").hidden=true}
+let scanStream=null,scanTimer=null,scanControls=null,zxingPromise=null;
+function stopScan(){if(scanTimer)clearInterval(scanTimer);scanTimer=null;try{if(scanControls)scanControls.stop()}catch(e){}scanControls=null;if(scanStream)scanStream.getTracks().forEach(t=>t.stop());scanStream=null;$("scanVid").hidden=true;$("scanStop").hidden=true}
 $("scanStop").onclick=stopScan;
-$("scanBtn").onclick=async()=>{if(!("BarcodeDetector" in window)){$("scanMsg").innerHTML="Camera scanning is not available in this browser (common on iPhone). Type the barcode numbers below, or open in Chrome on Android to scan.";$("barcode").focus();return}
-try{const det=new BarcodeDetector({formats:["ean_13","ean_8","upc_a","upc_e","code_128"]});
+function loadZXing(){if(window.ZXingBrowser)return Promise.resolve(true);if(zxingPromise)return zxingPromise;
+const urls=["https://cdn.jsdelivr.net/npm/@zxing/browser@0.1.5/umd/zxing-browser.min.js","https://unpkg.com/@zxing/browser@0.1.5/umd/zxing-browser.min.js"];
+zxingPromise=(async()=>{for(const u of urls){try{await new Promise((res,rej)=>{const sc=document.createElement("script");sc.src=u;sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});if(window.ZXingBrowser)return true}catch(e){}}return false})();
+return zxingPromise}
+async function scanPhotoFile(file){if(!file)return;stopScan();const img=$("scanPhoto");img.src=URL.createObjectURL(file);img.hidden=false;
+$("scanMsg").textContent="Reading barcode from photo…";
+if(!await loadZXing()){$("scanMsg").textContent="Barcode reader could not load (needs internet once). Type the barcode numbers below.";return}
+try{await img.decode().catch(()=>{});const reader=new ZXingBrowser.BrowserMultiFormatReader();const r=await reader.decodeFromImageElement(img);
+img.hidden=true;lookupBarcode(r.getText())}catch(e){$("scanMsg").textContent="Could not read that photo. Retake closer: barcode flat, filling the photo, sharp focus, no glare or shadow."}}
+$("photoBtn").onclick=()=>$("photoInput").click();
+$("photoInput").onchange=e=>scanPhotoFile(e.target.files&&e.target.files[0]);
+$("scanBtn").onclick=async()=>{stopScan();$("scanPhoto").hidden=true;$("scanMsg").textContent="Starting camera… allow camera access if asked.";
+const v=$("scanVid");
+if(await loadZXing()){try{const reader=new ZXingBrowser.BrowserMultiFormatReader();
+scanControls=await reader.decodeFromConstraints({video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}}},v,(result,err)=>{if(result){stopScan();lookupBarcode(result.getText())}});
+v.hidden=false;$("scanStop").hidden=false;$("scanMsg").textContent="Scanning… hold barcode flat and steady, filling the view.";return}catch(e){stopScan()}}
+if("BarcodeDetector" in window){try{const det=new BarcodeDetector({formats:["ean_13","ean_8","upc_a","upc_e","code_128"]});
 scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
-const v=$("scanVid");v.srcObject=scanStream;v.hidden=false;$("scanStop").hidden=false;await v.play();
+v.srcObject=scanStream;v.hidden=false;$("scanStop").hidden=false;await v.play();
 $("scanMsg").textContent="Scanning… hold barcode steady in view.";
-scanTimer=setInterval(async()=>{try{const codes=await det.detect(v);if(codes.length){stopScan();lookupBarcode(codes[0].rawValue)}}catch(e){}},400);
-}catch(e){stopScan();$("scanMsg").textContent="Camera not allowed or unavailable — type the barcode numbers below."}};
+scanTimer=setInterval(async()=>{try{const codes=await det.detect(v);if(codes.length){stopScan();lookupBarcode(codes[0].rawValue)}}catch(e){}},400);return}catch(e){stopScan()}}
+$("scanMsg").textContent="Live camera would not start here — tap “Take a photo of the barcode” instead.";$("photoBtn").focus()};
 renderCal();
 
 const installedApp=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true||new URLSearchParams(location.search).has("installed");
 if(installedApp)$("installCard").hidden=true;
 let deferred=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});
 $("installBtn").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;return}$("installHelp").scrollIntoView({behavior:"smooth",block:"center"})};
-const APP_VERSION="v32";document.getElementById("appVersion").textContent=APP_VERSION;
+const APP_VERSION="v33";document.getElementById("appVersion").textContent=APP_VERSION;
 const versionNum=v=>{const m=String(v||"").match(/(\d+)/);return m?+m[1]:0};
 const isNewerVersion=(latest,current)=>versionNum(latest)>versionNum(current);
 let swReg=null,updateWorker=null,refreshing=false;
@@ -530,7 +548,7 @@ document.getElementById("updateBtn").onclick=async()=>{
  try{if(swReg)await swReg.update()}catch(e){}
  const w=updateWorker||(swReg&&swReg.waiting);
  if(w){w.postMessage({type:"SKIP_WAITING"});setTimeout(()=>{if(!refreshing){refreshing=true;location.reload()}},900)}
- else{try{const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){} refreshing=true;location.replace(location.pathname+"?v=v32-"+Date.now())}};
+ else{try{const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){} refreshing=true;location.replace(location.pathname+"?v=v33-"+Date.now())}};
 async function checkVersion(){
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;
   const j=await r.json();if(isNewerVersion(j.version,APP_VERSION)){try{if(swReg)await swReg.update()}catch(e){} const k="autoReloadedFor"+j.version; if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1"); try{const ks=await caches.keys();await Promise.all(ks.map(x=>caches.delete(x)))}catch(e){} location.replace(location.pathname+"?v="+j.version+"-"+Date.now());return} showUpdate(swReg&&swReg.waiting)}}catch(e){}}
