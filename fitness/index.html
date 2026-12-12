@@ -121,8 +121,9 @@ section[id^=tab-] .bar i{background:var(--page)}section[id^=tab-] input[type=che
 <label class="f">Meal</label><select id="scanMeal"><option value="morning">Morning</option><option value="lunch">Lunch</option><option value="dinner">Dinner</option><option value="snacks">Snacks</option></select>
 <label class="f">Type a food — calories found for you</label><input id="foodSearch" type="search" placeholder="e.g. bourbon biscuit" autocomplete="off">
 <button class="act" id="foodSearchBtn">🔎 Search foods</button>
-<p id="foodSearchMsg"><small>Searches Open Food Facts (free community data — estimate, check the label).</small></p>
-<div id="foodResults"></div>
+<div class="qtymodes" role="group" aria-label="Food filter"><button type="button" data-ffilter="all" class="on">All</button><button type="button" data-ffilter="uk">UK first</button><button type="button" data-ffilter="serving">With serving</button><button type="button" data-ffilter="generic">No brand</button></div>
+<p id="foodSearchMsg"><small>Searches Open Food Facts (free community data — estimate, check the label). More options: tap Show more.</small></p>
+<div id="foodRecent"></div><div id="foodResults"></div><button class="alt" id="foodMore" hidden>Show more foods</button>
 <div id="selectedFood" hidden><h3 id="selectedName"></h3><p id="selectedInfo"></p>
 <div class="qtymodes" role="group" aria-label="Amount type"><button type="button" data-qmode="quantity" class="on">How many?</button><button type="button" data-qmode="grams">Grams</button><button type="button" data-qmode="servings">Servings</button></div>
 <div class="row"><div><label class="f" id="foodQtyLabel">How many?</label><input id="foodQty" type="number" min="0" step="1" value="1" inputmode="decimal"></div>
@@ -176,7 +177,7 @@ section[id^=tab-] .bar i{background:var(--page)}section[id^=tab-] input[type=che
 <p><b>No “Add to Home Screen” in the list?</b> Scroll to the very bottom of that list → <b>Edit Actions</b> → turn <b>Add to Home Screen</b> on → back → tap it → <b>Add</b>.</p>
 <p><b>Android (Chrome):</b> menu <b>⋮ → Install app</b> (or Add to Home screen).</p></div>
 <p><a href="https://docs.google.com/forms/d/e/1FAIpQLScyCSXl8u6xWX0e402OhLXUCbLkWbd2DZVX8itwuq-bmNrDEg/viewform" target="_blank" rel="noopener" style="color:#f5c542;font-weight:800">Quick sign up (30 seconds)</a> <span style="color:#c7d2f2">· free · no payment · optional</span></p></section>
-</main><div class="ver">Leke Fitness · version <span id="appVersion">v15</span> · updates automatically</div><div id="updateBanner" hidden><span><b>Update ready — tap to update</b><br>No deleting. Your saved data stays.</span><button id="updateBtn">Update now</button></div><script>
+</main><div class="ver">Leke Fitness · version <span id="appVersion">v16</span> · updates automatically</div><div id="updateBanner" hidden><span><b>Update ready — tap to update</b><br>No deleting. Your saved data stays.</span><button id="updateBtn">Update now</button></div><script>
 const $=id=>document.getElementById(id);
 const now=new Date(),even=now.getDate()%2===0;
 const days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -348,21 +349,44 @@ $("selectedFood").hidden=false;$("selectedName").textContent=selectedFood.name;$
 const gramsEach=sg?sg/(selectedFood.servingCount||1):null;$("foodServingGrams").value=gramsEach?Math.round(gramsEach*10)/10:"";$("foodServingGrams").placeholder=gramsEach?"":"From packet — not in source";setFoodMode("quantity");
 $("selectedInfo").innerHTML="<small>Source: Open Food Facts community data — estimate, check label."+(selectedFood.kcal100!=null?" "+Math.round(selectedFood.kcal100)+" kcal per 100g.":"")+(selectedFood.servingLabel?" Serving: "+esc(selectedFood.servingLabel)+".":"")+"</small>";
 renderSelected();$("selectedFood").scrollIntoView({behavior:"smooth",block:"center"})}
-async function searchFoods(){const q=$("foodSearch").value.trim();if(q.length<3){$("foodSearchMsg").textContent="Type at least 3 letters, e.g. bourbon biscuit.";return}
-$("foodSearchMsg").textContent="Searching for “"+q+"”…";$("foodResults").innerHTML="";
-try{const url="https://search.openfoodfacts.org/search?q="+encodeURIComponent(q)+"&page_size=12&fields=product_name,brands,nutriments,serving_size,serving_quantity,code";
-const r=await fetch(url);if(!r.ok)throw 0;const j=await r.json();
-const hits=(j.hits||[]).filter(pr=>{const n=pr.nutriments||{};return pr.product_name&&(n["energy-kcal_100g"]!=null||n["energy-kcal_serving"]!=null)});
-if(!hits.length){$("foodSearchMsg").textContent="No foods with calories found for “"+q+"”. Try a shorter name, scan the barcode, or use manual fallback below.";return}
-$("foodSearchMsg").innerHTML="<small>Tap your food — calories fill in automatically. Open Food Facts estimate, check label.</small>";
-$("foodResults").innerHTML=hits.map((pr,i)=>{const n=pr.nutriments||{},sg=servingGramsOf(pr),per100=num(n["energy-kcal_100g"]),serv=num(n["energy-kcal_serving"])??(per100!=null&&sg?per100*sg/100:null);
-const macros=[n.proteins_100g!=null?"P "+n.proteins_100g+"g":null,n.carbohydrates_100g!=null?"C "+n.carbohydrates_100g+"g":null,n.fat_100g!=null?"F "+n.fat_100g+"g":null].filter(Boolean).join(" · ");
-return `<button class="foodresult" data-food="${i}"><b>${esc([cleanBrand(pr.brands),pr.product_name].filter(Boolean).join(" "))}</b><span>${serv!=null?Math.round(serv)+" kcal per serving"+(pr.serving_size?" ("+esc(pr.serving_size)+")":"")+" · ":""}${per100!=null?Math.round(per100)+" kcal / 100g":""}${macros?"<br>"+macros+" per 100g":""}</span></button>`}).join("");
-document.querySelectorAll("[data-food]").forEach(b=>b.onclick=()=>selectFood(hits[+b.dataset.food]));
-}catch(e){$("foodSearchMsg").textContent="Search unavailable (offline or source busy). Scan barcode or use manual fallback below."}}
-$("foodSearchBtn").onclick=searchFoods;
-$("foodSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();searchFoods()}});
-$("foodSearch").addEventListener("input",()=>{clearTimeout(searchTimer);if($("foodSearch").value.trim().length>=3)searchTimer=setTimeout(searchFoods,700)});
+
+const FOOD_SYN={gari:"garri",egusi:"melon seeds",efo:"spinach",eba:"garri",fufu:"cassava fufu",jollof:"jollof rice",bourbn:"bourbon",bourben:"bourbon",biscut:"biscuit",chiken:"chicken",porridge:"oats"};
+const UK_BRANDS=["tesco","asda","sainsbury","morrisons","aldi","lidl","marks & spencer","m&s","waitrose","co-op","iceland","ocado","spar","nisa","premier","one stop"];
+let foodPage=1,foodQuery="",foodHits=[],foodTotal=0,foodFilter="all";const foodCache={};
+function foodRecentList(){try{return JSON.parse(localStorage.getItem("lekeFoodRecent")||"[]")}catch(e){return[]}}
+function rememberFood(pr){try{let r=foodRecentList().filter(x=>x.code!==pr.code);r.unshift({...pr,_count:((foodRecentList().find(x=>x.code===pr.code)||{})._count||0)+1,_at:Date.now()});localStorage.setItem("lekeFoodRecent",JSON.stringify(r.slice(0,12)))}catch(e){}}
+function isUKFood(pr){const s=((pr.countries||"")+" "+cleanBrand(pr.brands)).toLowerCase();return s.includes("united kingdom")||s.includes("en:united-kingdom")||UK_BRANDS.some(b=>s.includes(b))}
+function rankFoods(hits,q){const ql=q.toLowerCase();return hits.map(pr=>{let s=0;const name=(pr.product_name||"").toLowerCase(),brand=cleanBrand(pr.brands).toLowerCase();if(isUKFood(pr))s+=40;if(name===ql)s+=30;if(name.includes(ql))s+=20;ql.split(/\s+/).forEach(w=>{if(name.includes(w))s+=6;if(brand.includes(w))s+=3});const n=pr.nutriments||{};if(n["energy-kcal_serving"]!=null)s+=8;if(pr.serving_size)s+=5;if(n.proteins_100g!=null)s+=2;return[pr,s]}).sort((a,b)=>b[1]-a[1]).map(x=>x[0])}
+function filteredFoods(){let h=foodHits;if(foodFilter==="uk")h=h.filter(isUKFood);if(foodFilter==="serving")h=h.filter(pr=>pr.serving_size||(pr.nutriments||{})["energy-kcal_serving"]!=null);if(foodFilter==="generic")h=h.filter(pr=>!cleanBrand(pr.brands));return h}
+function foodCard(pr,i,tag){const n=pr.nutriments||{},sg=servingGramsOf(pr),per100=num(n["energy-kcal_100g"]),serv=num(n["energy-kcal_serving"])??(per100!=null&&sg?per100*sg/100:null);const macros=[n.proteins_100g!=null?"P "+n.proteins_100g+"g":null,n.carbohydrates_100g!=null?"C "+n.carbohydrates_100g+"g":null,n.fat_100g!=null?"F "+n.fat_100g+"g":null].filter(Boolean).join(" · ");return `<button class="foodresult" data-food="${i}"><b>${tag?esc(tag)+" · ":""}${esc([cleanBrand(pr.brands),pr.product_name].filter(Boolean).join(" "))}</b><span>${serv!=null?Math.round(serv)+" kcal per serving"+(pr.serving_size?" ("+esc(pr.serving_size)+")":"")+" · ":""}${per100!=null?Math.round(per100)+" kcal / 100g":"kcal not in source"}${macros?"<br>"+macros+" per 100g":""}${isUKFood(pr)?"<br>UK":""}</span></button>`}
+function renderFoodResults(){const hits=filteredFoods();const recent=foodRecentList().filter(pr=>pr.product_name&&(!foodQuery||(pr.product_name+" "+cleanBrand(pr.brands)).toLowerCase().includes(foodQuery.split(" ")[0]))).sort((a,b)=>(b._count||0)-(a._count||0)||(b._at||0)-(a._at||0)).slice(0,4);
+$("foodRecent").innerHTML=recent.length?("<p><small><b>Your recent / frequent (on this phone)</b></small></p>"+recent.map((pr,i)=>foodCard(pr,"r"+i,"↺")).join("")):"";
+$("foodResults").innerHTML=hits.length?hits.map((pr,i)=>foodCard(pr,i)).join(""):"<p><small>No foods match this filter. Try All or Show more.</small></p>";
+document.querySelectorAll("[data-food]").forEach(b=>b.onclick=()=>{const v=b.dataset.food;const pr=v[0]==="r"?recent[+v.slice(1)]:hits[+v];rememberFood(pr);selectFood(pr)});
+$("foodMore").hidden=!(foodHits.length<foodTotal)}
+async function fetchFoodPage(q,page){const key=q+"|"+page;if(foodCache[key])return foodCache[key];const url="https://search.openfoodfacts.org/search?q="+encodeURIComponent(q)+"&page_size=24&page="+page+"&fields=product_name,brands,nutriments,serving_size,serving_quantity,code,countries";const r=await fetch(url);if(!r.ok)throw 0;const j=await r.json();foodCache[key]=j;return j}
+function expandQuery(q){let out=q.toLowerCase();Object.keys(FOOD_SYN).forEach(k=>{out=out.replace(new RegExp("\\b"+k+"\\b","g"),FOOD_SYN[k])});return out}
+async function searchFoods(more){const raw=$("foodSearch").value.trim();if(raw.length<3){$("foodSearchMsg").textContent="Type at least 3 letters, e.g. bourbon biscuit, garri or egusi.";renderFoodResults();return}
+if(!more){foodPage=1;foodHits=[];foodQuery=raw.toLowerCase()}else foodPage++;
+$("foodSearchMsg").textContent="Searching for “"+raw+"”…";
+try{let q=raw.toLowerCase();Object.keys(FOOD_SYN).forEach(k=>{if(["bourbn","bourben","biscut","chiken","gari"].includes(k))q=q.replace(new RegExp("\\b"+k+"\\b","g"),FOOD_SYN[k])});
+let j=await fetchFoodPage(q,foodPage);let hits=(j.hits||[]).filter(pr=>pr.product_name);let note=q!==raw.toLowerCase()?" Corrected spelling: "+q+".":"";
+if(foodPage===1){const alt=Object.keys(FOOD_SYN).find(k=>new RegExp("\\b"+k+"\\b").test(raw.toLowerCase())&&FOOD_SYN[k]!==q);if(alt){try{const j2=await fetchFoodPage(FOOD_SYN[alt],1);hits=hits.concat((j2.hits||[]).filter(pr=>pr.product_name));j={count:(j.count||0)+(j2.count||0)};note+=" Also searched: "+FOOD_SYN[alt]+"."}catch(e){}}}
+if(!hits.length&&foodPage===1){const short=raw.split(/\s+/)[0];if(short.length>=3&&short!==raw){j=await fetchFoodPage(short,1);hits=(j.hits||[]).filter(pr=>pr.product_name);note=" No exact match — showing “"+short+"”."}}
+const withKcal=hits.filter(pr=>{const n=pr.nutriments||{};return n["energy-kcal_100g"]!=null||n["energy-kcal_serving"]!=null});
+const noKcal=hits.filter(pr=>!withKcal.includes(pr));
+foodTotal=j.count||hits.length;
+const seen=new Set(foodHits.map(x=>x.code));rankFoods(withKcal,raw).concat(noKcal).forEach(pr=>{if(!seen.has(pr.code)){foodHits.push(pr);seen.add(pr.code)}});
+if(!foodHits.length){$("foodSearchMsg").textContent="No foods found for “"+raw+"” in Open Food Facts. Try a shorter name, scan barcode, or manual fallback below.";renderFoodResults();return}
+const kcalCount=foodHits.filter(pr=>{const n=pr.nutriments||{};return n["energy-kcal_100g"]!=null||n["energy-kcal_serving"]!=null}).length;
+$("foodSearchMsg").innerHTML="<small>"+foodTotal+" options in source · showing "+foodHits.length+" ("+kcalCount+" with calories). UK ranked first. Tap food — then How many? Open Food Facts estimate, check label."+esc(note)+"</small>";
+renderFoodResults();
+}catch(e){$("foodSearchMsg").textContent="Search unavailable (offline or source busy). Your recent foods below still work; or scan barcode / manual fallback.";renderFoodResults()}}
+document.querySelectorAll("[data-ffilter]").forEach(b=>b.onclick=()=>{foodFilter=b.dataset.ffilter;document.querySelectorAll("[data-ffilter]").forEach(x=>x.classList.toggle("on",x===b));renderFoodResults()});
+$("foodMore").onclick=()=>searchFoods(true);renderFoodResults();
+$("foodSearchBtn").onclick=()=>searchFoods(false);
+$("foodSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();searchFoods(false)}});
+$("foodSearch").addEventListener("input",()=>{clearTimeout(searchTimer);if($("foodSearch").value.trim().length>=3)searchTimer=setTimeout(()=>searchFoods(false),450)});
 $("foodQty").oninput=renderSelected;$("foodServingGrams").oninput=renderSelected;
 $("addSelectedFood").onclick=()=>{const t=foodTotals();if(!selectedFood||!t||t.need)return;
 calLog.items.push({meal:$("scanMeal").value,name:selectedFood.name,kcal:t.kcal,grams:t.grams,qty:t.mode==="grams"?null:t.qty,unit:t.mode==="grams"?null:t.unit,protein:t.protein,carbs:t.carbs,fat:t.fat});saveCal();
@@ -397,7 +421,7 @@ const installedApp=matchMedia("(display-mode: standalone)").matches||navigator.s
 if(installedApp)$("installCard").hidden=true;
 let deferred=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});
 $("installBtn").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;return}$("installHelp").scrollIntoView({behavior:"smooth",block:"center"})};
-const APP_VERSION="v15";document.getElementById("appVersion").textContent=APP_VERSION;
+const APP_VERSION="v16";document.getElementById("appVersion").textContent=APP_VERSION;
 const versionNum=v=>{const m=String(v||"").match(/(\d+)/);return m?+m[1]:0};
 const isNewerVersion=(latest,current)=>versionNum(latest)>versionNum(current);
 let swReg=null,updateWorker=null,refreshing=false;
