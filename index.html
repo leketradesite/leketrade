@@ -17,7 +17,7 @@
      (WhatsApp ignores WebP previews) and at least 1200×630 for the large
      tappable preview card — a small or WebP image leaves the shared link
      as plain, untappable-looking text with no preview. -->
-<meta property="og:image" content="" data-img="i0" />
+<meta property="og:image" data-img="i0" />
 <meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -25,7 +25,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="LekeTrade — Trade, Exchange &amp; Finance in Caerphilly" />
 <meta name="twitter:description" content="Finance and peer-to-peer exchange at the centre — LekeSend, free daily picks, tiny games, music, fashion, finds and design. Caerphilly, South Wales." />
-<meta name="twitter:image" content="" data-img="i0" />
+<meta name="twitter:image" data-img="i0" />
 <meta name="twitter:image:alt" content="The LekeTrade brand artwork — colourful 3D LekeTrade lettering" />
 <link rel="icon" href="data:," />
 <title>LekeTrade — Trade, Exchange &amp; Finance in Caerphilly</title>
@@ -33,10 +33,14 @@
   /* Fonts are self-hosted (assets/fonts/) so the page never waits on an
      external stylesheet before it can paint — a slow or blocked font
      request used to leave phones staring at a blank white screen. */
-  @font-face{font-family:"Bricolage Grotesque";src:url("");
+  @font-face{
+    font-family:"Bricolage Grotesque";
+    src:url("__LEKE_m0__") format("woff2");
     font-weight:500 800;font-style:normal;font-display:swap;
   }
-  @font-face{font-family:"Manrope";src:url("");
+  @font-face{
+    font-family:"Manrope";
+    src:url("__LEKE_m1__") format("woff2");
     font-weight:400 800;font-style:normal;font-display:swap;
   }
   :root{
@@ -1079,8 +1083,7 @@
   .pc-history-empty{margin-top:12px;font-size:.875rem;color:var(--pc-dim)}
   .pc-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
-<script src="assets.js"></script><script src="media.js"></script><script>{const f=new FontFace("Bricolage Grotesque",`url(${MEDIA.m0})`,{weight:"500 800"});f.load().then(x=>document.fonts.add(x));}{const f=new FontFace("Manrope",`url(${MEDIA.m1})`,{weight:"400 800"});f.load().then(x=>document.fonts.add(x));}</script>
-</head>
+<script src="assets.js"></script><script src="media.js"></script></head>
 <body>
 
 <!-- PAGE SWITCHER — each department its own page, in one home -->
@@ -1122,7 +1125,7 @@
       <p class="hero-contact">WhatsApp <a href="https://wa.me/447359751743" target="_blank" rel="noopener">+44 7359 751743</a> · Email <a href="mailto:leketrade@gmail.com">leketrade@gmail.com</a></p>
     </div>
     <div class="hero-art">
-      <img src="" data-src="i1" alt="The LekeTrade brand artwork — colourful 3D LekeTrade lettering with characters, an astronaut on a rocket, a surfer and the Eiffel Tower" width="450" height="438" fetchpriority="high" decoding="async" />
+      <img data-src="i1" alt="The LekeTrade brand artwork — colourful 3D LekeTrade lettering with characters, an astronaut on a rocket, a surfer and the Eiffel Tower" width="450" height="438" fetchpriority="high" decoding="async" />
     </div>
   </div>
 </header>
@@ -1268,7 +1271,7 @@
         </ul>
         <div class="sub-block">
           <h4>Value Pictures — coming soon</h4>
-          <img class="vp-img" src="" data-src="i1" alt="The first LekeTrade Value Picture — the original LekeTrade brand artwork, with its colourful 3D lettering, characters, astronaut on a rocket, surfer and the Eiffel Tower" width="450" height="438" loading="lazy" decoding="async" />
+          <img class="vp-img" data-src="i1" alt="The first LekeTrade Value Picture — the original LekeTrade brand artwork, with its colourful 3D lettering, characters, astronaut on a rocket, surfer and the Eiffel Tower" width="450" height="438" loading="lazy" decoding="async" />
           <span class="vp-price">£10 value picture</span>
           <p>This picture carries £10 of value to spend inside LekeTrade — a flip, a design job, a game skin. Keep the picture, or spend its value.</p>
           <p>Value valid 24 months from last use. The picture is yours to keep.</p>
@@ -1312,11 +1315,11 @@
         <div class="bar" style="background:#7c3aed"></div>
         <span class="status status-live">Free · Play here</span>
         <h3>Tiny Games <small style="color:#c4b0ff">Our own little games</small></h3>
-        <p>Six games made in-house — a space shooter, a coin catcher, a dash game, a penalty shootout, a 3D adventure and a parcel-stacking tower — free to play right on this page.</p>
+        <p><span data-games-count>Seven</span> games made in-house — a space shooter, a coin catcher, a dash game, a penalty shootout, a 3D adventure, a parcel-stacking tower and a star-merging jar — free to play right on this page.</p>
         <ul>
           <li>Abe Invaders — submitted to CrazyGames, awaiting review</li>
           <li>Ava's Coin Catch — not yet submitted, playable here first</li>
-          <li>Abraham's Leke Dash, Leke Penalties, Ava's Avantasia &amp; Leke Tower — playable here and in the Leke Games space</li>
+          <li>Abraham's Leke Dash, Leke Penalties, Ava's Avantasia, Leke Tower &amp; Ava's Star Merge — playable here and in the Leke Games space</li>
           <li>No downloads, no sign-up — just press play</li>
         </ul>
         <a class="fam-link" href="#games">Play the games ↓</a>
@@ -1681,7 +1684,7 @@
         <h3>Caerphilly weather <small style="color:#9ecbff">Today · South Wales</small></h3>
         <p>What's it doing outside in Caerphilly — and today's outlook.</p>
         <div class="weather-now">
-          <img id="weatherIcon" src="" data-src="i2" alt="Cloudy" width="64" height="64" />
+          <img id="weatherIcon" data-src="i2" alt="Cloudy" width="64" height="64" />
           <div>
             <div class="weather-temp" id="weatherTemp">7°</div>
             <div class="weather-cond" id="weatherCond">Cloudy</div>
@@ -1879,11 +1882,11 @@
     <div class="sec-head">
       <span class="sec-tag">Tiny Games — free to play</span>
       <h2>Our games, playable right here</h2>
-      <p>Six little games made under the LekeTrade roof. No downloads, no sign-up, no charge — press play and they run on this page, on phones and computers alike.</p>
+      <p><span data-games-count>Seven</span> little games made under the LekeTrade roof. No downloads, no sign-up, no charge — press play and they run on this page, on phones and computers alike.</p>
     </div>
     <div class="games-grid">
-      <article class="game-card">
-        <img class="game-art" src="" data-src="i3" alt="Illustration for Abe Invaders — a cartoon cannon ship blasting rows of pixel alien invaders under a golden UFO in a purple starfield" loading="lazy" />
+      <article class="game-card" data-game-name="Abe Invaders">
+        <img class="game-art" data-src="i3" alt="Illustration for Abe Invaders — a cartoon cannon ship blasting rows of pixel alien invaders under a golden UFO in a purple starfield" loading="lazy" />
         <div class="game-body">
           <span class="status status-building">On CrazyGames — awaiting review</span>
           <h3>Abe Invaders</h3>
@@ -1893,12 +1896,12 @@
           <button type="button" class="btn btn-play-game" data-game="abe" data-label="▶ Play Abe Invaders" aria-expanded="false" aria-controls="player-abe">▶ Play Abe Invaders</button>
         </div>
         <div class="game-player" id="player-abe">
-          <iframe src="" data-game="m2" title="Abe Invaders — playable game" loading="lazy"></iframe>
+          <iframe data-src="m2" title="Abe Invaders — playable game" loading="lazy"></iframe>
         </div>
       </article>
 
-      <article class="game-card">
-        <img class="game-art" src="" data-src="i4" alt="Illustration for Ava's Coin Catch — a smiling girl holding a basket overflowing with gold coins and gems while dodging a cartoon bomb" loading="lazy" />
+      <article class="game-card" data-game-name="Ava's Coin Catch">
+        <img class="game-art" data-src="i4" alt="Illustration for Ava's Coin Catch — a smiling girl holding a basket overflowing with gold coins and gems while dodging a cartoon bomb" loading="lazy" />
         <div class="game-body">
           <span class="status status-dev">Not yet submitted</span>
           <h3>Ava's Coin Catch</h3>
@@ -1908,12 +1911,12 @@
           <button type="button" class="btn btn-play-game" data-game="ava" data-label="▶ Play Ava's Coin Catch" aria-expanded="false" aria-controls="player-ava">▶ Play Ava's Coin Catch</button>
         </div>
         <div class="game-player" id="player-ava">
-          <iframe src="" data-game="m3" title="Ava's Coin Catch — playable game" loading="lazy"></iframe>
+          <iframe data-src="m3" title="Ava's Coin Catch — playable game" loading="lazy"></iframe>
         </div>
       </article>
 
-      <article class="game-card">
-        <img class="game-art" src="" data-src="i5" alt="Illustration for Abraham's Leke Dash — cartoon Abraham dashing with his arms out, catching falling gold coins and dodging pale-blue ice blocks in a purple starfield" loading="lazy" />
+      <article class="game-card" data-game-name="Abraham's Leke Dash">
+        <img class="game-art" data-src="i5" alt="Illustration for Abraham's Leke Dash — cartoon Abraham dashing with his arms out, catching falling gold coins and dodging pale-blue ice blocks in a purple starfield" loading="lazy" />
         <div class="game-body">
           <span class="status status-live">New — playable here</span>
           <h3>Abraham's Leke Dash</h3>
@@ -1923,12 +1926,12 @@
           <button type="button" class="btn btn-play-game" data-game="dash" data-label="▶ Play Abraham's Leke Dash" aria-expanded="false" aria-controls="player-dash">▶ Play Abraham's Leke Dash</button>
         </div>
         <div class="game-player" id="player-dash">
-          <iframe src="" data-game="m4" title="Abraham's Leke Dash — playable game" loading="lazy"></iframe>
+          <iframe data-src="m4" title="Abraham's Leke Dash — playable game" loading="lazy"></iframe>
         </div>
       </article>
 
-      <article class="game-card">
-        <img class="game-art" src="" data-src="i6" alt="Illustration for Leke Penalties — a cartoon footballer striking a football from the penalty spot as the goalkeeper dives to save it, under floodlights in a purple stadium" loading="lazy" />
+      <article class="game-card" data-game-name="Leke Penalties">
+        <img class="game-art" data-src="i6" alt="Illustration for Leke Penalties — a cartoon footballer striking a football from the penalty spot as the goalkeeper dives to save it, under floodlights in a purple stadium" loading="lazy" />
         <div class="game-body">
           <span class="status status-live">Penalty shootout</span>
           <h3>Leke Penalties</h3>
@@ -1938,12 +1941,12 @@
           <button type="button" class="btn btn-play-game" data-game="pen" data-label="▶ Play Leke Penalties" aria-expanded="false" aria-controls="player-pen">▶ Play Leke Penalties</button>
         </div>
         <div class="game-player" id="player-pen">
-          <iframe src="" data-game="m5" title="Leke Penalties — playable game" loading="lazy"></iframe>
+          <iframe data-src="m5" title="Leke Penalties — playable game" loading="lazy"></iframe>
         </div>
       </article>
 
-      <article class="game-card">
-        <img class="game-art" src="" data-src="i7" alt="Illustration for Ava's Avantasia — a young explorer crossing floating purple isles in a starry dream world, collecting golden shards and heading for a swirling dream portal" loading="lazy" />
+      <article class="game-card" data-game-name="Ava's Avantasia">
+        <img class="game-art" data-src="i7" alt="Illustration for Ava's Avantasia — a young explorer crossing floating purple isles in a starry dream world, collecting golden shards and heading for a swirling dream portal" loading="lazy" />
         <div class="game-body">
           <span class="status status-live">3D adventure · Free-roam</span>
           <h3>Ava's Avantasia</h3>
@@ -1953,12 +1956,12 @@
           <button type="button" class="btn btn-play-game" data-game="avantasia" data-label="▶ Play Ava's Avantasia" aria-expanded="false" aria-controls="player-avantasia">▶ Play Ava's Avantasia</button>
         </div>
         <div class="game-player" id="player-avantasia">
-          <iframe src="" data-game="m6" title="Ava's Avantasia — playable game" loading="lazy"></iframe>
+          <iframe data-src="m6" title="Ava's Avantasia — playable game" loading="lazy"></iframe>
         </div>
       </article>
 
-      <article class="game-card">
-        <img class="game-art" src="" data-src="i8" alt="Illustration for Leke Tower — a yellow crane lowering a parcel onto a tall tower of colourful stacked parcels under a purple starry sky, with cartoon Abraham and cartoon Ava cheering at the base" loading="lazy" />
+      <article class="game-card" data-game-name="Leke Tower">
+        <img class="game-art" data-src="i8" alt="Illustration for Leke Tower — a yellow crane lowering a parcel onto a tall tower of colourful stacked parcels under a purple starry sky, with cartoon Abraham and cartoon Ava cheering at the base" loading="lazy" />
         <div class="game-body">
           <span class="status status-live">New — tower stacking</span>
           <h3>Leke Tower</h3>
@@ -1968,7 +1971,22 @@
           <button type="button" class="btn btn-play-game" data-game="tower" data-label="▶ Play Leke Tower" aria-expanded="false" aria-controls="player-tower">▶ Play Leke Tower</button>
         </div>
         <div class="game-player" id="player-tower">
-          <iframe src="" data-game="m7" title="Leke Tower — playable game" loading="lazy"></iframe>
+          <iframe data-src="m7" title="Leke Tower — playable game" loading="lazy"></iframe>
+        </div>
+      </article>
+
+      <article class="game-card" data-game-name="Ava's Star Merge">
+        <img class="game-art" data-src="i9" alt="Cover art for Ava's Star Merge — cartoon Ava in a pink dress waving a star wand beside a glass jar full of smiling stars, moons and planets under a purple starry sky" loading="lazy" />
+        <div class="game-body">
+          <span class="status status-live">New — drop &amp; merge</span>
+          <h3>Ava's Star Merge</h3>
+          <p>Drop stars into the jar — matching pairs merge into bigger stars. Climb from Spark to Moon, Planet and Sun, all the way to the Galaxy, but don't let the pile cross the danger line.</p>
+          <p class="game-how">Drag to aim · tap, hit DROP or press SPACE to drop · Two matching stars merge into the next</p>
+          <p class="game-note">The newest Leke game, from the Leke Games space — press play and it runs right on this page.</p>
+          <button type="button" class="btn btn-play-game" data-game="star" data-label="▶ Play Ava's Star Merge" aria-expanded="false" aria-controls="player-star">▶ Play Ava's Star Merge</button>
+        </div>
+        <div class="game-player" id="player-star">
+          <iframe data-src="m8" title="Ava's Star Merge — playable game" loading="lazy"></iframe>
         </div>
       </article>
     </div>
@@ -2125,13 +2143,13 @@
     <div class="proof-grid">
       <div>
         <div class="proof-media">
-          <video id="logoVideo" data-src="" data-video="m8" muted loop playsinline preload="none" poster="" data-poster="i1" aria-label="The animated LekeTrade logo"></video>
+          <video id="logoVideo" data-data-src="m9" muted loop playsinline preload="none" data-poster="i1" aria-label="The animated LekeTrade logo"></video>
         </div>
         <p class="proof-cap">The LekeTrade animated logo — our animation work, in motion.</p>
       </div>
       <div>
         <div class="proof-media wide">
-          <img src="" data-src="i9" alt="LekeTrade cover artwork — flat illustrated version of the LekeTrade lettering with characters surfing, climbing and riding a rocket" loading="lazy" />
+          <img data-src="i10" alt="LekeTrade cover artwork — flat illustrated version of the LekeTrade lettering with characters surfing, climbing and riding a rocket" loading="lazy" />
         </div>
         <p class="proof-cap">Cover artwork version — the same brand, redrawn flat for print and page headers.</p>
       </div>
@@ -2150,7 +2168,7 @@
         <span>Barbers</span><span>Salons</span><span>Cafés</span><span>Takeaways</span><span>Gyms</span><span>Cleaners</span><span>Market stalls</span><span>Trades</span>
       </div>
     </div>
-    <img class="ph" src="" data-src="i10" alt="Inside a local barbershop — exactly the kind of small business LekeTrade designs logos and flyers for" loading="lazy" />
+    <img class="ph" data-src="i11" alt="Inside a local barbershop — exactly the kind of small business LekeTrade designs logos and flyers for" loading="lazy" />
   </div>
 </section>
 
@@ -2191,11 +2209,11 @@
     </div>
     <div class="finds-grid">
       <figure>
-        <img src="" data-src="i11" alt="A pair of navy Nike Air Max 90 trainers on a white background" loading="lazy" />
+        <img data-src="i12" alt="A pair of navy Nike Air Max 90 trainers on a white background" loading="lazy" />
         <figcaption>Trainers — the kind of find we watch for daily.</figcaption>
       </figure>
       <figure>
-        <img src="" data-src="i12" alt="A navy Ralph Lauren polo shirt with the embroidered polo player logo" loading="lazy" />
+        <img data-src="i13" alt="A navy Ralph Lauren polo shirt with the embroidered polo player logo" loading="lazy" />
         <figcaption>Branded clothing — checked, genuine, fairly priced.</figcaption>
       </figure>
     </div>
@@ -2221,7 +2239,7 @@
 <!-- LOCAL -->
 <section>
   <div class="wrap split">
-    <img class="ph" src="" data-src="i13" alt="Caerphilly Castle reflected in its moat on a clear day" loading="lazy" />
+    <img class="ph" data-src="i14" alt="Caerphilly Castle reflected in its moat on a clear day" loading="lazy" />
     <div>
       <span class="sec-tag">Local &amp; proud</span>
       <h2 style="font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800;margin:8px 0 10px">Based in Caerphilly</h2>
@@ -2294,102 +2312,102 @@
     </div>
     <div class="team-grid">
       <article class="member">
-        <div class="member-top"><span class="avatar-wrap"><img class="avatar-img" src="" data-src="i14" alt="Portrait of Priya" loading="lazy"><img class="dept-badge" src="" data-src="i15" alt="" aria-hidden="true"></span><div><h3>Priya</h3><span class="member-role">Legal</span></div></div>
+        <div class="member-top"><span class="avatar-wrap"><img class="avatar-img" data-src="i15" alt="Portrait of Priya" loading="lazy"><img class="dept-badge" data-src="i16" alt="" aria-hidden="true"></span><div><h3>Priya</h3><span class="member-role">Legal</span></div></div>
         <p>Contracts, licences and partnerships — the lawful route behind LekeSend, and the rules behind everything we publish.</p>
         <button type="button" class="member-ask" data-dept="legal">Ask Priya →</button>
       </article>
       <article class="member">
-        <div class="member-top"><span class="avatar-wrap"><img class="avatar-img" src="" data-src="i16" alt="Portrait of Emeka" loading="lazy"><img class="dept-badge" src="" data-src="i17" alt="" aria-hidden="true"></span><div><h3>Emeka</h3><span class="member-role">P2P Finance</span></div></div>
+        <div class="member-top"><span class="avatar-wrap"><img class="avatar-img" data-src="i17" alt="Portrait of Emeka" loading="lazy"><img class="dept-badge" data-src="i18" alt="" aria-hidden="true"></span><div><h3>Emeka</h3><span class="member-role">P2P Finance</span></div></div>
         <p>LekeSend — peer-to-peer sending between the UK and Africa, being built through licensed partners.</p>
         <button type="button" class="member-ask" data-dept="p2p">Ask Emeka →</button>
       </article>
       <article class="member">
-        <div class="member-top"><span class="avatar-wrap"><img class="avatar-img" src="" data-src="i18" alt="Portrait of Marcus" loading="lazy"><img class="dept-badge" src="" data-src="i19" alt="" aria-hidden="true"></span><div><h3>Marcus</h3><span class="member-role">Finance</span></div></div>
+        <div class="member-top"><span class="avatar-wrap"><img class="avatar-img" data-src="i19" alt="Portrait of Marcus" loading="lazy"><img class="dept-badge" data-src="i20" alt="" aria-hidden="true"></span><div><h3>Marcus</h3><span class="member-role">Finance</span></div></div>
         <p>Money in and out — pricing, deposits, payment terms and the books.</p>
         <button type="button" class="member-ask" data-dept="finance">Ask Marcus →</button>
       </article>
       <article class="member">
-        <div class="member-top"><span class="avatar-wrap"><img class="avatar-img" src="" data-src="i20" alt="Portrait of Nadia" loading="lazy"><img class="dept-badge" src="" data-src="i21" alt="" aria-hidden="true"></span><div><h3>Nadia</h3><span class="member-role">Trading Research</span></div></div>
+        <div class="member-top"><span class="avatar-wrap"><img class="avatar-img" data-src="i21" alt="Portrait of Nadia" loading="lazy"><img class="dept-badge" data-src="i22" alt="" aria-hidden="true"></span><div><h3>Nadia</h3><span class="member-role">Trading Research</span></div></div>
         <p>Testing trading ideas properly, over time, before anything is called an edge.</p>
         <button type="button" class="member-ask" data-dept="research">Ask Nadia →</button>
       </article>
       <article class="member">
-        <div class="member-top"><span class="avatar-wrap"><img class="avatar-img" src="" data-src="i22" alt="Portrait of Ada" loading="lazy"><img class="dept-badge" src="" data-src="i23" alt="" aria-hidden="true"></span><div><h3>Ada</h3><span class="member-role">Executive</span></div></div>
+        <div class="member-top"><span class="avatar-wrap"><img class="avatar-img" data-src="i23" alt="Portrait of Ada" loading="lazy"><img class="dept-badge" data-src="i24" alt="" aria-hidden="true"></span><div><h3>Ada</h3><span class="member-role">Executive</span></div></div>
         <p>The CEO's office — priorities, decisions and follow-through across every department.</p>
         <button type="button" class="member-ask" data-dept="executive">Ask Ada →</button>
       </article>
       <article class="member">
-        <div class="member-top"><span class="avatar-wrap"><img class="avatar-img" src="" data-src="i24" alt="Portrait of Tomás" loading="lazy"><img class="dept-badge" src="" data-src="i25" alt="" aria-hidden="true"></span><div><h3>Tomás</h3><span class="member-role">Innovation</span></div></div>
+        <div class="member-top"><span class="avatar-wrap"><img class="avatar-img" data-src="i25" alt="Portrait of Tomás" loading="lazy"><img class="dept-badge" data-src="i26" alt="" aria-hidden="true"></span><div><h3>Tomás</h3><span class="member-role">Innovation</span></div></div>
         <p>New ideas and new builds — what LekeTrade tries next.</p>
         <button type="button" class="member-ask" data-dept="innovation">Ask Tomás →</button>
       </article>
       <article class="member">
-        <div class="member-top"><span class="avatar-wrap"><img class="avatar-img" src="" data-src="i26" alt="Portrait of Felix" loading="lazy"><img class="dept-badge" src="" data-src="i27" alt="" aria-hidden="true"></span><div><h3>Felix</h3><span class="member-role">Marketing</span></div></div>
+        <div class="member-top"><span class="avatar-wrap"><img class="avatar-img" data-src="i27" alt="Portrait of Felix" loading="lazy"><img class="dept-badge" data-src="i28" alt="" aria-hidden="true"></span><div><h3>Felix</h3><span class="member-role">Marketing</span></div></div>
         <p>Campaigns and offers — how people find LekeTrade, and what we put in front of them.</p>
         <button type="button" class="member-ask" data-dept="marketing">Ask Felix →</button>
       </article>
       <article class="member">
-        <div class="member-top"><span class="avatar-wrap"><img class="avatar-img" src="" data-src="i28" alt="Portrait of Grace" loading="lazy"><img class="dept-badge" src="" data-src="i29" alt="" aria-hidden="true"></span><div><h3>Grace</h3><span class="member-role">Sales</span></div></div>
+        <div class="member-top"><span class="avatar-wrap"><img class="avatar-img" data-src="i29" alt="Portrait of Grace" loading="lazy"><img class="dept-badge" data-src="i30" alt="" aria-hidden="true"></span><div><h3>Grace</h3><span class="member-role">Sales</span></div></div>
         <p>Design orders and sales conversations — logos £25, flyers £15, post packs £50.</p>
         <button type="button" class="member-ask" data-dept="sales">Ask Grace →</button>
       </article>
       <article class="member">
-        <div class="member-top"><span class="avatar-wrap"><img class="avatar-img" src="" data-src="i30" alt="Portrait of Kwame" loading="lazy"><img class="dept-badge" src="" data-src="i31" alt="" aria-hidden="true"></span><div><h3>Kwame</h3><span class="member-role">Operations</span></div></div>
+        <div class="member-top"><span class="avatar-wrap"><img class="avatar-img" data-src="i31" alt="Portrait of Kwame" loading="lazy"><img class="dept-badge" data-src="i32" alt="" aria-hidden="true"></span><div><h3>Kwame</h3><span class="member-role">Operations</span></div></div>
         <p>Day-to-day running — jobs in, delivery times kept, promises kept.</p>
         <button type="button" class="member-ask" data-dept="operations">Ask Kwame →</button>
       </article>
       <article class="member">
-        <div class="member-top"><span class="avatar-wrap"><img class="avatar-img" src="" data-src="i32" alt="Portrait of Rosa" loading="lazy"><img class="dept-badge" src="" data-src="i33" alt="" aria-hidden="true"></span><div><h3>Rosa</h3><span class="member-role">Customer Service</span></div></div>
+        <div class="member-top"><span class="avatar-wrap"><img class="avatar-img" data-src="i33" alt="Portrait of Rosa" loading="lazy"><img class="dept-badge" data-src="i34" alt="" aria-hidden="true"></span><div><h3>Rosa</h3><span class="member-role">Customer Service</span></div></div>
         <p>First port of call for customers — questions, problems and aftercare.</p>
         <button type="button" class="member-ask" data-dept="service">Ask Rosa →</button>
       </article>
       <article class="member">
-        <div class="member-top"><span class="avatar-wrap"><img class="avatar-img" src="" data-src="i34" alt="Portrait of Ingrid" loading="lazy"><img class="dept-badge" src="" data-src="i35" alt="" aria-hidden="true"></span><div><h3>Ingrid</h3><span class="member-role">People</span></div></div>
+        <div class="member-top"><span class="avatar-wrap"><img class="avatar-img" data-src="i35" alt="Portrait of Ingrid" loading="lazy"><img class="dept-badge" data-src="i36" alt="" aria-hidden="true"></span><div><h3>Ingrid</h3><span class="member-role">People</span></div></div>
         <p>The team itself — hiring, welfare and how we work together.</p>
         <button type="button" class="member-ask" data-dept="people">Ask Ingrid →</button>
       </article>
       <article class="member">
-        <div class="member-top"><span class="avatar-wrap"><img class="avatar-img" src="" data-src="i36" alt="Portrait of Samuel" loading="lazy"><img class="dept-badge" src="" data-src="i37" alt="" aria-hidden="true"></span><div><h3>Samuel</h3><span class="member-role">Data</span></div></div>
+        <div class="member-top"><span class="avatar-wrap"><img class="avatar-img" data-src="i37" alt="Portrait of Samuel" loading="lazy"><img class="dept-badge" data-src="i38" alt="" aria-hidden="true"></span><div><h3>Samuel</h3><span class="member-role">Data</span></div></div>
         <p>Numbers and records — the rates, the picks record, and honest reporting.</p>
         <button type="button" class="member-ask" data-dept="data">Ask Samuel →</button>
       </article>
       <article class="member">
-        <div class="member-top"><span class="avatar-wrap"><img class="avatar-img" src="" data-src="i38" alt="Portrait of Yuki" loading="lazy"><img class="dept-badge" src="" data-src="i39" alt="" aria-hidden="true"></span><div><h3>Yuki</h3><span class="member-role">IT &amp; Security</span></div></div>
+        <div class="member-top"><span class="avatar-wrap"><img class="avatar-img" data-src="i39" alt="Portrait of Yuki" loading="lazy"><img class="dept-badge" data-src="i40" alt="" aria-hidden="true"></span><div><h3>Yuki</h3><span class="member-role">IT &amp; Security</span></div></div>
         <p>This website, our systems, and keeping customer details safe.</p>
         <button type="button" class="member-ask" data-dept="it">Ask Yuki →</button>
       </article>
       <article class="member">
-        <div class="member-top"><span class="avatar-wrap"><img class="avatar-img" src="" data-src="i40" alt="Portrait of Damilola" loading="lazy"><img class="dept-badge" src="" data-src="i41" alt="" aria-hidden="true"></span><div><h3>Damilola</h3><span class="member-role">Investment</span></div></div>
+        <div class="member-top"><span class="avatar-wrap"><img class="avatar-img" data-src="i41" alt="Portrait of Damilola" loading="lazy"><img class="dept-badge" data-src="i42" alt="" aria-hidden="true"></span><div><h3>Damilola</h3><span class="member-role">Investment</span></div></div>
         <p>Investment questions, weighed carefully — nothing is ever promised.</p>
         <button type="button" class="member-ask" data-dept="investment">Ask Damilola →</button>
       </article>
       <article class="member">
-        <div class="member-top"><span class="avatar-wrap"><img class="avatar-img" src="" data-src="i42" alt="Portrait of Zara" loading="lazy"><img class="dept-badge" src="" data-src="i43" alt="" aria-hidden="true"></span><div><h3>Zara</h3><span class="member-role">Content</span></div></div>
+        <div class="member-top"><span class="avatar-wrap"><img class="avatar-img" data-src="i43" alt="Portrait of Zara" loading="lazy"><img class="dept-badge" data-src="i44" alt="" aria-hidden="true"></span><div><h3>Zara</h3><span class="member-role">Content</span></div></div>
         <p>Words and posts — everything written under the LekeTrade name, including the Shorts.</p>
         <button type="button" class="member-ask" data-dept="content">Ask Zara →</button>
       </article>
       <article class="member">
-        <div class="member-top"><span class="avatar-wrap"><img class="avatar-img" src="" data-src="i44" alt="Portrait of Henrik" loading="lazy"><img class="dept-badge" src="" data-src="i45" alt="" aria-hidden="true"></span><div><h3>Henrik</h3><span class="member-role">Administration</span></div></div>
+        <div class="member-top"><span class="avatar-wrap"><img class="avatar-img" data-src="i45" alt="Portrait of Henrik" loading="lazy"><img class="dept-badge" data-src="i46" alt="" aria-hidden="true"></span><div><h3>Henrik</h3><span class="member-role">Administration</span></div></div>
         <p>Paperwork, scheduling and the back office.</p>
         <button type="button" class="member-ask" data-dept="admin">Ask Henrik →</button>
       </article>
       <article class="member">
-        <div class="member-top"><span class="avatar-wrap"><img class="avatar-img" src="" data-src="i46" alt="Portrait of Tunde" loading="lazy"><img class="dept-badge" src="" data-src="i47" alt="" aria-hidden="true"></span><div><h3>Tunde</h3><span class="member-role">Leke Trading</span></div></div>
+        <div class="member-top"><span class="avatar-wrap"><img class="avatar-img" data-src="i47" alt="Portrait of Tunde" loading="lazy"><img class="dept-badge" data-src="i48" alt="" aria-hidden="true"></span><div><h3>Tunde</h3><span class="member-role">Leke Trading</span></div></div>
         <p>The trading desk — the coins we track and the crypto prices shown on this page.</p>
         <button type="button" class="member-ask" data-dept="trading">Ask Tunde →</button>
       </article>
       <article class="member">
-        <div class="member-top"><span class="avatar-wrap"><img class="avatar-img" src="" data-src="i48" alt="Portrait of Milo" loading="lazy"><img class="dept-badge" src="" data-src="i49" alt="" aria-hidden="true"></span><div><h3>Milo</h3><span class="member-role">Leke Games</span></div></div>
-        <p>Tiny Games — Abe Invaders and Ava's Coin Catch, free to play on this page.</p>
+        <div class="member-top"><span class="avatar-wrap"><img class="avatar-img" data-src="i49" alt="Portrait of Milo" loading="lazy"><img class="dept-badge" data-src="i50" alt="" aria-hidden="true"></span><div><h3>Milo</h3><span class="member-role">Leke Games</span></div></div>
+        <p>Tiny Games — <span data-games-count-lower>seven</span> little games, free to play on this page.</p>
         <button type="button" class="member-ask" data-dept="games">Ask Milo →</button>
       </article>
       <article class="member">
-        <div class="member-top"><span class="avatar-wrap"><img class="avatar-img" src="" data-src="i50" alt="Portrait of Sade" loading="lazy"><img class="dept-badge" src="" data-src="i51" alt="" aria-hidden="true"></span><div><h3>Sade</h3><span class="member-role">Leke Picks</span></div></div>
+        <div class="member-top"><span class="avatar-wrap"><img class="avatar-img" data-src="i51" alt="Portrait of Sade" loading="lazy"><img class="dept-badge" data-src="i52" alt="" aria-hidden="true"></span><div><h3>Sade</h3><span class="member-role">Leke Picks</span></div></div>
         <p>The free daily Top 5 and the weekly ticket, with live scores from ESPN.</p>
         <button type="button" class="member-ask" data-dept="picks">Ask Sade →</button>
       </article>
       <article class="member">
-        <div class="member-top"><span class="avatar-wrap"><img class="avatar-img" src="" data-src="i52" alt="Portrait of Ivy" loading="lazy"><img class="dept-badge" src="" data-src="i53" alt="" aria-hidden="true"></span><div><h3>Ivy</h3><span class="member-role">Innovation Scout</span></div></div>
+        <div class="member-top"><span class="avatar-wrap"><img class="avatar-img" data-src="i53" alt="Portrait of Ivy" loading="lazy"><img class="dept-badge" data-src="i54" alt="" aria-hidden="true"></span><div><h3>Ivy</h3><span class="member-role">Innovation Scout</span></div></div>
         <p>Scouting new ideas, tools and partners worth testing — checked for legitimacy first.</p>
         <button type="button" class="member-ask" data-dept="scout">Ask Ivy →</button>
       </article>
@@ -2496,7 +2514,7 @@
 
 <footer>
   <div class="wrap">
-    <p style="display:flex;align-items:center;gap:12px"><img src="" data-src="i1" alt="" width="52" height="51" style="border-radius:12px;border:1px solid rgba(168,148,255,.5)" /><span><b>LekeTrade</b> — Finance &amp; P2P exchange at the centre · LekeSend · Lekemusiz · Leke Clothing · Leke Fitness · Leke Finds · Leke Design · Leke Shorts · Tiny Games · Leke Club. Caerphilly, South Wales.</span></p>
+    <p style="display:flex;align-items:center;gap:12px"><img data-src="i1" alt="" width="52" height="51" style="border-radius:12px;border:1px solid rgba(168,148,255,.5)" /><span><b>LekeTrade</b> — Finance &amp; P2P exchange at the centre · LekeSend · Lekemusiz · Leke Clothing · Leke Fitness · Leke Finds · Leke Design · Leke Shorts · Tiny Games · Leke Club. Caerphilly, South Wales.</span></p>
     <div class="terms">
       <span>50% upfront on jobs over £25</span>
       <span>2 revisions included</span>
@@ -3104,6 +3122,24 @@
    left the player blank in the app, so the toggle below only shows
    and hides the player — it never rewrites the frame's address. */
 (function(){
+  var cards = document.querySelectorAll("#games .game-card[data-game-name]");
+  if (cards.length) {
+    var words = ["zero","one","two","three","four","five","six","seven","eight","nine","ten"];
+    var word = words[cards.length] || String(cards.length);
+    document.querySelectorAll("[data-games-count]").forEach(function(el){
+      el.textContent = word.charAt(0).toUpperCase() + word.slice(1);
+    });
+    document.querySelectorAll("[data-games-count-lower]").forEach(function(el){
+      el.textContent = word;
+    });
+    var section = document.getElementById("games");
+    if (section) {
+      section.setAttribute("data-games-count-actual", String(cards.length));
+      section.setAttribute("data-games-names", Array.prototype.map.call(cards, function(c){
+        return c.getAttribute("data-game-name");
+      }).join(" | "));
+    }
+  }
   document.querySelectorAll("[data-game]").forEach(function(btn){
     btn.addEventListener("click", function(){
       var player = document.getElementById("player-" + btn.getAttribute("data-game"));
@@ -3196,8 +3232,8 @@
         jump("#picks", "See today's picks")
     },
     {
-      keys: ["game", "games", "play", "abe invaders", "invaders", "coin catch", "ava"],
-      html: "Our <b>Tiny Games</b> are free to play right on this page — no downloads, no sign-up: <b>Abe Invaders</b>, a space shooter (submitted to CrazyGames, awaiting review), and <b>Ava's Coin Catch</b>, playable here first. Press Play on either game card and it opens on the page. " +
+      keys: ["game", "games", "play", "abe invaders", "invaders", "coin catch", "star merge", "ava"],
+      html: "Our <b>Tiny Games</b> are free to play right on this page — no downloads, no sign-up: <b>Abe Invaders</b> (submitted to CrazyGames, awaiting review), <b>Ava's Coin Catch</b>, <b>Abraham's Leke Dash</b>, <b>Leke Penalties</b>, <b>Ava's Avantasia</b>, <b>Leke Tower</b> and <b>Ava's Star Merge</b>. Press Play on any game card and it opens on the page. " +
         jump("#games", "Play the games")
     },
     {
@@ -3740,97 +3776,97 @@
   var WA_NUM = "447359751743";
   var DEPTS = {
     legal: { name: "Priya", role: "Legal", color: "#f4538a", colorInk: "#fff",
-      img: IMG.i14, badge: IMG.i15,
+      img: IMG.i15, badge: IMG.i16,
       keys: ["legal", "law", "licence", "license", "contract", "partnership", "regulation", "compliant", "compliance", "legit"],
       answer: "LekeSend is being built the lawful way, through licensed partners — there are no live transfers yet, and this site takes no money for sending. Priya's department checks the partnerships and the rules behind everything LekeTrade publishes.",
       jump: ["#family", "See LekeSend"] },
     p2p: { name: "Emeka", role: "P2P Finance", color: "#35b558", colorInk: "#fff",
-      img: IMG.i16, badge: IMG.i17,
+      img: IMG.i17, badge: IMG.i18,
       keys: ["lekesend", "leke send", "send money", "sending money", "transfer money", "remit", "peer to peer", "money home"],
       answer: "LekeSend is the heart of LekeTrade — an app on both phones, Africa ↔ UK, moving money phone-to-phone with little or no fee, withdrawable as cash. It is being built through licensed partners, so there are no live transfers yet — you can register your interest now and be first in when the pilot opens.",
       jump: ["#family", "See LekeSend"] },
     finance: { name: "Marcus", role: "Finance", color: "#57b6ff", colorInk: "#0a1633",
-      img: IMG.i18, badge: IMG.i19,
+      img: IMG.i19, badge: IMG.i20,
       keys: ["pay", "payment", "paid", "deposit", "upfront", "invoice", "bank transfer", "refund", "money back"],
       answer: "From the questions section on this page: you pay by bank transfer or cash. Jobs over £25 are 50% upfront with the balance on delivery; jobs of £25 or less are paid on delivery. Your final files are released once payment lands — you always see a watermarked preview before that. Marcus's team takes no payment on this page." },
     research: { name: "Nadia", role: "Trading Research", color: "#a78bfa", colorInk: "#150838",
-      img: IMG.i20, badge: IMG.i21,
+      img: IMG.i21, badge: IMG.i22,
       keys: ["research", "strategy", "backtest", "edge", "trading idea"],
       answer: "Nadia's team tests trading ideas properly, over time, before anything is called an edge — the honest position on this site is that no system has a proven edge yet. The crypto prices shown here are a dated snapshot for information only, not financial advice.",
       jump: ["#free-tools", "See the crypto snapshot"] },
     executive: { name: "Ada", role: "Executive", color: "#ffc61a", colorInk: "#231a00",
-      img: IMG.i22, badge: IMG.i23,
+      img: IMG.i23, badge: IMG.i24,
       keys: ["ceo", "director", "in charge", "escalate"],
       answer: "Ada runs the CEO's office — priorities, decisions and follow-through across all thirty departments. LekeTrade itself is about finance and peer-to-peer exchange, expressed through LekeSend, music, fashion, finds and design.",
       jump: ["#idea", "Read the idea"] },
     innovation: { name: "Tomás", role: "Innovation", color: "#3ddc97", colorInk: "#06301d",
-      img: IMG.i24, badge: IMG.i25,
+      img: IMG.i25, badge: IMG.i26,
       keys: ["innovation", "invent", "build next", "new product"],
       answer: "Tomás's department builds what's next: in 2027 the Leke Finds shop goes live, the first Lekemusiz playlists come out, more Leke Shorts, and Leke Club and Leke Clothing launch — plus first access to LekeSend. In 2028 we grow beyond Caerphilly across the UK.",
       jump: ["#coming-soon", "See what's next"] },
     marketing: { name: "Felix", role: "Marketing", color: "#fb923c", colorInk: "#2b1503",
-      img: IMG.i26, badge: IMG.i27,
+      img: IMG.i27, badge: IMG.i28,
       keys: ["marketing", "advertise", "advertising", "promote", "promotion", "campaign"],
       answer: "Felix's team looks after how people find LekeTrade — campaigns, offers, and our Shorts: Tiny Stories, Big Lessons, on TikTok (@tinystoriesbiglesson) and YouTube (@TinyStories-Big-Lessons).",
       jump: ["#movies", "See Leke Movies"] },
     sales: { name: "Grace", role: "Sales", color: "#2dd4bf", colorInk: "#04302a",
-      img: IMG.i28, badge: IMG.i29,
+      img: IMG.i29, badge: IMG.i30,
       keys: ["order", "buy", "purchase", "logo", "flyer", "poster", "post pack", "quote"],
       answer: "Grace's team handles design orders: logo design £25, flyer, poster or social post £15, social post pack £50 for 5 posts, logo animation on request — every job includes 2 revisions and a watermarked preview before you pay the balance. Orders go through the order builder on this page or on WhatsApp — never through this ask box.",
       jump: ["#services", "See prices & start an order"] },
     operations: { name: "Kwame", role: "Operations", color: "#f98ab5", colorInk: "#2b0213",
-      img: IMG.i30, badge: IMG.i31,
+      img: IMG.i31, badge: IMG.i32,
       keys: ["delivery", "how long", "how fast", "turnaround", "late", "progress", "48 hours"],
       answer: "Kwame's team keeps the delivery promises: logos, flyers, posters, social posts and post packs are delivered within 48 hours, and logo animations take up to 3 days. Every job includes 2 revisions, and you see a watermarked preview before the final files are sent.",
       jump: ["#services", "See design services"] },
     service: { name: "Rosa", role: "Customer Service", color: "#7be495", colorInk: "#061b0c",
-      img: IMG.i32, badge: IMG.i33,
+      img: IMG.i33, badge: IMG.i34,
       keys: ["help", "problem", "issue", "wrong", "complaint", "support", "customer"],
       answer: "Rosa's team is the first port of call for any question or problem. WhatsApp is fastest: +44 7359 751743, or email leketrade@gmail.com. LekeTrade is based in Caerphilly, South Wales — local orders come first, and everything works just as well over WhatsApp and email if you're further away." },
     people: { name: "Ingrid", role: "People", color: "#c4b0ff", colorInk: "#1c0f4a",
-      img: IMG.i34, badge: IMG.i35,
+      img: IMG.i35, badge: IMG.i36,
       keys: ["job", "jobs", "work for", "hiring", "vacancy", "career", "cv"],
       answer: "Ingrid's department looks after the team itself — hiring, welfare and how we work together. There are no vacancies listed on this site right now; if you'd like to be considered for future roles, introduce yourself on WhatsApp or by email." },
     data: { name: "Samuel", role: "Data", color: "#9ecbff", colorInk: "#0d2154",
-      img: IMG.i36, badge: IMG.i37,
+      img: IMG.i37, badge: IMG.i38,
       keys: ["data", "record", "statistics", "stats", "numbers"],
       answer: "Samuel's team keeps the numbers honest. The picks record on this site shows a frozen-season test ROI of −5.45% and a board so far of −1.01 units (52W – 10L, 62 settled picks), shown plainly. The money converter uses live guide rates from ExchangeRate-API's free feed.",
       jump: ["#picks", "See the honest record"] },
     it: { name: "Yuki", role: "IT & Security", color: "#5eead4", colorInk: "#04302a",
-      img: IMG.i38, badge: IMG.i39,
+      img: IMG.i39, badge: IMG.i40,
       keys: ["website", "security", "password", "privacy", "gdpr", "not working", "technical", "bug"],
       answer: "Yuki's team runs this website and our systems, and keeps customer details safe. If something on the page isn't working, tell us what you tapped and what happened — on WhatsApp — and they'll pick it up." },
     investment: { name: "Damilola", role: "Investment", color: "#ffe27a", colorInk: "#231a00",
-      img: IMG.i40, badge: IMG.i41,
+      img: IMG.i41, badge: IMG.i42,
       keys: ["invest", "investment", "returns", "value picture"],
       answer: "Damilola's department weighs investment questions carefully — nothing is ever promised. From this site: Value Pictures carry a fixed £10 of value to spend inside LekeTrade only — they are not an investment and no returns are promised. Leke Points are for discounts on LekeTrade only — they are not money and cannot be cashed out.",
       jump: ["#family", "See Value Pictures"] },
     content: { name: "Zara", role: "Content", color: "#ff8a3d", colorInk: "#2b1503",
-      img: IMG.i42, badge: IMG.i43,
+      img: IMG.i43, badge: IMG.i44,
       keys: ["content", "blog", "article", "writing", "words", "shorts", "tiktok", "youtube"],
       answer: "Zara's team writes everything under the LekeTrade name — the words on this page, our posts, and the Tiny Stories, Big Lessons Shorts, posted on TikTok and YouTube first. Follow @tinystoriesbiglesson on TikTok or @TinyStories-Big-Lessons on YouTube.",
       jump: ["#movies", "Watch the latest Shorts"] },
     admin: { name: "Henrik", role: "Administration", color: "#b9f4cd", colorInk: "#061b0c",
-      img: IMG.i44, badge: IMG.i45,
+      img: IMG.i45, badge: IMG.i46,
       keys: ["admin", "paperwork", "documents", "document", "schedule", "appointment", "meeting"],
       answer: "Henrik's department is the back office — paperwork, scheduling and administration. For documents or appointments, email leketrade@gmail.com and he'll route it to the right place." },
     trading: { name: "Tunde", role: "Leke Trading", color: "#fb923c", colorInk: "#fff",
-      img: IMG.i46, badge: IMG.i47,
+      img: IMG.i47, badge: IMG.i48,
       keys: ["crypto", "bitcoin", "fartcoin", "coin", "trading", "btc", "solana", "xrp"],
       answer: "Tunde's desk watches the coins this site tracks — Bitcoin, Ethereum, Fartcoin, Solana and XRP. The prices in the free tools section are a dated snapshot, not live, and are information only — not financial advice. Crypto moves fast and can go down as well as up.",
       jump: ["#free-tools", "See the crypto prices"] },
     games: { name: "Milo", role: "Leke Games", color: "#a78bfa", colorInk: "#fff",
-      img: IMG.i48, badge: IMG.i49,
-      keys: ["game", "games", "play", "invaders", "coin catch"],
-      answer: "Milo's department is Tiny Games: six games — Abe Invaders, a space shooter submitted to CrazyGames and awaiting review, Ava's Coin Catch, Abraham's Leke Dash, Leke Penalties, Ava's Avantasia and Leke Tower. All six are free to play right on this page — no downloads, no sign-up.",
+      img: IMG.i49, badge: IMG.i50,
+      keys: ["game", "games", "play", "invaders", "coin catch", "star merge"],
+      answer: "Milo's department is Tiny Games: seven games — Abe Invaders, a space shooter submitted to CrazyGames and awaiting review, Ava's Coin Catch, Abraham's Leke Dash, Leke Penalties, Ava's Avantasia, Leke Tower and Ava's Star Merge. All seven are free to play right on this page — no downloads, no sign-up.",
       jump: ["#games", "Play the games"] },
     picks: { name: "Sade", role: "Leke Picks", color: "#35b558", colorInk: "#061b0c",
-      img: IMG.i50, badge: IMG.i51,
+      img: IMG.i51, badge: IMG.i52,
       keys: ["picks", "pick", "bet", "betting", "football", "soccer", "ticket", "odds", "score"],
       answer: "Sade's department is Leke Picks: a free Daily Top 5 and a weekly Top 5 ticket, updated every morning, with live scores from ESPN while matches play. You place any bet yourself, with your own bookmaker — we never take money or stakes. It is information only, not financial advice, there is no proven edge, and it is 18+ only.",
       jump: ["#picks", "See today's picks"] },
     scout: { name: "Ivy", role: "Innovation Scout", color: "#3ddc97", colorInk: "#fff",
-      img: IMG.i52, badge: IMG.i53,
+      img: IMG.i53, badge: IMG.i54,
       keys: ["scout", "suggest", "suggestion", "opportunity", "new idea", "partner with"],
       answer: "Ivy scouts new ideas, tools and partners for LekeTrade to test — and every business is checked for legitimacy before we work with them. If you have something for her to look at, send it on WhatsApp or email leketrade@gmail.com." }
   };
@@ -4361,6 +4397,12 @@
   renderHistory();
 })();
 </script>
-<script>document.querySelectorAll('[data-src]').forEach(e=>{if(e.dataset.src)e.src=IMG[e.dataset.src]});document.querySelectorAll('[data-poster]').forEach(e=>e.poster=IMG[e.dataset.poster]);document.querySelectorAll('[data-img]').forEach(e=>e.content=IMG[e.dataset.img]);document.querySelectorAll('[data-game]').forEach(e=>e.src=MEDIA[e.dataset.game]);document.querySelectorAll('[data-video]').forEach(e=>e.setAttribute('data-src',MEDIA[e.dataset.video]));</script>
+<script>
+document.querySelectorAll('[data-src]').forEach(el=>{const v=IMG[el.dataset.src]||MEDIA[el.dataset.src];if(v)el.src=v});
+document.querySelectorAll('[data-poster]').forEach(el=>{const v=IMG[el.dataset.poster]||MEDIA[el.dataset.poster];if(v)el.poster=v});
+document.querySelectorAll('[data-img]').forEach(el=>{const v=IMG[el.dataset.img]||MEDIA[el.dataset.img];if(v)el.content=v});
+document.querySelectorAll('[data-video]').forEach(el=>{const v=MEDIA[el.dataset.video]||IMG[el.dataset.video];if(v)el.setAttribute('data-src',v)});
+document.querySelectorAll('style').forEach(s=>{let t=s.textContent;for(const k in MEDIA)t=t.split('__LEKE_'+k+'__').join(MEDIA[k]);for(const k in IMG)t=t.split('__LEKE_'+k+'__').join(IMG[k]);if(t!==s.textContent)s.textContent=t});
+</script>
 </body>
 </html>
