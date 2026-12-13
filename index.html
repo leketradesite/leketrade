@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<!-- build: tobi-v7fix 2026-12-13 -->
+<!-- build: tobi-v7visible 2026-12-13 -->
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
@@ -1251,6 +1251,28 @@ footer a,.contact-band a{min-height:44px;display:inline-flex;align-items:center}
 #price-checker,.pc-card{border-color:rgba(255,198,26,.65)}
 @media(max-width:760px){.page-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.page-tabs::-webkit-scrollbar{display:none}.page-tab{flex:0 0 auto}}
 </style>
+
+<style id="tobi-v7-visible">
+/* Tobi v7 preview applied visibly: sticky wordmark bar, hero card, open-today tiles */
+.v7bar{position:sticky;top:0;z-index:60;display:flex;gap:6px;align-items:center;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;background:rgba(8,22,56,.97);backdrop-filter:blur(8px);padding:10px 12px;border-radius:0 0 16px 16px;box-shadow:0 14px 34px rgba(2,0,18,.5);margin:0 8px}
+.v7bar::-webkit-scrollbar{display:none}
+.v7bar .wm{margin-right:auto;font-family:"Bricolage Grotesque","Manrope",sans-serif;font-size:22px;font-weight:800;letter-spacing:-.01em;flex:0 0 auto}
+.v7bar .l1{color:#00bfa5}.v7bar .l2{color:#42a5f5}.v7bar .l3{color:#ffd54f}.v7bar .l4{color:#ff7093}.v7bar .l5{color:#fff}.v7bar .l6{color:#66bb6a}.v7bar .l7{color:#ab47bc}.v7bar .l8{color:#ff7043}.v7bar .l9{color:#ffc107}
+.v7bar a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:999px;color:#eef1fa;text-decoration:none;font-size:14px;font-weight:700;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);flex:0 0 auto}
+.v7bar a.primary{background:#1faa55;color:#fff;border:0}
+.hero{padding:14px 8px 6px!important}
+.hero .wrap{background:radial-gradient(700px 380px at 88% -60px,rgba(244,83,138,.28),transparent 65%),radial-gradient(640px 420px at -80px 110%,rgba(47,127,224,.35),transparent 60%),linear-gradient(160deg,#2a1666,#150a3a 55%);border:1px solid rgba(168,148,255,.4);border-radius:22px;padding:30px 24px 34px;box-shadow:0 14px 34px rgba(2,0,18,.5)}
+.v7open{max-width:1120px;margin:18px auto 4px;padding:0 12px}
+.v7open .legend{display:flex;flex-wrap:wrap;gap:14px;background:#25135c;border:1px solid rgba(168,148,255,.4);border-radius:12px;padding:14px 16px;margin:12px 0;font-size:15px;color:#f4f1ff}
+.v7open .st{font-size:14px;font-weight:800}.v7open .st::before{content:"● "}
+.v7open .st-open{color:#3ddc97}.v7open .st-building{color:#ffd54f}.v7open .st-soon{color:#cbc1f2}
+.v7open h2{font-size:clamp(24px,4vw,36px);margin:18px 4px 8px;color:#f4f1ff;font-family:"Bricolage Grotesque","Manrope",sans-serif}
+.v7tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:760px){.v7tiles{grid-template-columns:1fr 1fr}}
+.v7tile{min-height:96px;border-radius:16px;padding:16px;text-decoration:none;color:#f4f1ff;background:#25135c;border:2px solid rgba(168,148,255,.4);display:flex;flex-direction:column;gap:8px;box-shadow:0 14px 34px rgba(2,0,18,.5)}
+.v7tile b{font-size:18px}.v7tile .st{color:#3ddc97}
+.v7tile.t-design{border-top:6px solid #ff7093}.v7tile.t-picks{border-top:6px solid #ffd54f}.v7tile.t-games{border-top:6px solid #00bfa5}.v7tile.t-finds{border-top:6px solid #ff7043}
+</style>
 </head>
 <body>
 
@@ -1263,6 +1285,8 @@ footer a,.contact-band a{min-height:44px;display:inline-flex;align-items:center}
 </nav>
 
 <div id="page-home">
+<nav class="v7bar" aria-label="LekeTrade sections"><span class="wm" aria-label="LekeTrade"><span class="l1">L</span><span class="l2">e</span><span class="l3">k</span><span class="l4">e</span><span class="l5">T</span><span class="l6">r</span><span class="l7">a</span><span class="l8">d</span><span class="l9">e</span></span><a href="#open-today">Open today</a><a href="#picks">Picks</a><a href="#games">Games</a><a href="#family">Houses</a><a class="primary" href="#join">Join</a></nav>
+
 
 
 <!-- HERO -->
@@ -1298,6 +1322,16 @@ footer a,.contact-band a{min-height:44px;display:inline-flex;align-items:center}
     </div>
   </div>
 </header>
+<section class="v7open" id="open-today" aria-label="Open today">
+<div class="legend"><span class="st st-open">Open today</span><span class="st st-building">Building</span><span class="st st-soon">Coming soon</span></div>
+<h2>Open today first</h2>
+<div class="v7tiles">
+<a class="v7tile t-design" href="#services"><b>Design</b><span class="st">Open today</span></a>
+<a class="v7tile t-picks" href="#picks"><b>Picks</b><span class="st">Open today</span></a>
+<a class="v7tile t-games" href="#games"><b>Games</b><span class="st">Open today</span></a>
+<a class="v7tile t-finds" href="#finds"><b>Finds</b><span class="st">Open today</span></a>
+</div></section>
+
 
 <!-- THE FAMILY -->
 <section id="family">
