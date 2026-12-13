@@ -273,6 +273,10 @@ body[data-house="restate"] .houseview details,body[data-house="marketplace"] .ho
 #latestBtn{font:inherit;font-weight:850;color:#07122e;background:linear-gradient(180deg,#ffe27a,#ffc93c);border:0;border-radius:99px;padding:12px 20px;min-height:48px;cursor:pointer;box-shadow:0 6px 18px rgba(7,18,46,.25);-webkit-tap-highlight-color:transparent}
 #latestBtn:active{filter:brightness(.96)}
 #latestStatus{font-weight:750}
+/* v53 (Abraham 13 Dec Go ahead): phone-confirmation tap */
+#phoneConfirmBtn{font:inherit;font-weight:800;color:#fff;background:linear-gradient(180deg,#1d9e57,#12703c);border:0;border-radius:99px;padding:12px 20px;min-height:48px;cursor:pointer;box-shadow:0 6px 18px rgba(7,18,46,.25);-webkit-tap-highlight-color:transparent}
+#phoneConfirmBtn:active{filter:brightness(.96)}
+#phoneConfirmStatus{font-weight:750}
 .houseview details.dayblock{padding:0;overflow:hidden;margin:12px 0}
 .houseview details.dayblock>summary{cursor:pointer;list-style:none;min-height:56px;padding:18px 20px;font-size:1.12rem;font-weight:950;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .houseview details.dayblock>summary::-webkit-details-marker{display:none}
@@ -512,7 +516,7 @@ body[data-house="restate"] .houseview details,body[data-house="marketplace"] .ho
 <p><a href="https://docs.google.com/forms/d/e/1FAIpQLScyCSXl8u6xWX0e402OhLXUCbLkWbd2DZVX8itwuq-bmNrDEg/viewform" target="_blank" rel="noopener" style="color:#f5c542;font-weight:800">Quick sign up (30 seconds)</a> <span style="color:#c7d2f2">· free · no payment · optional</span></p></section>
 </div><section id="view-suggestions" class="houseview card tellUs" style="--hc:var(--lt-a)" hidden aria-labelledby="tellUsH"><a class="back" href="#hub">← All houses</a><h2 id="tellUsH">🎙️ Tell Us</h2><p><b>Tell us what to add.</b></p><p>Voice note, idea or complaint — tap Send and it goes straight to us. No sharing, no other app. Max 2 minutes.</p><p class="tellPrivacy">Sent directly to SUMMUM X (summumxltd@gmail.com inbox team). Your email is used only to reply — no spam. Voice notes are sent as audio we can listen to, with a written transcript when your phone provides one.</p><label>Your name (optional)<input id="tellName" autocomplete="name" placeholder="Name"></label><label>Your email (required, so we can reply)<input id="tellEmail" type="email" required autocomplete="email" inputmode="email" placeholder="you@example.com"></label><label>Type<select id="tellType"><option>Suggestion</option><option>Complaint</option><option>Help</option><option>Other</option></select></label><label>Or type your message (optional if voice note)<textarea id="tellText" placeholder="What should we add?"></textarea></label><input id="tellHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><div class="tellBtns"><button type="button" class="act" id="tellRecord">● Record voice note</button><button type="button" class="act" id="tellStop" hidden>■ Stop</button><span class="tellTimer" id="tellTimer" aria-live="polite">0:00</span></div><audio id="tellAudio" controls hidden></audio><div class="tellBtns"><button type="button" class="act" id="tellDelete" hidden>Delete / re-record</button><button type="button" class="act" id="tellSend">Send straight to us</button></div><p class="tellStatus" id="tellStatus" aria-live="polite"></p><p id="tellFallback" class="tellPrivacy" hidden>Voice recording is not supported in this browser. Type your message above, then tap Send straight to us.</p></section>
 <script>/*v43 parity chips: space-style status pill on every house, content unchanged*/document.querySelectorAll('.houseview,#view-fitness').forEach(function(v){var h=v.querySelector('h2')||v.querySelector('.back');if(!h||v.querySelector('.parity-chip'))return;var c=document.createElement('span');c.className='parity-chip';c.textContent='✦ Same design as your space';h.after(c)});</script>
-</main><div class="ver"><button id="latestBtn" type="button" aria-live="polite">🔄 Am I on the latest? You're on <span id="appVersion">v52</span> — tap to check</button><span id="latestStatus" role="status"></span></div><div id="updateBanner" hidden><span><b>Update ready — tap to update</b><br>No deleting. Your saved data stays.</span><button id="updateBtn">Update now</button></div><script>
+</main><div class="ver"><button id="latestBtn" type="button" aria-live="polite">🔄 Am I on the latest? You're on <span id="appVersion">v53</span> — tap to check</button><span id="latestStatus" role="status"></span><button id="phoneConfirmBtn" type="button">📱 This version is on my phone — tap to confirm</button><span id="phoneConfirmStatus" role="status"></span></div><div id="updateBanner" hidden><span><b>Update ready — tap to update</b><br>No deleting. Your saved data stays.</span><button id="updateBtn">Update now</button></div><script>
 const $=id=>document.getElementById(id);
 const now=new Date(),even=now.getDate()%2===0;
 const days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -812,7 +816,7 @@ const installedApp=matchMedia("(display-mode: standalone)").matches||navigator.s
 if(installedApp)$("installCard").hidden=true;
 let deferred=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});
 $("installBtn").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;return}$("installHelp").scrollIntoView({behavior:"smooth",block:"center"})};
-const APP_VERSION="v52";document.getElementById("appVersion").textContent=APP_VERSION;
+const APP_VERSION="v53";document.getElementById("appVersion").textContent=APP_VERSION;
 const versionNum=v=>{const m=String(v||"").match(/(\d+)/);return m?+m[1]:0};
 const isNewerVersion=(latest,current)=>versionNum(latest)>versionNum(current);
 let swReg=null,updateWorker=null,refreshing=false;
@@ -843,6 +847,11 @@ async function manualLatestCheck(){
  btn.disabled=false;
 }
 document.getElementById("latestBtn").onclick=manualLatestCheck;
+/* v53 phone-confirmation tap: records ONLY when Abraham taps; never auto-claims */
+const PHONE_CONFIRM_KEY="lekePhoneConfirmed";
+function showPhoneConfirm(){const el=document.getElementById("phoneConfirmStatus");if(!el)return;try{const raw=localStorage.getItem(PHONE_CONFIRM_KEY);if(!raw){el.textContent="📱 Phone confirmation: none yet — tap the green button when this version is on your phone.";return}const c=JSON.parse(raw);el.textContent="📱 Last phone-confirmed: "+c.version+" on "+c.date+" (you tapped to confirm). This phone is running "+APP_VERSION+"."}catch(e){el.textContent="📱 Phone confirmation: none recorded on this phone yet."}}
+document.getElementById("phoneConfirmBtn").onclick=()=>{const date=new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});try{localStorage.setItem(PHONE_CONFIRM_KEY,JSON.stringify({version:APP_VERSION,date:date,at:new Date().toISOString()}))}catch(e){}showPhoneConfirm();document.getElementById("phoneConfirmStatus").textContent="✓ Confirmed: "+APP_VERSION+" is on this phone ("+date+"). Thank you, Abraham."};
+showPhoneConfirm();
 async function checkVersion(){
  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;
   const j=await r.json();if(isNewerVersion(j.version,APP_VERSION)){try{if(swReg)await swReg.update()}catch(e){} const k="autoReloadedFor"+j.version; if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1"); try{const ks=await caches.keys();await Promise.all(ks.map(x=>caches.delete(x)))}catch(e){} location.replace(location.pathname+"?v="+j.version+"-"+Date.now());return} showUpdate(swReg&&swReg.waiting)}}catch(e){}}
