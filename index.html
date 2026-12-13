@@ -1083,7 +1083,7 @@
   .pc-history-empty{margin-top:12px;font-size:.875rem;color:var(--pc-dim)}
   .pc-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
-<script src="assets.js"></script><script src="media.js"></script><style>
+<script src="assets.js"></script><script src="media.js"></script><script src="orbit.js"></script><style>
   /* ===== Tickets & Results — wax-seal ticket blocks =====
      One parchment ticket block per day, grouping that day's Top 5
      together. Tap the block and it drops down to every game, each
@@ -1462,11 +1462,11 @@
         <div class="bar" style="background:#7c3aed"></div>
         <span class="status status-live">Free · Play here</span>
         <h3>Tiny Games <small style="color:#c4b0ff">Our own little games</small></h3>
-        <p><span data-games-count>Seven</span> games made in-house — a space shooter, a coin catcher, a dash game, a penalty shootout, a 3D adventure, a parcel-stacking tower and a star-merging jar — free to play right on this page.</p>
+        <p><span data-games-count>Eight</span> games made in-house — a space shooter, a coin catcher, a dash game, a penalty shootout, a 3D adventure, a parcel-stacking tower, a star-merging jar and an orbit-hopping adventure — free to play right on this page.</p>
         <ul>
           <li>Abe Invaders — submitted to CrazyGames, awaiting review</li>
           <li>Ava's Coin Catch — not yet submitted, playable here first</li>
-          <li>Abraham's Leke Dash, Leke Penalties, Ava's Avantasia, Leke Tower &amp; Ava's Star Merge — playable here and in the Leke Games space</li>
+          <li>Abraham's Leke Dash, Leke Penalties, Ava's Avantasia, Leke Tower, Ava's Star Merge &amp; Ava's Orbit Hop — playable here and in the Leke Games space</li>
           <li>No downloads, no sign-up — just press play</li>
         </ul>
         <a class="fam-link" href="#games">Play the games ↓</a>
@@ -2211,7 +2211,7 @@
     <div class="sec-head">
       <span class="sec-tag">Tiny Games — free to play</span>
       <h2>Our games, playable right here</h2>
-      <p><span data-games-count>Seven</span> little games made under the LekeTrade roof. No downloads, no sign-up, no charge — press play and they run on this page, on phones and computers alike.</p>
+      <p><span data-games-count>Eight</span> little games made under the LekeTrade roof. No downloads, no sign-up, no charge — press play and they run on this page, on phones and computers alike.</p>
     </div>
     <div class="games-grid">
       <article class="game-card" data-game-name="Abe Invaders">
@@ -2311,11 +2311,26 @@
           <h3>Ava's Star Merge</h3>
           <p>Drop stars into the jar — matching pairs merge into bigger stars. Climb from Spark to Moon, Planet and Sun, all the way to the Galaxy, but don't let the pile cross the danger line.</p>
           <p class="game-how">Drag to aim · tap, hit DROP or press SPACE to drop · Two matching stars merge into the next</p>
-          <p class="game-note">The newest Leke game, from the Leke Games space — press play and it runs right on this page.</p>
+          <p class="game-note">From the Leke Games space — press play and it runs right on this page.</p>
           <button type="button" class="btn btn-play-game" data-game="star" data-label="▶ Play Ava's Star Merge" aria-expanded="false" aria-controls="player-star">▶ Play Ava's Star Merge</button>
         </div>
         <div class="game-player" id="player-star">
           <iframe data-src="m8" title="Ava's Star Merge — playable game" loading="lazy"></iframe>
+        </div>
+      </article>
+
+      <article class="game-card" data-game-name="Ava's Orbit Hop">
+        <img class="game-art" data-src="orbitArt" alt="Illustration for Ava's Orbit Hop — cartoon Ava in a pink astronaut suit and bubble helmet riding a tiny comet rocket, waving a star wand as she hops between glowing orbit rings around a teal planet where cartoon Abraham waves up at her, with golden stars to collect and spiky shards to dodge" loading="lazy" />
+        <div class="game-body">
+          <span class="status status-live">New — one-tap orbit hop</span>
+          <h3>Ava's Orbit Hop</h3>
+          <p>The newest Leke game. Ava circles a little planet on two glowing rings — tap to hop her between the INNER and OUTER orbits, collect the stars as they come round, and dodge the spiky shards. You have 3 lives.</p>
+          <p class="game-how">Tap anywhere, hit SWITCH ORBIT, or press SPACE to hop rings · 3 lives · Grab hearts and shields when they come round</p>
+          <p class="game-note">The real playable version from the Leke Games space, running right here — press play and it runs on this page.</p>
+          <button type="button" class="btn btn-play-game" data-game="orbit" data-label="▶ Play Ava's Orbit Hop" aria-expanded="false" aria-controls="player-orbit">▶ Play Ava's Orbit Hop</button>
+        </div>
+        <div class="game-player" id="player-orbit">
+          <iframe data-src="orbitGame" title="Ava's Orbit Hop — playable game" loading="lazy"></iframe>
         </div>
       </article>
     </div>
@@ -2728,7 +2743,7 @@
       </article>
       <article class="member">
         <div class="member-top"><span class="avatar-wrap"><img class="avatar-img" data-src="i49" alt="Portrait of Milo" loading="lazy"><img class="dept-badge" data-src="i50" alt="" aria-hidden="true"></span><div><h3>Milo</h3><span class="member-role">Leke Games</span></div></div>
-        <p>Tiny Games — <span data-games-count-lower>seven</span> little games, free to play on this page.</p>
+        <p>Tiny Games — <span data-games-count-lower>eight</span> little games, free to play on this page.</p>
         <button type="button" class="member-ask" data-dept="games">Ask Milo →</button>
       </article>
       <article class="member">
@@ -3562,8 +3577,8 @@
         jump("#picks", "See today's picks")
     },
     {
-      keys: ["game", "games", "play", "abe invaders", "invaders", "coin catch", "star merge", "ava"],
-      html: "Our <b>Tiny Games</b> are free to play right on this page — no downloads, no sign-up: <b>Abe Invaders</b> (submitted to CrazyGames, awaiting review), <b>Ava's Coin Catch</b>, <b>Abraham's Leke Dash</b>, <b>Leke Penalties</b>, <b>Ava's Avantasia</b>, <b>Leke Tower</b> and <b>Ava's Star Merge</b>. Press Play on any game card and it opens on the page. " +
+      keys: ["game", "games", "play", "abe invaders", "invaders", "coin catch", "star merge", "orbit hop", "ava"],
+      html: "Our <b>Tiny Games</b> are free to play right on this page — no downloads, no sign-up: <b>Abe Invaders</b> (submitted to CrazyGames, awaiting review), <b>Ava's Coin Catch</b>, <b>Abraham's Leke Dash</b>, <b>Leke Penalties</b>, <b>Ava's Avantasia</b>, <b>Leke Tower</b>, <b>Ava's Star Merge</b> and <b>Ava's Orbit Hop</b>. Press Play on any game card and it opens on the page. " +
         jump("#games", "Play the games")
     },
     {
@@ -4194,7 +4209,7 @@
     games: { name: "Milo", role: "Leke Games", color: "#a78bfa", colorInk: "#fff",
       img: IMG.i49, badge: IMG.i50,
       keys: ["game", "games", "play", "invaders", "coin catch", "star merge"],
-      answer: "Milo's department is Tiny Games: seven games — Abe Invaders, a space shooter submitted to CrazyGames and awaiting review, Ava's Coin Catch, Abraham's Leke Dash, Leke Penalties, Ava's Avantasia, Leke Tower and Ava's Star Merge. All seven are free to play right on this page — no downloads, no sign-up.",
+      answer: "Milo's department is Tiny Games: eight games — Abe Invaders, a space shooter submitted to CrazyGames and awaiting review, Ava's Coin Catch, Abraham's Leke Dash, Leke Penalties, Ava's Avantasia, Leke Tower, Ava's Star Merge and Ava's Orbit Hop. All eight are free to play right on this page — no downloads, no sign-up.",
       jump: ["#games", "Play the games"] },
     picks: { name: "Sade", role: "Leke Picks", color: "#35b558", colorInk: "#061b0c",
       img: IMG.i51, badge: IMG.i52,
