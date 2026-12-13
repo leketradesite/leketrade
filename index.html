@@ -1230,6 +1230,24 @@
   }
   @media (prefers-reduced-motion: reduce){ .ticket-chevron{transition:none} }
 </style>
+
+<style id="tobi-v7-design">
+/* Tobi v7 approved 13 Dec: design merged into full site; content unchanged */
+html{scroll-padding-top:92px}
+:focus-visible{outline:4px solid #ffc61a!important;outline-offset:3px;border-radius:10px}
+body{padding-bottom:120px}
+button,.btn,a.btn,input,select,textarea,.join-pill,.help-chip,.member-ask,.svc,.tool-refresh,.live-refresh,.widget-drop-btn,.pc-check-btn,.pc-size-btn,.pc-history-main,.pc-chip,.pc-remove,.pc-out-link,.pc-ebay a{min-height:44px}
+.help-close{width:44px;height:44px;min-width:44px;min-height:44px}
+.help-fab{min-height:52px}
+footer a,.contact-band a{min-height:44px;display:inline-flex;align-items:center}
+.status,.chip,.hero-eyebrow,.sec-eyebrow,.widget-label,.tool-label,.game-meta,.short-meta{font-size:13px!important}
+#games,#movies{border-radius:28px;margin-left:12px;margin-right:12px;padding-left:18px;padding-right:18px}
+#games{background:radial-gradient(circle at 88% 8%,rgba(255,198,26,.22),transparent 34%),linear-gradient(145deg,rgba(0,95,70,.55),rgba(21,8,56,.72))}
+#movies{background:radial-gradient(circle at 10% 10%,rgba(244,83,138,.24),transparent 36%),linear-gradient(145deg,rgba(74,20,112,.62),rgba(10,16,48,.78))}
+#team .card,.faq .card{box-shadow:none}
+#price-checker,.pc-card{border-color:rgba(255,198,26,.65)}
+@media(max-width:760px){.page-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.page-tabs::-webkit-scrollbar{display:none}.page-tab{flex:0 0 auto}}
+</style>
 </head>
 <body>
 
@@ -4106,11 +4124,7 @@
     }
   }
 
-  var hero = document.querySelector("header.hero");
-  if (hero){
-    var heroText = hero.querySelector(".hero-grid > div:first-child");
-    if (heroText) addToggle(heroText, hero, hero.querySelector(".hero-eyebrow"));
-  }
+  /* Tobi v7: hero Hide retired; section toggles remain. */
 
   document.querySelectorAll("section").forEach(function(sec){
     var head = sec.querySelector(".sec-head") || sec.querySelector(".widget-home-head");
