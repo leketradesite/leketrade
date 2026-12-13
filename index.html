@@ -2,8 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<!-- build: tobi-v7visible 2026-12-13 -->
-<meta http-equiv="Cache-Control" content="no-cache, must-revalidate" />
+<!-- build: tobi-v9short-20261213<meta http-equiv="Cache-Control" content="no-cache, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -1283,6 +1282,27 @@ footer a,.contact-band a{min-height:44px;display:inline-flex;align-items:center}
  .hero-sub{font-size:16px}
 }
 </style>
+<style id="tobi-v9-short">
+.v9wrap{max-width:1120px;margin:10px auto 4px;padding:0 12px}
+.v9wrap h2{font-size:clamp(24px,4vw,36px);margin:22px 4px 8px;color:#f4f1ff;font-family:"Bricolage Grotesque","Manrope",sans-serif}
+.v9sub{color:#cbc1f2;margin:0 4px 12px;font-size:16px}
+.v9tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
+.v9tabs::-webkit-scrollbar{display:none}
+.v9tabs button{min-height:48px;flex:0 0 auto;padding:11px 18px;border-radius:999px;border:1px solid rgba(168,148,255,.55);background:rgba(255,255,255,.08);color:#f4f1ff;font:inherit;font-weight:800;cursor:pointer}
+.v9tabs button[aria-selected="true"]{background:#ffc61a;color:#150838;border-color:#ffc61a}
+.v9panel{display:none}.v9panel.on{display:block}
+.v9fold{background:rgba(37,19,92,.88);border:1px solid rgba(168,148,255,.45);border-radius:16px;margin:10px auto;max-width:1120px;overflow:hidden}
+.v9fold>summary{min-height:58px;display:flex;align-items:center;gap:10px;padding:15px 18px;font-weight:850;font-size:19px;color:#f4f1ff;cursor:pointer;list-style:none;font-family:"Bricolage Grotesque","Manrope",sans-serif}
+.v9fold>summary::-webkit-details-marker{display:none}
+.v9fold>summary::after{content:"＋";margin-left:auto;color:#ffc61a;font-size:24px;font-weight:900}
+.v9fold[open]>summary::after{content:"−"}
+.v9body{padding:2px 6px 10px}
+.v9btns{display:flex;gap:8px;flex-wrap:wrap;margin:0 4px 12px}
+.v9btns button,.v9pcbtn{min-height:48px;padding:11px 18px;border-radius:999px;border:1px solid rgba(168,148,255,.55);background:rgba(255,255,255,.08);color:#f4f1ff;font:inherit;font-weight:800;cursor:pointer}
+.v9pc{padding:6px 18px 20px;color:#cbc1f2}
+:focus-visible{outline:4px solid #ffc61a;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
 
@@ -1344,7 +1364,674 @@ footer a,.contact-band a{min-height:44px;display:inline-flex;align-items:center}
 
 
 <!-- THE FAMILY -->
-<section id="family">
+<div class="v9wrap" id="today-tabs">
+<h2>Today, without scrolling forever</h2>
+<p class="v9sub">Picks, news, free tools and games — one at a time. Everything else is folded below, not deleted.</p>
+<div class="v9tabs" role="tablist" aria-label="Today">
+<button type="button" role="tab" aria-selected="true" data-v9p="picks">⚽ Picks</button>
+<button type="button" role="tab" aria-selected="false" data-v9p="news">📰 News</button>
+<button type="button" role="tab" aria-selected="false" data-v9p="tools">🧰 Free tools</button>
+<button type="button" role="tab" aria-selected="false" data-v9p="games">🎮 Games &amp; Movies</button>
+</div></div>
+<section class="v9panel on" id="v9panel-picks" role="tabpanel"><section id="picks" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">Leke Picks — free</span>
+      <h2>Today's free picks</h2>
+      <p>Free to open from a link — no app store, no charge, no sign-up. Save this page to your home screen and it works like an app. Tap any pick to mark it as played: you place any bet yourself, with your own bookmaker. We never take money or stakes.</p>
+    </div>
+
+    <div class="picks-wrap" id="picksApp">
+      <div class="picks-top">
+        <div>
+          <div class="picks-date" id="picksDateLabel">Sunday · Updated today</div>
+          <div class="picks-date-big" id="picksDateBig">Sun 13 Dec 2026</div>
+          <p style="color:var(--muted);margin-top:8px;max-width:34rem">Daily Top 5 ranked by probability. Probabilities are estimates from market prices with the bookmaker margin removed — not guarantees.</p>
+        </div>
+        <div style="display:grid;gap:10px;justify-items:end">
+          <span class="picks-free">● Free — no charge</span>
+          <span style="font-size:.88rem;color:var(--muted);font-weight:700">18+ only · Gamble responsibly</span>
+        </div>
+      </div>
+
+      <div class="picks-alert" role="note">
+        <b>Not financial advice.</b> These picks have <b>no proven edge</b>. Only bet what you can afford to lose — most people lose money betting over time. If gambling stops being fun, help is at BeGambleAware.org.
+      </div>
+
+      <div class="record-strip" aria-label="Honest record">
+        <div class="record-box"><small>Frozen-season test</small><b>-5.45%</b> <span>ROI</span></div>
+        <div class="record-box"><small>Board so far</small><b>-0.42</b> <span>units</span></div>
+        <div class="record-box"><small>Record</small><b>57W – 10L</b> <span>67 settled picks</span></div>
+        <div class="record-box"><small>Taps today (this device)</small><b id="totalTaps">0</b> <span id="tapHint">tap a pick below</span></div>
+      </div>
+
+      <div class="live-bar">
+        <div class="live-bar-left">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span><b>Live scores</b> — from ESPN, the same source the picks are taken from. Scores refresh on their own while matches are playing.<br><span id="liveUpdated">Checking today's matches…</span></span>
+        </div>
+        <button type="button" class="live-refresh" id="liveRefresh">↻ Refresh scores</button>
+      </div>
+      <p class="live-summary" id="liveSummary" aria-live="polite">When a match reaches full time, its pick is marked <b>✓ Correct</b> or <b>✗ Wrong</b> from the final score — automatically, right on the pick.</p>
+
+      <div class="picks-grid">
+        <div>
+          <h3 style="color:#fff;font-size:1.15rem;margin-bottom:12px">Daily Top 5 — tap to play</h3>
+          <div class="pick-list" id="dailyList"></div>
+          <p class="home-hint"><b>Played a pick?</b> Tapping just counts your tap on this device so we can see which picks people use, and marks it green for you. It does <b>not</b> place a bet — open your own bookmaker app and place it there if you choose to.</p>
+        </div>
+
+        <div>
+          <div class="weekly-card">
+            <p style="font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:#9ecbff">Weekly ticket · Week 8–14 Dec</p>
+            <h3 style="margin-top:6px">Weekly Top 5 — all to win</h3>
+            <p style="color:#c3cdea;font-size:.94rem;margin-top:6px">Five teams, one ticket. All five must win for the ticket to land.</p>
+            <ul class="weekly-legs" id="weeklyLegs"></ul>
+            <div class="combined"><span style="font-weight:700;color:#c3cdea">Combined odds</span><b id="weeklyOdds">1.81x</b></div>
+            <p class="ticket-status" id="ticketStatus"><b>✗ Ticket lost</b> — settled. The Bayern Munich leg lost, so this ticket can't land.</p>
+            <p style="font-size:.85rem;color:#9fb0d8;margin-top:10px">Next weekly ticket: <b style="color:#fff">Tuesday 15 Dec</b>.</p>
+          </div>
+
+          <div class="tap-summary" id="tapSummary" aria-live="polite">
+            <b>Your taps:</b> <span id="tapSummaryText">No picks tapped yet. Tap any pick above and it will show here.</span>
+          </div>
+
+          <div class="home-hint">
+            <b>Add Leke Picks to your home screen:</b><br>
+            iPhone (Safari): Share → Add to Home Screen.<br>
+            Android (Chrome): ⋮ menu → Add to Home screen / Install app.<br>
+            Then it opens like a free app, straight to today's picks.
+          </div>
+        </div>
+      </div>
+
+      <!-- TICKETS & RESULTS — one wax-sealed ticket block per day -->
+      <div class="tickets" id="tickets">
+        <div class="tickets-head">
+          <div>
+            <h3>Tickets &amp; Results</h3>
+            <p style="margin-top:6px">Every ticket gets its own number and its own block. Tap a day's ticket and it drops down to show all five games together, each with its mark — and the big wax seal at the bottom stamps the whole ticket.</p>
+          </div>
+        </div>
+
+        <p class="ticket-cat">Daily Top 5</p>
+
+        <details class="ticket-block" open>
+          <summary aria-label="Saturday 12 December daily ticket LP-20261212-D, all five correct. Tap to open or close.">
+            <span class="ticket-when">
+              <b>Sat 12 Dec — Daily Top 5</b>
+              <span>Ticket LP-20261212-D · 5 games · All five correct</span>
+            </span>
+            <span class="mini-seal" aria-hidden="true">✓</span>
+            <span class="ticket-chevron" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="ticket-body">
+            <ul class="ticket-games">
+              <li>
+                <span class="game-mark mark-ok" aria-label="Correct">✓</span>
+                <span class="game-main"><b>Barcelona — win or draw (X2)</b><span>Málaga vs Barcelona</span></span>
+                <span class="game-score">0–6<small>Full time</small></span>
+              </li>
+              <li>
+                <span class="game-mark mark-ok" aria-label="Correct">✓</span>
+                <span class="game-main"><b>Galatasaray — win or draw (X2)</b><span>Eyüpspor vs Galatasaray</span></span>
+                <span class="game-score">0–4<small>Full time</small></span>
+              </li>
+              <li>
+                <span class="game-mark mark-ok" aria-label="Correct">✓</span>
+                <span class="game-main"><b>Rapid Vienna — win or draw (1X)</b><span>Rapid Vienna vs SV Josko Ried</span></span>
+                <span class="game-score">5–0<small>Full time</small></span>
+              </li>
+              <li>
+                <span class="game-mark mark-ok" aria-label="Correct">✓</span>
+                <span class="game-main"><b>West Ham United — win or draw (1X)</b><span>West Ham United vs Bristol City</span></span>
+                <span class="game-score">2–0<small>Full time</small></span>
+              </li>
+              <li>
+                <span class="game-mark mark-ok" aria-label="Correct">✓</span>
+                <span class="game-main"><b>Middlesbrough — win or draw (X2)</b><span>Preston North End vs Middlesbrough</span></span>
+                <span class="game-score">1–3<small>Full time</small></span>
+              </li>
+            </ul>
+            <div class="seal-row">
+              <div class="wax-seal" role="img" aria-label="Wax seal stamped CORRECT — all five games correct">
+                <span class="seal-in">
+                  <span class="seal-stars" aria-hidden="true">★★★</span>
+                  <span class="seal-word">CORRECT</span>
+                  <span class="seal-sub">All five</span>
+                </span>
+              </div>
+              <p class="seal-caption">Sealed correct — every game on Saturday's ticket landed.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="ticket-block">
+          <summary aria-label="Sunday 13 December daily ticket LP-20261213-D, pending. Tap to open or close.">
+            <span class="ticket-when">
+              <b>Sun 13 Dec — Daily Top 5</b>
+              <span>Ticket LP-20261213-D · 5 games · To play</span>
+            </span>
+            <span class="mini-seal seal-pending" aria-hidden="true">◷</span>
+            <span class="ticket-chevron" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="ticket-body">
+            <ul class="ticket-games">
+              <li>
+                <span class="game-mark mark-wait" aria-label="Pending">◷</span>
+                <span class="game-main"><b>PSV Eindhoven</b><span>Daily Top 5 · Sun 13 Dec</span></span>
+                <span class="game-score">—<small>To play</small></span>
+              </li>
+              <li>
+                <span class="game-mark mark-wait" aria-label="Pending">◷</span>
+                <span class="game-main"><b>Bodø/Glimt</b><span>Daily Top 5 · Sun 13 Dec</span></span>
+                <span class="game-score">—<small>To play</small></span>
+              </li>
+              <li>
+                <span class="game-mark mark-wait" aria-label="Pending">◷</span>
+                <span class="game-main"><b>AEK Athens</b><span>Daily Top 5 · Sun 13 Dec</span></span>
+                <span class="game-score">—<small>To play</small></span>
+              </li>
+              <li>
+                <span class="game-mark mark-wait" aria-label="Pending">◷</span>
+                <span class="game-main"><b>Real Madrid</b><span>Daily Top 5 · Sun 13 Dec</span></span>
+                <span class="game-score">—<small>To play</small></span>
+              </li>
+              <li>
+                <span class="game-mark mark-wait" aria-label="Pending">◷</span>
+                <span class="game-main"><b>Porto</b><span>Daily Top 5 · Sun 13 Dec</span></span>
+                <span class="game-score">—<small>To play</small></span>
+              </li>
+            </ul>
+            <div class="seal-row">
+              <div class="wax-seal seal-pending" role="img" aria-label="Wax seal stamped PENDING — Sunday's games are still to play">
+                <span class="seal-in">
+                  <span class="seal-stars" aria-hidden="true">★★★</span>
+                  <span class="seal-word">PENDING</span>
+                  <span class="seal-sub">To play</span>
+                </span>
+              </div>
+              <p class="seal-caption">Sealed pending — the stamp changes when Sunday's games are done.</p>
+            </div>
+          </div>
+        </details>
+
+        <p class="ticket-cat">Weekly Top 5</p>
+
+        <details class="ticket-block">
+          <summary aria-label="Weekly Top 5 ticket, week 8 to 14 December, wrong — the Bayern Munich leg lost. Tap to open or close.">
+            <span class="ticket-when">
+              <b>Week 8–14 Dec — Weekly Top 5</b>
+              <span>All five to win · Combined odds 1.81x · Ticket lost</span>
+            </span>
+            <span class="mini-seal seal-wrong" aria-hidden="true">✗</span>
+            <span class="ticket-chevron" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="ticket-body">
+            <ul class="ticket-games">
+              <li>
+                <span class="game-mark mark-none" aria-hidden="true">·</span>
+                <span class="game-main"><b>PSV Eindhoven — to win</b><span>PSV Eindhoven vs Telstar</span></span>
+                <span class="game-score">—<small>Leg</small></span>
+              </li>
+              <li>
+                <span class="game-mark mark-no" aria-label="Wrong">✗</span>
+                <span class="game-main"><b>Bayern Munich — to win</b><span>Bayern Munich vs Slavia Prague — Bayern lost</span></span>
+                <span class="game-score">Lost<small>Full time</small></span>
+              </li>
+              <li>
+                <span class="game-mark mark-none" aria-hidden="true">·</span>
+                <span class="game-main"><b>Benfica — to win</b><span>Benfica vs OFI Crete</span></span>
+                <span class="game-score">—<small>Leg</small></span>
+              </li>
+              <li>
+                <span class="game-mark mark-none" aria-hidden="true">·</span>
+                <span class="game-main"><b>AEK Athens — to win</b><span>AEK Athens vs Volos NFC</span></span>
+                <span class="game-score">—<small>Leg</small></span>
+              </li>
+              <li>
+                <span class="game-mark mark-ok" aria-label="Correct">✓</span>
+                <span class="game-main"><b>Barcelona — to win</b><span>Málaga vs Barcelona</span></span>
+                <span class="game-score">0–6<small>Full time</small></span>
+              </li>
+            </ul>
+            <div class="seal-row">
+              <div class="wax-seal seal-wrong" role="img" aria-label="Wax seal stamped WRONG — the Bayern Munich leg lost, so this ticket cannot land">
+                <span class="seal-in">
+                  <span class="seal-stars" aria-hidden="true">★★★</span>
+                  <span class="seal-word">WRONG</span>
+                  <span class="seal-sub">Week 8–14 Dec</span>
+                </span>
+              </div>
+              <p class="seal-caption">Sealed wrong — the Bayern Munich leg lost, so this ticket can't land. Next weekly ticket: Tuesday 15 Dec.</p>
+            </div>
+          </div>
+        </details>
+
+        <p class="ticket-cat">More categories</p>
+        <div class="ticket-empty-grid">
+          <div class="ticket-empty">
+            <h4>Scoreline</h4>
+            <p>No scoreline ticket sealed yet. When one is issued it lands here in its own block, with its ticket number, every game in the dropdown, and its wax seal at the bottom.</p>
+          </div>
+          <div class="ticket-empty">
+            <h4>Lottery</h4>
+            <p>No lottery ticket sealed yet. When one is issued it lands here in its own block, with its ticket number, every line in the dropdown, and its wax seal at the bottom.</p>
+          </div>
+        </div>
+      </div>
+
+      <p style="margin-top:18px;font-size:.85rem;color:var(--muted)">Picks update every morning — the date at the top always shows which day you're looking at. Scores are live from ESPN while matches are playing, and each pick is marked correct or wrong at full time from the final score. Leke Picks is information only and is not a betting service.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LEKE NEWS -->
+</section>
+<section class="v9panel" id="v9panel-news" role="tabpanel"><section id="news" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">Leke News</span>
+      <h2>Leke News</h2>
+      <p>The latest public headlines — football, markets, crypto and what's happening in Caerphilly — each with a short summary and a link to its source.</p>
+    </div>
+
+    <div class="news-wrap">
+      <div class="news-top">
+        <span class="news-updated">Updated Sun 13 Dec 2026</span>
+      </div>
+      <ul class="news-list">
+        <li class="news-item">
+          <div class="news-meta"><span class="news-cat">Football</span><span class="news-date">12 Dec 2026</span></div>
+          <h3>Wasteful Liverpool need final-third solution after Leeds stalemate</h3>
+          <p>Liverpool were held 0-0 by Leeds at Anfield on Saturday, winless in three, third on 26 points, with captain Virgil van Dijk out injured.</p>
+          <a class="news-src" href="https://www.reuters.com/sports/soccer/wasteful-liverpool-need-final-third-solution-after-leeds-stalemate-2026-12-12/" target="_blank" rel="noopener">Read at Reuters →</a>
+        </li>
+        <li class="news-item">
+          <div class="news-meta"><span class="news-cat">Markets</span><span class="news-date">11 Dec 2026</span></div>
+          <h3>FTSE 100 snaps two-week run as oil slump hits BP and Shell</h3>
+          <p>The FTSE 100 closed down 0.79% at 10,790.92 on Friday 11 December as Brent fell more than 5% to about $85; Bank of England decision due Thursday 17 December.</p>
+          <a class="news-src" href="https://financetimes.uk/markets/ftse-100-snaps-two-week-run-oil-slump-hits-bp-shell-brent-85" target="_blank" rel="noopener">Read at Finance Times →</a>
+        </li>
+        <li class="news-item">
+          <div class="news-meta"><span class="news-cat">Crypto</span><span class="news-date">12 Dec 2026</span></div>
+          <h3>Bitcoin rebounds toward $48,000 as it closes in on snapping nine-week slide</h3>
+          <p>Bitcoin rose 2.3% to about $47,700 on Saturday; a Sunday close above $46,492 would end nine straight weekly declines.</p>
+          <a class="news-src" href="https://www.coindesk.com/markets/2026/12/12/bitcoin-rebounds-toward-usd48-000-as-it-closes-in-on-snapping-nine-week-slide" target="_blank" rel="noopener">Read at CoinDesk →</a>
+        </li>
+        <li class="news-item">
+          <div class="news-meta"><span class="news-cat">Local</span><span class="news-date">11 Dec 2026</span></div>
+          <h3>Caerphilly housing plans rejected by councillors</h3>
+          <p>Plans for 44 affordable homes at Nant y Calch Farm were rejected on 9 December, six votes to four, over contamination and settlement-boundary concerns.</p>
+          <a class="news-src" href="https://www.planninggeek.co.uk/2026/caerphilly-housing-plans/" target="_blank" rel="noopener">Read at Planning Geek →</a>
+        </li>
+        <li class="news-item">
+          <div class="news-meta"><span class="news-cat">Local</span><span class="news-date">10 Dec 2026</span></div>
+          <h3>Caerphilly council rents to rise by an average of £4.57 a week</h3>
+          <p>Cabinet agreed a 4% rise on 9 Dec; from April 2027 average weekly rent goes from £114.07 to £118.64.</p>
+          <a class="news-src" href="https://gwentvalleyshub.co.uk/local-news/" target="_blank" rel="noopener">Read at Gwent Valleys Hub →</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TINY GAMES -->
+</section>
+<section class="v9panel" id="v9panel-tools" role="tabpanel"><section id="free-tools" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">Free tools — live, for everyone</span>
+      <h2>Plan your day, check the coins, hear what's hot</h2>
+      <p>Handy tools that run on free public feeds — the same way our live football scores do. Prayer times and weather are for Caerphilly today, there's a snapshot of the crypto prices people ask about, and the charts show what the UK and Nigeria are listening to right now — the sounds Lekemusiz builds around. The money converter now sits as a small extra with the widgets above — a feature, not one of the main Leke widgets.</p>
+    </div>
+    <div class="tools-grid">
+
+      
+
+      <article class="tool-card">
+        <div class="bar" style="background:#3ddc97"></div>
+        <span class="tool-live">Today</span>
+        <h3>Prayer times <small style="color:#3ddc97">Caerphilly · Today</small></h3>
+        <p id="prayerDate">Fetching today's times for Caerphilly…</p>
+        <ul class="prayer-list" id="prayerList" aria-label="Prayer times for Caerphilly today">
+          <li><span>Fajr</span><b>…</b></li>
+          <li><span>Sunrise</span><b>…</b></li>
+          <li><span>Dhuhr</span><b>…</b></li>
+          <li><span>Asr</span><b>…</b></li>
+          <li><span>Maghrib</span><b>…</b></li>
+          <li><span>Isha</span><b>…</b></li>
+        </ul>
+        <p class="tool-status" id="prayerNext" aria-live="polite"></p>
+        <p class="tool-src">Times from the free <b>Aladhan</b> feed for Caerphilly, South Wales. Your local mosque's timetable may differ slightly — follow theirs if you pray with a congregation.</p>
+      </article>
+
+      <article class="tool-card" id="weatherCard">
+        <div class="bar" style="background:#57b6ff"></div>
+        <span class="tool-snapshot">Snapshot · Not live</span>
+        <h3>Caerphilly weather <small style="color:#9ecbff">Today · South Wales</small></h3>
+        <p>What's it doing outside in Caerphilly — and today's outlook.</p>
+        <div class="weather-now">
+          <img id="weatherIcon" data-src="i2" alt="Partly cloudy" width="64" height="64" />
+          <div>
+            <div class="weather-temp" id="weatherTemp">7°</div>
+            <div class="weather-cond" id="weatherCond">Cloudy</div>
+          </div>
+        </div>
+        <div class="weather-meta" id="weatherMeta" aria-label="Weather details">
+          <span id="weatherWind">Wind WNW 9 mph</span>
+          <span id="weatherHumidity">Humidity 89%</span>
+          <span id="weatherRain">Rain chance 20% today</span>
+        </div>
+        <ul class="weather-forecast" id="weatherForecast" aria-label="Short forecast for Caerphilly">
+          <li><span class="wf-day">Today</span><span class="wf-cond">Cloudy · Sun 13 Dec · Rain 20%</span><b>10° / 8°</b></li>
+        </ul>
+        <p class="tool-status" id="weatherUpdated">Weather fetched <b>Sun 13 Dec 2026, ~00:35 GMT</b> for this page — a snapshot at that time, not live.</p>
+        <p class="tool-src">Weather from <a href="https://weather.com/gb/wales/city/caerphilly/today" target="_blank" rel="noopener"><b>weather.com</b></a> (Caerphilly) — temperature, condition and short forecast as fetched at the time above.</p>
+      </article>
+
+      <article class="tool-card" id="cryptoCard">
+        <div class="bar" style="background:#fb923c"></div>
+        <span class="tool-snapshot">Snapshot · Not live</span>
+        <h3>Crypto prices <small style="color:#ffb37a">BTC · ETH · FARTCOIN · SOL · XRP</small></h3>
+        <p>A quick look at the coins people ask us about most — including Fartcoin — in dollars, with the move over the last 24 hours.</p>
+        <ul class="crypto-list" aria-label="Crypto prices snapshot">
+          <li>
+            <span class="crypto-coin"><b>Bitcoin</b><span>BTC</span></span>
+            <span class="crypto-price"><b>$48,007</b><span class="crypto-change">+2.7% in 24h</span></span>
+          </li>
+          <li>
+            <span class="crypto-coin"><b>Ethereum</b><span>ETH</span></span>
+            <span class="crypto-price"><b>$1,468</b><span class="crypto-change">+1.6% in 24h</span></span>
+          </li>
+          <li>
+            <span class="crypto-coin"><b>Fartcoin</b><span>FARTCOIN</span></span>
+            <span class="crypto-price"><b>$0.05775</b><span class="crypto-change">+3.3% in 24h</span></span>
+          </li>
+          <li>
+            <span class="crypto-coin"><b>Solana</b><span>SOL</span></span>
+            <span class="crypto-price"><b>$57.56</b><span class="crypto-change">+1.1% in 24h</span></span>
+          </li>
+          <li>
+            <span class="crypto-coin"><b>XRP</b><span>XRP</span></span>
+            <span class="crypto-price"><b>$0.7822</b><span class="crypto-change">+1.2% in 24h</span></span>
+          </li>
+        </ul>
+        <p class="tool-status">Prices fetched <b>~00:35 GMT, Sun 13 Dec 2026</b> — snapshot, not live, from <a href="https://cryptokeyhole.com/crypto-prices/" target="_blank" rel="noopener"><b>CryptoKeyhole</b></a></p>
+        <p class="tool-src">24h moves differ between aggregators, so treat them as a guide, not definitive. Crypto moves fast and can go down as well as up — this is information only, not financial advice.</p>
+      </article>
+
+      <article class="tool-card wide">
+        <div class="bar" style="background:var(--pink)"></div>
+        <span class="tool-live">Charts</span>
+        <h3>Music charts <small style="color:#f98ab5">UK Top 5 · Nigeria Top 5</small></h3>
+        <p>What both ends of the LekeTrade bridge are playing today — tap any song to open it in Apple Music.</p>
+        <div class="charts-cols">
+          <div>
+            <h4>UK — most played</h4>
+            <ol class="chart-list" id="chartGb"><li class="tool-status">Loading the UK chart…</li></ol>
+          </div>
+          <div>
+            <h4>Nigeria — most played</h4>
+            <ol class="chart-list" id="chartNg"><li class="tool-status">Loading the Nigeria chart…</li></ol>
+          </div>
+        </div>
+        <p class="tool-src">Charts from the free <b>iTunes charts feed</b> (Apple), updated by Apple through the day.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- LEKE PICKS -->
+</section>
+<section class="v9panel" id="v9panel-games" role="tabpanel"><section id="games" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">Tiny Games — free to play</span>
+      <h2>Our games, playable right here</h2>
+      <p><span data-games-count>Eight</span> little games made under the LekeTrade roof. No downloads, no sign-up, no charge — press play and they run on this page, on phones and computers alike.</p>
+    </div>
+    <div class="games-grid">
+      <article class="game-card" data-game-name="Abe Invaders">
+        <img class="game-art" data-src="i3" alt="Illustration for Abe Invaders — a cartoon cannon ship blasting rows of pixel alien invaders under a golden UFO in a purple starfield" loading="lazy" />
+        <div class="game-body">
+          <span class="status status-building">On CrazyGames — awaiting review</span>
+          <h3>Abe Invaders</h3>
+          <p>The fleet is coming for Earth, and the only cannon we have is you. Blast every invader before they land, chain your hits to build the combo up to ×4 — and watch for the golden ship, worth 100 points.</p>
+          <p class="game-how">← → or A / D to move · SPACE to blast · On touch: drag to move, hold FIRE</p>
+          <p class="game-note">We've submitted Abe Invaders to CrazyGames and it's waiting on their review — it isn't live there yet. Until it is, this page is the place to play it.</p>
+          <button type="button" class="btn btn-play-game" data-game="abe" data-label="▶ Play Abe Invaders" aria-expanded="false" aria-controls="player-abe">▶ Play Abe Invaders</button>
+        </div>
+        <div class="game-player" id="player-abe">
+          <iframe data-src="m2" title="Abe Invaders — playable game" loading="lazy"></iframe>
+        </div>
+      </article>
+
+      <article class="game-card" data-game-name="Ava's Coin Catch">
+        <img class="game-art" data-src="i4" alt="Illustration for Ava's Coin Catch — a smiling girl holding a basket overflowing with gold coins and gems while dodging a cartoon bomb" loading="lazy" />
+        <div class="game-body">
+          <span class="status status-dev">Not yet submitted</span>
+          <h3>Ava's Coin Catch</h3>
+          <p>Coins are raining from the sky! Slide Ava left and right and fill her basket with coins, gems and stars — and whatever you do, don't catch a bomb. You have 3 hearts: catching a bomb or dropping treasure costs one.</p>
+          <p class="game-how">← → or A / D to move · On touch: drag anywhere on the sky</p>
+          <p class="game-note">Ava's Coin Catch hasn't been submitted to any games site yet — it's still being finished. The version below is the latest one, playable here first.</p>
+          <button type="button" class="btn btn-play-game" data-game="ava" data-label="▶ Play Ava's Coin Catch" aria-expanded="false" aria-controls="player-ava">▶ Play Ava's Coin Catch</button>
+        </div>
+        <div class="game-player" id="player-ava">
+          <iframe data-src="m3" title="Ava's Coin Catch — playable game" loading="lazy"></iframe>
+        </div>
+      </article>
+
+      <article class="game-card" data-game-name="Abraham's Leke Dash">
+        <img class="game-art" data-src="i5" alt="Illustration for Abraham's Leke Dash — cartoon Abraham dashing with his arms out, catching falling gold coins and dodging pale-blue ice blocks in a purple starfield" loading="lazy" />
+        <div class="game-body">
+          <span class="status status-live">New — playable here</span>
+          <h3>Abraham's Leke Dash</h3>
+          <p>The newest Leke game, starring cartoon Abraham himself. Gold Leke-point coins are falling — dash left and right to catch them, but dodge the ice blocks: they're frozen funds, and one hit costs a life. You have 3 lives, and every 10 coins the level rises and everything falls faster.</p>
+          <p class="game-how">← → arrow keys to move · On touch: drag on the game, or hold the on-screen arrows</p>
+          <p class="game-note">Abraham's Leke Dash is brand new and playable here first — press play and it runs right on this page.</p>
+          <button type="button" class="btn btn-play-game" data-game="dash" data-label="▶ Play Abraham's Leke Dash" aria-expanded="false" aria-controls="player-dash">▶ Play Abraham's Leke Dash</button>
+        </div>
+        <div class="game-player" id="player-dash">
+          <iframe data-src="m4" title="Abraham's Leke Dash — playable game" loading="lazy"></iframe>
+        </div>
+      </article>
+
+      <article class="game-card" data-game-name="Leke Penalties">
+        <img class="game-art" data-src="i6" alt="Illustration for Leke Penalties — a cartoon footballer striking a football from the penalty spot as the goalkeeper dives to save it, under floodlights in a purple stadium" loading="lazy" />
+        <div class="game-body">
+          <span class="status status-live">Penalty shootout</span>
+          <h3>Leke Penalties</h3>
+          <p>A penalty shootout — cartoon Abraham steps up from the spot. Tap anywhere in the goal to shoot past the keeper, chase your best score. Corners are hardest for him to reach, streaks earn bonus points, and three saves end the run — and the longer you play, the faster he dives.</p>
+          <p class="game-how">Tap / click anywhere in the goal to shoot · 3 saves = full time · Streaks earn bonus points · Keeper dives faster over time</p>
+          <p class="game-note">The real playable version from the Leke Games space, running right here — press play and it runs on this page.</p>
+          <button type="button" class="btn btn-play-game" data-game="pen" data-label="▶ Play Leke Penalties" aria-expanded="false" aria-controls="player-pen">▶ Play Leke Penalties</button>
+        </div>
+        <div class="game-player" id="player-pen">
+          <iframe data-src="m5" title="Leke Penalties — playable game" loading="lazy"></iframe>
+        </div>
+      </article>
+
+      <article class="game-card" data-game-name="Ava's Avantasia">
+        <img class="game-art" data-src="i7" alt="Illustration for Ava's Avantasia — a young explorer crossing floating purple isles in a starry dream world, collecting golden shards and heading for a swirling dream portal" loading="lazy" />
+        <div class="game-body">
+          <span class="status status-live">3D adventure · Free-roam</span>
+          <h3>Ava's Avantasia</h3>
+          <p>The big one — a dream world of floating isles, yours to roam freely in full 360°. Run, jump, climb and glide anywhere: collect the 8 Dream Shards, light the 3 Moon Beacons, fly the Sky Trail through 6 gold rings in order, and wake the Dream Portal.</p>
+          <p class="game-how">WASD / arrows or left stick to move · Drag to look around 360° · SPACE to jump (hold while falling to glide) · SHIFT / RUN to run fast · E / ACT to interact · Pink bounce pads to fly</p>
+          <p class="game-note">The real playable version from the Leke Games space, running right here — press play and it runs on this page.</p>
+          <button type="button" class="btn btn-play-game" data-game="avantasia" data-label="▶ Play Ava's Avantasia" aria-expanded="false" aria-controls="player-avantasia">▶ Play Ava's Avantasia</button>
+        </div>
+        <div class="game-player" id="player-avantasia">
+          <iframe data-src="m6" title="Ava's Avantasia — playable game" loading="lazy"></iframe>
+        </div>
+      </article>
+
+      <article class="game-card" data-game-name="Leke Tower">
+        <img class="game-art" data-src="i8" alt="Illustration for Leke Tower — a yellow crane lowering a parcel onto a tall tower of colourful stacked parcels under a purple starry sky, with cartoon Abraham and cartoon Ava cheering at the base" loading="lazy" />
+        <div class="game-body">
+          <span class="status status-live">New — tower stacking</span>
+          <h3>Leke Tower</h3>
+          <p>One tap is all it takes. A crane swings a parcel over the tower — drop it at just the right moment to stack the tallest tower you can. Perfect drops score bonus points, and cartoon Abraham and Ava are cheering you on from the base.</p>
+          <p class="game-how">Tap the sky, hit DROP, or press SPACE when the parcel lines up with the tower top · 3 misses end the run</p>
+          <p class="game-note">The real playable version from the Leke Games space, running right here — press play and it runs on this page.</p>
+          <button type="button" class="btn btn-play-game" data-game="tower" data-label="▶ Play Leke Tower" aria-expanded="false" aria-controls="player-tower">▶ Play Leke Tower</button>
+        </div>
+        <div class="game-player" id="player-tower">
+          <iframe data-src="m7" title="Leke Tower — playable game" loading="lazy"></iframe>
+        </div>
+      </article>
+
+      <article class="game-card" data-game-name="Ava's Star Merge">
+        <img class="game-art" data-src="i9" alt="Cover art for Ava's Star Merge — cartoon Ava in a pink dress waving a star wand beside a glass jar full of smiling stars, moons and planets under a purple starry sky" loading="lazy" />
+        <div class="game-body">
+          <span class="status status-live">New — drop &amp; merge</span>
+          <h3>Ava's Star Merge</h3>
+          <p>Drop stars into the jar — matching pairs merge into bigger stars. Climb from Spark to Moon, Planet and Sun, all the way to the Galaxy, but don't let the pile cross the danger line.</p>
+          <p class="game-how">Drag to aim · tap, hit DROP or press SPACE to drop · Two matching stars merge into the next</p>
+          <p class="game-note">From the Leke Games space — press play and it runs right on this page.</p>
+          <button type="button" class="btn btn-play-game" data-game="star" data-label="▶ Play Ava's Star Merge" aria-expanded="false" aria-controls="player-star">▶ Play Ava's Star Merge</button>
+        </div>
+        <div class="game-player" id="player-star">
+          <iframe data-src="m8" title="Ava's Star Merge — playable game" loading="lazy"></iframe>
+        </div>
+      </article>
+
+      <article class="game-card" data-game-name="Ava's Orbit Hop">
+        <img class="game-art" data-src="orbitArt" alt="Illustration for Ava's Orbit Hop — cartoon Ava in a pink astronaut suit and bubble helmet riding a tiny comet rocket, waving a star wand as she hops between glowing orbit rings around a teal planet where cartoon Abraham waves up at her, with golden stars to collect and spiky shards to dodge" loading="lazy" />
+        <div class="game-body">
+          <span class="status status-live">New — one-tap orbit hop</span>
+          <h3>Ava's Orbit Hop</h3>
+          <p>The newest Leke game. Ava circles a little planet on two glowing rings — tap to hop her between the INNER and OUTER orbits, collect the stars as they come round, and dodge the spiky shards. You have 3 lives.</p>
+          <p class="game-how">Tap anywhere, hit SWITCH ORBIT, or press SPACE to hop rings · 3 lives · Grab hearts and shields when they come round</p>
+          <p class="game-note">The real playable version from the Leke Games space, running right here — press play and it runs on this page.</p>
+          <button type="button" class="btn btn-play-game" data-game="orbit" data-label="▶ Play Ava's Orbit Hop" aria-expanded="false" aria-controls="player-orbit">▶ Play Ava's Orbit Hop</button>
+        </div>
+        <div class="game-player" id="player-orbit">
+          <iframe data-src="orbitGame" title="Ava's Orbit Hop — playable game" loading="lazy"></iframe>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- LEKE MOVIES -->
+<section id="movies" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">Leke Movies</span>
+      <h2>Leke Movies</h2>
+      <p>The film house of LekeTrade. We are building realistic AI-generated films — full stories told in minutes, as episodes of 5, 10 and 30 minutes — researched and made in-house, and always being improved. The first films are in production now and will land here when they are ready. Every other video we make lives under Leke Movies too, starting with Tiny Stories.</p>
+    </div>
+    <div class="movies-note"><b>In production:</b> full AI films &amp; episodes — complete stories, minutes long, never just seconds. Nothing is posted until it is a proper film worth your time.</div>
+    <h3 class="movies-sub">Tiny Stories, Big Lessons</h3>
+    <p class="movies-sub-note">Our TikTok Shorts — little stories from the LekeTrade house: the trades, the finds, the family moments, and the lesson inside each one. New Shorts land on TikTok and YouTube first.</p>
+    <div class="social-links">
+      <a class="btn social-btn" href="https://www.tiktok.com/@tinystoriesbiglesson" target="_blank" rel="noopener">TikTok · @tinystoriesbiglesson</a>
+      <a class="btn social-btn yt" href="https://www.youtube.com/@TinyStories-Big-Lessons" target="_blank" rel="noopener">YouTube · @TinyStories-Big-Lessons</a>
+    </div>
+    <div class="shorts-grid">
+      <article class="short-card">
+        <span class="status status-live">Latest Short</span>
+        <h3>The Zone Worked. Abraham Was Asleep</h3>
+        <p>The setup played out exactly as planned — while Abraham slept through it. The lesson: a good plan works even when you're not watching it.</p>
+        <div class="watch-row">
+          <a class="watch-btn yt" href="https://www.youtube.com/shorts/BcZBjXX6W2w" target="_blank" rel="noopener">Watch on YouTube</a>
+          <a class="watch-btn tt" href="https://www.tiktok.com/@tinystoriesbiglesson/video/7715396699405126914" target="_blank" rel="noopener">Watch on TikTok</a>
+        </div>
+      </article>
+
+      <article class="short-card">
+        <span class="status status-dev">Short</span>
+        <h3>Christmas Costs £1,681. Abraham Has £50</h3>
+        <p>The real cost of Christmas, counted honestly — against a £50 starting pot. The lesson: big seasons are beaten with small, early steps.</p>
+        <div class="watch-row">
+          <a class="watch-btn yt" href="https://www.youtube.com/shorts/to9zHXcWsXo" target="_blank" rel="noopener">Watch on YouTube</a>
+          <a class="watch-btn tt" href="https://www.tiktok.com/@tinystoriesbiglesson/video/7715152622063324438" target="_blank" rel="noopener">Watch on TikTok</a>
+        </div>
+      </article>
+
+      <article class="short-card">
+        <span class="status status-dev">Short</span>
+        <h3>Ava Opened All 24 Doors on Day One</h3>
+        <p>Twenty-four advent doors, one excited Ava, zero patience. The lesson: some joys won't wait — and that's half the fun of them.</p>
+        <div class="watch-row">
+          <a class="watch-btn yt" href="https://www.youtube.com/shorts/axOUvq8vRyo" target="_blank" rel="noopener">Watch on YouTube</a>
+          <a class="watch-btn tt" href="https://www.tiktok.com/@tinystoriesbiglesson/video/7714782478430375190" target="_blank" rel="noopener">Watch on TikTok</a>
+        </div>
+      </article>
+    </div>
+    <p style="color:var(--muted);margin-top:18px;font-size:.96rem">Follow <b style="color:#fff">@tinystoriesbiglesson</b> on TikTok or <b style="color:#fff">@TinyStories-Big-Lessons</b> on YouTube so the next story finds you.</p>
+  </div>
+</section>
+
+<!-- SERVICES -->
+</section>
+<section id="join" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">Join the list — opt-in only</span>
+      <h2>Join the LekeTrade list</h2>
+      <p>This is the company's own list, built only from people who choose to join here. Add yourself below and the LekeTrade team can send you the things you actually want to hear about — finds, drops, free picks, new films and first access when LekeSend opens.</p>
+    </div>
+
+    <div class="join-wrap">
+      <div>
+        <h3>How the list works</h3>
+        <ul class="join-points">
+          <li><span class="join-tick" aria-hidden="true">✓</span><span><b>You choose to join.</b> Nobody is added from anyone's phone, no list is ever bought, and nobody is messaged who didn't ask to be.</span></li>
+          <li><span class="join-tick" aria-hidden="true">✓</span><span><b>You pick your topics.</b> Choose what you want to hear about below — we only message you about those.</span></li>
+          <li><span class="join-tick" aria-hidden="true">✓</span><span><b>You stay in control.</b> Tapping Join opens WhatsApp or your email with your details ready — you press send yourself. Nothing is saved on this page.</span></li>
+          <li><span class="join-tick" aria-hidden="true">✓</span><span><b>Leave anytime.</b> Reply “remove me” on WhatsApp or email and you're off the list — no questions, no hard feelings.</span></li>
+        </ul>
+        <div class="join-anon"><b>Run by the LekeTrade team.</b> Messages come from the company — WhatsApp <b>+44 7359 751743</b> and <b>leketrade@gmail.com</b> — so you always know who is contacting you and how to reach us back.</div>
+        <p class="join-fine">Joining also starts you with <b style="color:#fff">50 Leke Points</b> when Leke Club opens — points are for discounts on LekeTrade only, not money. We never sell or share the list with anyone else.</p>
+      </div>
+
+      <form class="join-form" id="joinForm">
+        <label for="joinName">Your name — what should we call you?</label>
+        <input id="joinName" type="text" placeholder="e.g. Chiamaka" autocomplete="name" />
+
+        <label for="joinContact">Your WhatsApp number or email — the one you want us to use</label>
+        <input id="joinContact" type="text" placeholder="e.g. 07xxx xxx xxx or you@example.com" autocomplete="email" />
+
+        <label id="joinInterestsLabel">What do you want to hear about? Tap all that apply</label>
+        <div class="join-interests" role="group" aria-labelledby="joinInterestsLabel">
+          <button type="button" class="join-pill" data-interest="Everything" aria-pressed="true">Everything</button>
+          <button type="button" class="join-pill" data-interest="LekeSend" aria-pressed="false">LekeSend</button>
+          <button type="button" class="join-pill" data-interest="Free Picks" aria-pressed="false">Free Picks</button>
+          <button type="button" class="join-pill" data-interest="Finds &amp; Clothing" aria-pressed="false">Finds &amp; Clothing</button>
+          <button type="button" class="join-pill" data-interest="Music &amp; Movies" aria-pressed="false">Music &amp; Movies</button>
+          <button type="button" class="join-pill" data-interest="Fitness" aria-pressed="false">Fitness</button>
+          <button type="button" class="join-pill" data-interest="Leke Herbs" aria-pressed="false">Leke Herbs</button>
+          <button type="button" class="join-pill" data-interest="Design offers" aria-pressed="false">Design offers</button>
+          <button type="button" class="join-pill" data-interest="Leke Real Estate" aria-pressed="false">Leke Real Estate</button>
+        </div>
+
+        <label for="joinVia">How should we reach you?</label>
+        <select id="joinVia">
+          <option value="WhatsApp" selected>WhatsApp</option>
+          <option value="Email">Email</option>
+          <option value="Either — WhatsApp or email">Either — WhatsApp or email</option>
+        </select>
+
+        <div class="join-actions">
+          <a class="btn btn-wa" id="joinWaBtn" href="https://wa.me/447359751743" target="_blank" rel="noopener">Join on WhatsApp</a>
+          <a class="btn btn-join-mail" id="joinMailBtn" href="mailto:leketrade@gmail.com?subject=Join%20the%20LekeTrade%20list">Join by email</a>
+        </div>
+        <p class="join-status" id="joinStatus" aria-live="polite"><b>Ready to join:</b> add your name and the contact you want us to use, pick your topics, then tap Join — your message opens ready to send.</p>
+        <p class="join-fine">Only join with your own contact details, for yourself. By joining you agree we can message you about the topics you picked until you ask us to stop.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- THE IDEA -->
+<div class="v9wrap" id="more"><h2>Everything else — folded, not deleted</h2>
+<p class="v9sub">Tap a heading to open it. Several can stay open.</p>
+<p class="v9btns"><button type="button" id="v9openAll">Open all ↓</button><button type="button" id="v9closeAll">Close all ↑</button></p></div>
+<details class="v9fold"><summary>🏠 All houses — one trade, many houses</summary><div class="v9body"><section id="family">
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-tag">The houses under LekeTrade · Open today first</span>
@@ -1610,7 +2297,8 @@ footer a,.contact-band a{min-height:44px;display:inline-flex;align-items:center}
 </section>
 
 <!-- LEKE POINTS -->
-<section id="points" style="padding-top:0">
+</div></details>
+<details class="v9fold"><summary>⭐ Leke Points, widgets &amp; Problem Board</summary><div class="v9body"><section id="points" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-tag">Leke Points</span>
@@ -1784,67 +2472,8 @@ footer a,.contact-band a{min-height:44px;display:inline-flex;align-items:center}
 </section>
 
 <!-- JOIN THE LIST -->
-<section id="join" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-tag">Join the list — opt-in only</span>
-      <h2>Join the LekeTrade list</h2>
-      <p>This is the company's own list, built only from people who choose to join here. Add yourself below and the LekeTrade team can send you the things you actually want to hear about — finds, drops, free picks, new films and first access when LekeSend opens.</p>
-    </div>
-
-    <div class="join-wrap">
-      <div>
-        <h3>How the list works</h3>
-        <ul class="join-points">
-          <li><span class="join-tick" aria-hidden="true">✓</span><span><b>You choose to join.</b> Nobody is added from anyone's phone, no list is ever bought, and nobody is messaged who didn't ask to be.</span></li>
-          <li><span class="join-tick" aria-hidden="true">✓</span><span><b>You pick your topics.</b> Choose what you want to hear about below — we only message you about those.</span></li>
-          <li><span class="join-tick" aria-hidden="true">✓</span><span><b>You stay in control.</b> Tapping Join opens WhatsApp or your email with your details ready — you press send yourself. Nothing is saved on this page.</span></li>
-          <li><span class="join-tick" aria-hidden="true">✓</span><span><b>Leave anytime.</b> Reply “remove me” on WhatsApp or email and you're off the list — no questions, no hard feelings.</span></li>
-        </ul>
-        <div class="join-anon"><b>Run by the LekeTrade team.</b> Messages come from the company — WhatsApp <b>+44 7359 751743</b> and <b>leketrade@gmail.com</b> — so you always know who is contacting you and how to reach us back.</div>
-        <p class="join-fine">Joining also starts you with <b style="color:#fff">50 Leke Points</b> when Leke Club opens — points are for discounts on LekeTrade only, not money. We never sell or share the list with anyone else.</p>
-      </div>
-
-      <form class="join-form" id="joinForm">
-        <label for="joinName">Your name — what should we call you?</label>
-        <input id="joinName" type="text" placeholder="e.g. Chiamaka" autocomplete="name" />
-
-        <label for="joinContact">Your WhatsApp number or email — the one you want us to use</label>
-        <input id="joinContact" type="text" placeholder="e.g. 07xxx xxx xxx or you@example.com" autocomplete="email" />
-
-        <label id="joinInterestsLabel">What do you want to hear about? Tap all that apply</label>
-        <div class="join-interests" role="group" aria-labelledby="joinInterestsLabel">
-          <button type="button" class="join-pill" data-interest="Everything" aria-pressed="true">Everything</button>
-          <button type="button" class="join-pill" data-interest="LekeSend" aria-pressed="false">LekeSend</button>
-          <button type="button" class="join-pill" data-interest="Free Picks" aria-pressed="false">Free Picks</button>
-          <button type="button" class="join-pill" data-interest="Finds &amp; Clothing" aria-pressed="false">Finds &amp; Clothing</button>
-          <button type="button" class="join-pill" data-interest="Music &amp; Movies" aria-pressed="false">Music &amp; Movies</button>
-          <button type="button" class="join-pill" data-interest="Fitness" aria-pressed="false">Fitness</button>
-          <button type="button" class="join-pill" data-interest="Leke Herbs" aria-pressed="false">Leke Herbs</button>
-          <button type="button" class="join-pill" data-interest="Design offers" aria-pressed="false">Design offers</button>
-          <button type="button" class="join-pill" data-interest="Leke Real Estate" aria-pressed="false">Leke Real Estate</button>
-        </div>
-
-        <label for="joinVia">How should we reach you?</label>
-        <select id="joinVia">
-          <option value="WhatsApp" selected>WhatsApp</option>
-          <option value="Email">Email</option>
-          <option value="Either — WhatsApp or email">Either — WhatsApp or email</option>
-        </select>
-
-        <div class="join-actions">
-          <a class="btn btn-wa" id="joinWaBtn" href="https://wa.me/447359751743" target="_blank" rel="noopener">Join on WhatsApp</a>
-          <a class="btn btn-join-mail" id="joinMailBtn" href="mailto:leketrade@gmail.com?subject=Join%20the%20LekeTrade%20list">Join by email</a>
-        </div>
-        <p class="join-status" id="joinStatus" aria-live="polite"><b>Ready to join:</b> add your name and the contact you want us to use, pick your topics, then tap Join — your message opens ready to send.</p>
-        <p class="join-fine">Only join with your own contact details, for yourself. By joining you agree we can message you about the topics you picked until you ask us to stop.</p>
-      </form>
-    </div>
-  </div>
-</section>
-
-<!-- THE IDEA -->
-<section id="idea" style="padding-bottom:0">
+</div></details>
+<details class="v9fold"><summary>💡 The idea — finance first</summary><div class="v9body"><section id="idea" style="padding-bottom:0">
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-tag">The idea at the centre</span>
@@ -1879,598 +2508,8 @@ footer a,.contact-band a{min-height:44px;display:inline-flex;align-items:center}
 
 
 <!-- FREE LIVE TOOLS -->
-<section id="free-tools" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-tag">Free tools — live, for everyone</span>
-      <h2>Plan your day, check the coins, hear what's hot</h2>
-      <p>Handy tools that run on free public feeds — the same way our live football scores do. Prayer times and weather are for Caerphilly today, there's a snapshot of the crypto prices people ask about, and the charts show what the UK and Nigeria are listening to right now — the sounds Lekemusiz builds around. The money converter now sits as a small extra with the widgets above — a feature, not one of the main Leke widgets.</p>
-    </div>
-    <div class="tools-grid">
-
-      
-
-      <article class="tool-card">
-        <div class="bar" style="background:#3ddc97"></div>
-        <span class="tool-live">Today</span>
-        <h3>Prayer times <small style="color:#3ddc97">Caerphilly · Today</small></h3>
-        <p id="prayerDate">Fetching today's times for Caerphilly…</p>
-        <ul class="prayer-list" id="prayerList" aria-label="Prayer times for Caerphilly today">
-          <li><span>Fajr</span><b>…</b></li>
-          <li><span>Sunrise</span><b>…</b></li>
-          <li><span>Dhuhr</span><b>…</b></li>
-          <li><span>Asr</span><b>…</b></li>
-          <li><span>Maghrib</span><b>…</b></li>
-          <li><span>Isha</span><b>…</b></li>
-        </ul>
-        <p class="tool-status" id="prayerNext" aria-live="polite"></p>
-        <p class="tool-src">Times from the free <b>Aladhan</b> feed for Caerphilly, South Wales. Your local mosque's timetable may differ slightly — follow theirs if you pray with a congregation.</p>
-      </article>
-
-      <article class="tool-card" id="weatherCard">
-        <div class="bar" style="background:#57b6ff"></div>
-        <span class="tool-snapshot">Snapshot · Not live</span>
-        <h3>Caerphilly weather <small style="color:#9ecbff">Today · South Wales</small></h3>
-        <p>What's it doing outside in Caerphilly — and today's outlook.</p>
-        <div class="weather-now">
-          <img id="weatherIcon" data-src="i2" alt="Partly cloudy" width="64" height="64" />
-          <div>
-            <div class="weather-temp" id="weatherTemp">7°</div>
-            <div class="weather-cond" id="weatherCond">Cloudy</div>
-          </div>
-        </div>
-        <div class="weather-meta" id="weatherMeta" aria-label="Weather details">
-          <span id="weatherWind">Wind WNW 9 mph</span>
-          <span id="weatherHumidity">Humidity 89%</span>
-          <span id="weatherRain">Rain chance 20% today</span>
-        </div>
-        <ul class="weather-forecast" id="weatherForecast" aria-label="Short forecast for Caerphilly">
-          <li><span class="wf-day">Today</span><span class="wf-cond">Cloudy · Sun 13 Dec · Rain 20%</span><b>10° / 8°</b></li>
-        </ul>
-        <p class="tool-status" id="weatherUpdated">Weather fetched <b>Sun 13 Dec 2026, ~00:35 GMT</b> for this page — a snapshot at that time, not live.</p>
-        <p class="tool-src">Weather from <a href="https://weather.com/gb/wales/city/caerphilly/today" target="_blank" rel="noopener"><b>weather.com</b></a> (Caerphilly) — temperature, condition and short forecast as fetched at the time above.</p>
-      </article>
-
-      <article class="tool-card" id="cryptoCard">
-        <div class="bar" style="background:#fb923c"></div>
-        <span class="tool-snapshot">Snapshot · Not live</span>
-        <h3>Crypto prices <small style="color:#ffb37a">BTC · ETH · FARTCOIN · SOL · XRP</small></h3>
-        <p>A quick look at the coins people ask us about most — including Fartcoin — in dollars, with the move over the last 24 hours.</p>
-        <ul class="crypto-list" aria-label="Crypto prices snapshot">
-          <li>
-            <span class="crypto-coin"><b>Bitcoin</b><span>BTC</span></span>
-            <span class="crypto-price"><b>$48,007</b><span class="crypto-change">+2.7% in 24h</span></span>
-          </li>
-          <li>
-            <span class="crypto-coin"><b>Ethereum</b><span>ETH</span></span>
-            <span class="crypto-price"><b>$1,468</b><span class="crypto-change">+1.6% in 24h</span></span>
-          </li>
-          <li>
-            <span class="crypto-coin"><b>Fartcoin</b><span>FARTCOIN</span></span>
-            <span class="crypto-price"><b>$0.05775</b><span class="crypto-change">+3.3% in 24h</span></span>
-          </li>
-          <li>
-            <span class="crypto-coin"><b>Solana</b><span>SOL</span></span>
-            <span class="crypto-price"><b>$57.56</b><span class="crypto-change">+1.1% in 24h</span></span>
-          </li>
-          <li>
-            <span class="crypto-coin"><b>XRP</b><span>XRP</span></span>
-            <span class="crypto-price"><b>$0.7822</b><span class="crypto-change">+1.2% in 24h</span></span>
-          </li>
-        </ul>
-        <p class="tool-status">Prices fetched <b>~00:35 GMT, Sun 13 Dec 2026</b> — snapshot, not live, from <a href="https://cryptokeyhole.com/crypto-prices/" target="_blank" rel="noopener"><b>CryptoKeyhole</b></a></p>
-        <p class="tool-src">24h moves differ between aggregators, so treat them as a guide, not definitive. Crypto moves fast and can go down as well as up — this is information only, not financial advice.</p>
-      </article>
-
-      <article class="tool-card wide">
-        <div class="bar" style="background:var(--pink)"></div>
-        <span class="tool-live">Charts</span>
-        <h3>Music charts <small style="color:#f98ab5">UK Top 5 · Nigeria Top 5</small></h3>
-        <p>What both ends of the LekeTrade bridge are playing today — tap any song to open it in Apple Music.</p>
-        <div class="charts-cols">
-          <div>
-            <h4>UK — most played</h4>
-            <ol class="chart-list" id="chartGb"><li class="tool-status">Loading the UK chart…</li></ol>
-          </div>
-          <div>
-            <h4>Nigeria — most played</h4>
-            <ol class="chart-list" id="chartNg"><li class="tool-status">Loading the Nigeria chart…</li></ol>
-          </div>
-        </div>
-        <p class="tool-src">Charts from the free <b>iTunes charts feed</b> (Apple), updated by Apple through the day.</p>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<!-- LEKE PICKS -->
-<section id="picks" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-tag">Leke Picks — free</span>
-      <h2>Today's free picks</h2>
-      <p>Free to open from a link — no app store, no charge, no sign-up. Save this page to your home screen and it works like an app. Tap any pick to mark it as played: you place any bet yourself, with your own bookmaker. We never take money or stakes.</p>
-    </div>
-
-    <div class="picks-wrap" id="picksApp">
-      <div class="picks-top">
-        <div>
-          <div class="picks-date" id="picksDateLabel">Sunday · Updated today</div>
-          <div class="picks-date-big" id="picksDateBig">Sun 13 Dec 2026</div>
-          <p style="color:var(--muted);margin-top:8px;max-width:34rem">Daily Top 5 ranked by probability. Probabilities are estimates from market prices with the bookmaker margin removed — not guarantees.</p>
-        </div>
-        <div style="display:grid;gap:10px;justify-items:end">
-          <span class="picks-free">● Free — no charge</span>
-          <span style="font-size:.88rem;color:var(--muted);font-weight:700">18+ only · Gamble responsibly</span>
-        </div>
-      </div>
-
-      <div class="picks-alert" role="note">
-        <b>Not financial advice.</b> These picks have <b>no proven edge</b>. Only bet what you can afford to lose — most people lose money betting over time. If gambling stops being fun, help is at BeGambleAware.org.
-      </div>
-
-      <div class="record-strip" aria-label="Honest record">
-        <div class="record-box"><small>Frozen-season test</small><b>-5.45%</b> <span>ROI</span></div>
-        <div class="record-box"><small>Board so far</small><b>-0.42</b> <span>units</span></div>
-        <div class="record-box"><small>Record</small><b>57W – 10L</b> <span>67 settled picks</span></div>
-        <div class="record-box"><small>Taps today (this device)</small><b id="totalTaps">0</b> <span id="tapHint">tap a pick below</span></div>
-      </div>
-
-      <div class="live-bar">
-        <div class="live-bar-left">
-          <span class="live-dot" aria-hidden="true"></span>
-          <span><b>Live scores</b> — from ESPN, the same source the picks are taken from. Scores refresh on their own while matches are playing.<br><span id="liveUpdated">Checking today's matches…</span></span>
-        </div>
-        <button type="button" class="live-refresh" id="liveRefresh">↻ Refresh scores</button>
-      </div>
-      <p class="live-summary" id="liveSummary" aria-live="polite">When a match reaches full time, its pick is marked <b>✓ Correct</b> or <b>✗ Wrong</b> from the final score — automatically, right on the pick.</p>
-
-      <div class="picks-grid">
-        <div>
-          <h3 style="color:#fff;font-size:1.15rem;margin-bottom:12px">Daily Top 5 — tap to play</h3>
-          <div class="pick-list" id="dailyList"></div>
-          <p class="home-hint"><b>Played a pick?</b> Tapping just counts your tap on this device so we can see which picks people use, and marks it green for you. It does <b>not</b> place a bet — open your own bookmaker app and place it there if you choose to.</p>
-        </div>
-
-        <div>
-          <div class="weekly-card">
-            <p style="font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:#9ecbff">Weekly ticket · Week 8–14 Dec</p>
-            <h3 style="margin-top:6px">Weekly Top 5 — all to win</h3>
-            <p style="color:#c3cdea;font-size:.94rem;margin-top:6px">Five teams, one ticket. All five must win for the ticket to land.</p>
-            <ul class="weekly-legs" id="weeklyLegs"></ul>
-            <div class="combined"><span style="font-weight:700;color:#c3cdea">Combined odds</span><b id="weeklyOdds">1.81x</b></div>
-            <p class="ticket-status" id="ticketStatus"><b>✗ Ticket lost</b> — settled. The Bayern Munich leg lost, so this ticket can't land.</p>
-            <p style="font-size:.85rem;color:#9fb0d8;margin-top:10px">Next weekly ticket: <b style="color:#fff">Tuesday 15 Dec</b>.</p>
-          </div>
-
-          <div class="tap-summary" id="tapSummary" aria-live="polite">
-            <b>Your taps:</b> <span id="tapSummaryText">No picks tapped yet. Tap any pick above and it will show here.</span>
-          </div>
-
-          <div class="home-hint">
-            <b>Add Leke Picks to your home screen:</b><br>
-            iPhone (Safari): Share → Add to Home Screen.<br>
-            Android (Chrome): ⋮ menu → Add to Home screen / Install app.<br>
-            Then it opens like a free app, straight to today's picks.
-          </div>
-        </div>
-      </div>
-
-      <!-- TICKETS & RESULTS — one wax-sealed ticket block per day -->
-      <div class="tickets" id="tickets">
-        <div class="tickets-head">
-          <div>
-            <h3>Tickets &amp; Results</h3>
-            <p style="margin-top:6px">Every ticket gets its own number and its own block. Tap a day's ticket and it drops down to show all five games together, each with its mark — and the big wax seal at the bottom stamps the whole ticket.</p>
-          </div>
-        </div>
-
-        <p class="ticket-cat">Daily Top 5</p>
-
-        <details class="ticket-block" open>
-          <summary aria-label="Saturday 12 December daily ticket LP-20261212-D, all five correct. Tap to open or close.">
-            <span class="ticket-when">
-              <b>Sat 12 Dec — Daily Top 5</b>
-              <span>Ticket LP-20261212-D · 5 games · All five correct</span>
-            </span>
-            <span class="mini-seal" aria-hidden="true">✓</span>
-            <span class="ticket-chevron" aria-hidden="true">⌄</span>
-          </summary>
-          <div class="ticket-body">
-            <ul class="ticket-games">
-              <li>
-                <span class="game-mark mark-ok" aria-label="Correct">✓</span>
-                <span class="game-main"><b>Barcelona — win or draw (X2)</b><span>Málaga vs Barcelona</span></span>
-                <span class="game-score">0–6<small>Full time</small></span>
-              </li>
-              <li>
-                <span class="game-mark mark-ok" aria-label="Correct">✓</span>
-                <span class="game-main"><b>Galatasaray — win or draw (X2)</b><span>Eyüpspor vs Galatasaray</span></span>
-                <span class="game-score">0–4<small>Full time</small></span>
-              </li>
-              <li>
-                <span class="game-mark mark-ok" aria-label="Correct">✓</span>
-                <span class="game-main"><b>Rapid Vienna — win or draw (1X)</b><span>Rapid Vienna vs SV Josko Ried</span></span>
-                <span class="game-score">5–0<small>Full time</small></span>
-              </li>
-              <li>
-                <span class="game-mark mark-ok" aria-label="Correct">✓</span>
-                <span class="game-main"><b>West Ham United — win or draw (1X)</b><span>West Ham United vs Bristol City</span></span>
-                <span class="game-score">2–0<small>Full time</small></span>
-              </li>
-              <li>
-                <span class="game-mark mark-ok" aria-label="Correct">✓</span>
-                <span class="game-main"><b>Middlesbrough — win or draw (X2)</b><span>Preston North End vs Middlesbrough</span></span>
-                <span class="game-score">1–3<small>Full time</small></span>
-              </li>
-            </ul>
-            <div class="seal-row">
-              <div class="wax-seal" role="img" aria-label="Wax seal stamped CORRECT — all five games correct">
-                <span class="seal-in">
-                  <span class="seal-stars" aria-hidden="true">★★★</span>
-                  <span class="seal-word">CORRECT</span>
-                  <span class="seal-sub">All five</span>
-                </span>
-              </div>
-              <p class="seal-caption">Sealed correct — every game on Saturday's ticket landed.</p>
-            </div>
-          </div>
-        </details>
-
-        <details class="ticket-block">
-          <summary aria-label="Sunday 13 December daily ticket LP-20261213-D, pending. Tap to open or close.">
-            <span class="ticket-when">
-              <b>Sun 13 Dec — Daily Top 5</b>
-              <span>Ticket LP-20261213-D · 5 games · To play</span>
-            </span>
-            <span class="mini-seal seal-pending" aria-hidden="true">◷</span>
-            <span class="ticket-chevron" aria-hidden="true">⌄</span>
-          </summary>
-          <div class="ticket-body">
-            <ul class="ticket-games">
-              <li>
-                <span class="game-mark mark-wait" aria-label="Pending">◷</span>
-                <span class="game-main"><b>PSV Eindhoven</b><span>Daily Top 5 · Sun 13 Dec</span></span>
-                <span class="game-score">—<small>To play</small></span>
-              </li>
-              <li>
-                <span class="game-mark mark-wait" aria-label="Pending">◷</span>
-                <span class="game-main"><b>Bodø/Glimt</b><span>Daily Top 5 · Sun 13 Dec</span></span>
-                <span class="game-score">—<small>To play</small></span>
-              </li>
-              <li>
-                <span class="game-mark mark-wait" aria-label="Pending">◷</span>
-                <span class="game-main"><b>AEK Athens</b><span>Daily Top 5 · Sun 13 Dec</span></span>
-                <span class="game-score">—<small>To play</small></span>
-              </li>
-              <li>
-                <span class="game-mark mark-wait" aria-label="Pending">◷</span>
-                <span class="game-main"><b>Real Madrid</b><span>Daily Top 5 · Sun 13 Dec</span></span>
-                <span class="game-score">—<small>To play</small></span>
-              </li>
-              <li>
-                <span class="game-mark mark-wait" aria-label="Pending">◷</span>
-                <span class="game-main"><b>Porto</b><span>Daily Top 5 · Sun 13 Dec</span></span>
-                <span class="game-score">—<small>To play</small></span>
-              </li>
-            </ul>
-            <div class="seal-row">
-              <div class="wax-seal seal-pending" role="img" aria-label="Wax seal stamped PENDING — Sunday's games are still to play">
-                <span class="seal-in">
-                  <span class="seal-stars" aria-hidden="true">★★★</span>
-                  <span class="seal-word">PENDING</span>
-                  <span class="seal-sub">To play</span>
-                </span>
-              </div>
-              <p class="seal-caption">Sealed pending — the stamp changes when Sunday's games are done.</p>
-            </div>
-          </div>
-        </details>
-
-        <p class="ticket-cat">Weekly Top 5</p>
-
-        <details class="ticket-block">
-          <summary aria-label="Weekly Top 5 ticket, week 8 to 14 December, wrong — the Bayern Munich leg lost. Tap to open or close.">
-            <span class="ticket-when">
-              <b>Week 8–14 Dec — Weekly Top 5</b>
-              <span>All five to win · Combined odds 1.81x · Ticket lost</span>
-            </span>
-            <span class="mini-seal seal-wrong" aria-hidden="true">✗</span>
-            <span class="ticket-chevron" aria-hidden="true">⌄</span>
-          </summary>
-          <div class="ticket-body">
-            <ul class="ticket-games">
-              <li>
-                <span class="game-mark mark-none" aria-hidden="true">·</span>
-                <span class="game-main"><b>PSV Eindhoven — to win</b><span>PSV Eindhoven vs Telstar</span></span>
-                <span class="game-score">—<small>Leg</small></span>
-              </li>
-              <li>
-                <span class="game-mark mark-no" aria-label="Wrong">✗</span>
-                <span class="game-main"><b>Bayern Munich — to win</b><span>Bayern Munich vs Slavia Prague — Bayern lost</span></span>
-                <span class="game-score">Lost<small>Full time</small></span>
-              </li>
-              <li>
-                <span class="game-mark mark-none" aria-hidden="true">·</span>
-                <span class="game-main"><b>Benfica — to win</b><span>Benfica vs OFI Crete</span></span>
-                <span class="game-score">—<small>Leg</small></span>
-              </li>
-              <li>
-                <span class="game-mark mark-none" aria-hidden="true">·</span>
-                <span class="game-main"><b>AEK Athens — to win</b><span>AEK Athens vs Volos NFC</span></span>
-                <span class="game-score">—<small>Leg</small></span>
-              </li>
-              <li>
-                <span class="game-mark mark-ok" aria-label="Correct">✓</span>
-                <span class="game-main"><b>Barcelona — to win</b><span>Málaga vs Barcelona</span></span>
-                <span class="game-score">0–6<small>Full time</small></span>
-              </li>
-            </ul>
-            <div class="seal-row">
-              <div class="wax-seal seal-wrong" role="img" aria-label="Wax seal stamped WRONG — the Bayern Munich leg lost, so this ticket cannot land">
-                <span class="seal-in">
-                  <span class="seal-stars" aria-hidden="true">★★★</span>
-                  <span class="seal-word">WRONG</span>
-                  <span class="seal-sub">Week 8–14 Dec</span>
-                </span>
-              </div>
-              <p class="seal-caption">Sealed wrong — the Bayern Munich leg lost, so this ticket can't land. Next weekly ticket: Tuesday 15 Dec.</p>
-            </div>
-          </div>
-        </details>
-
-        <p class="ticket-cat">More categories</p>
-        <div class="ticket-empty-grid">
-          <div class="ticket-empty">
-            <h4>Scoreline</h4>
-            <p>No scoreline ticket sealed yet. When one is issued it lands here in its own block, with its ticket number, every game in the dropdown, and its wax seal at the bottom.</p>
-          </div>
-          <div class="ticket-empty">
-            <h4>Lottery</h4>
-            <p>No lottery ticket sealed yet. When one is issued it lands here in its own block, with its ticket number, every line in the dropdown, and its wax seal at the bottom.</p>
-          </div>
-        </div>
-      </div>
-
-      <p style="margin-top:18px;font-size:.85rem;color:var(--muted)">Picks update every morning — the date at the top always shows which day you're looking at. Scores are live from ESPN while matches are playing, and each pick is marked correct or wrong at full time from the final score. Leke Picks is information only and is not a betting service.</p>
-    </div>
-  </div>
-</section>
-
-<!-- LEKE NEWS -->
-<section id="news" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-tag">Leke News</span>
-      <h2>Leke News</h2>
-      <p>The latest public headlines — football, markets, crypto and what's happening in Caerphilly — each with a short summary and a link to its source.</p>
-    </div>
-
-    <div class="news-wrap">
-      <div class="news-top">
-        <span class="news-updated">Updated Sun 13 Dec 2026</span>
-      </div>
-      <ul class="news-list">
-        <li class="news-item">
-          <div class="news-meta"><span class="news-cat">Football</span><span class="news-date">12 Dec 2026</span></div>
-          <h3>Wasteful Liverpool need final-third solution after Leeds stalemate</h3>
-          <p>Liverpool were held 0-0 by Leeds at Anfield on Saturday, winless in three, third on 26 points, with captain Virgil van Dijk out injured.</p>
-          <a class="news-src" href="https://www.reuters.com/sports/soccer/wasteful-liverpool-need-final-third-solution-after-leeds-stalemate-2026-12-12/" target="_blank" rel="noopener">Read at Reuters →</a>
-        </li>
-        <li class="news-item">
-          <div class="news-meta"><span class="news-cat">Markets</span><span class="news-date">11 Dec 2026</span></div>
-          <h3>FTSE 100 snaps two-week run as oil slump hits BP and Shell</h3>
-          <p>The FTSE 100 closed down 0.79% at 10,790.92 on Friday 11 December as Brent fell more than 5% to about $85; Bank of England decision due Thursday 17 December.</p>
-          <a class="news-src" href="https://financetimes.uk/markets/ftse-100-snaps-two-week-run-oil-slump-hits-bp-shell-brent-85" target="_blank" rel="noopener">Read at Finance Times →</a>
-        </li>
-        <li class="news-item">
-          <div class="news-meta"><span class="news-cat">Crypto</span><span class="news-date">12 Dec 2026</span></div>
-          <h3>Bitcoin rebounds toward $48,000 as it closes in on snapping nine-week slide</h3>
-          <p>Bitcoin rose 2.3% to about $47,700 on Saturday; a Sunday close above $46,492 would end nine straight weekly declines.</p>
-          <a class="news-src" href="https://www.coindesk.com/markets/2026/12/12/bitcoin-rebounds-toward-usd48-000-as-it-closes-in-on-snapping-nine-week-slide" target="_blank" rel="noopener">Read at CoinDesk →</a>
-        </li>
-        <li class="news-item">
-          <div class="news-meta"><span class="news-cat">Local</span><span class="news-date">11 Dec 2026</span></div>
-          <h3>Caerphilly housing plans rejected by councillors</h3>
-          <p>Plans for 44 affordable homes at Nant y Calch Farm were rejected on 9 December, six votes to four, over contamination and settlement-boundary concerns.</p>
-          <a class="news-src" href="https://www.planninggeek.co.uk/2026/caerphilly-housing-plans/" target="_blank" rel="noopener">Read at Planning Geek →</a>
-        </li>
-        <li class="news-item">
-          <div class="news-meta"><span class="news-cat">Local</span><span class="news-date">10 Dec 2026</span></div>
-          <h3>Caerphilly council rents to rise by an average of £4.57 a week</h3>
-          <p>Cabinet agreed a 4% rise on 9 Dec; from April 2027 average weekly rent goes from £114.07 to £118.64.</p>
-          <a class="news-src" href="https://gwentvalleyshub.co.uk/local-news/" target="_blank" rel="noopener">Read at Gwent Valleys Hub →</a>
-        </li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- TINY GAMES -->
-<section id="games" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-tag">Tiny Games — free to play</span>
-      <h2>Our games, playable right here</h2>
-      <p><span data-games-count>Eight</span> little games made under the LekeTrade roof. No downloads, no sign-up, no charge — press play and they run on this page, on phones and computers alike.</p>
-    </div>
-    <div class="games-grid">
-      <article class="game-card" data-game-name="Abe Invaders">
-        <img class="game-art" data-src="i3" alt="Illustration for Abe Invaders — a cartoon cannon ship blasting rows of pixel alien invaders under a golden UFO in a purple starfield" loading="lazy" />
-        <div class="game-body">
-          <span class="status status-building">On CrazyGames — awaiting review</span>
-          <h3>Abe Invaders</h3>
-          <p>The fleet is coming for Earth, and the only cannon we have is you. Blast every invader before they land, chain your hits to build the combo up to ×4 — and watch for the golden ship, worth 100 points.</p>
-          <p class="game-how">← → or A / D to move · SPACE to blast · On touch: drag to move, hold FIRE</p>
-          <p class="game-note">We've submitted Abe Invaders to CrazyGames and it's waiting on their review — it isn't live there yet. Until it is, this page is the place to play it.</p>
-          <button type="button" class="btn btn-play-game" data-game="abe" data-label="▶ Play Abe Invaders" aria-expanded="false" aria-controls="player-abe">▶ Play Abe Invaders</button>
-        </div>
-        <div class="game-player" id="player-abe">
-          <iframe data-src="m2" title="Abe Invaders — playable game" loading="lazy"></iframe>
-        </div>
-      </article>
-
-      <article class="game-card" data-game-name="Ava's Coin Catch">
-        <img class="game-art" data-src="i4" alt="Illustration for Ava's Coin Catch — a smiling girl holding a basket overflowing with gold coins and gems while dodging a cartoon bomb" loading="lazy" />
-        <div class="game-body">
-          <span class="status status-dev">Not yet submitted</span>
-          <h3>Ava's Coin Catch</h3>
-          <p>Coins are raining from the sky! Slide Ava left and right and fill her basket with coins, gems and stars — and whatever you do, don't catch a bomb. You have 3 hearts: catching a bomb or dropping treasure costs one.</p>
-          <p class="game-how">← → or A / D to move · On touch: drag anywhere on the sky</p>
-          <p class="game-note">Ava's Coin Catch hasn't been submitted to any games site yet — it's still being finished. The version below is the latest one, playable here first.</p>
-          <button type="button" class="btn btn-play-game" data-game="ava" data-label="▶ Play Ava's Coin Catch" aria-expanded="false" aria-controls="player-ava">▶ Play Ava's Coin Catch</button>
-        </div>
-        <div class="game-player" id="player-ava">
-          <iframe data-src="m3" title="Ava's Coin Catch — playable game" loading="lazy"></iframe>
-        </div>
-      </article>
-
-      <article class="game-card" data-game-name="Abraham's Leke Dash">
-        <img class="game-art" data-src="i5" alt="Illustration for Abraham's Leke Dash — cartoon Abraham dashing with his arms out, catching falling gold coins and dodging pale-blue ice blocks in a purple starfield" loading="lazy" />
-        <div class="game-body">
-          <span class="status status-live">New — playable here</span>
-          <h3>Abraham's Leke Dash</h3>
-          <p>The newest Leke game, starring cartoon Abraham himself. Gold Leke-point coins are falling — dash left and right to catch them, but dodge the ice blocks: they're frozen funds, and one hit costs a life. You have 3 lives, and every 10 coins the level rises and everything falls faster.</p>
-          <p class="game-how">← → arrow keys to move · On touch: drag on the game, or hold the on-screen arrows</p>
-          <p class="game-note">Abraham's Leke Dash is brand new and playable here first — press play and it runs right on this page.</p>
-          <button type="button" class="btn btn-play-game" data-game="dash" data-label="▶ Play Abraham's Leke Dash" aria-expanded="false" aria-controls="player-dash">▶ Play Abraham's Leke Dash</button>
-        </div>
-        <div class="game-player" id="player-dash">
-          <iframe data-src="m4" title="Abraham's Leke Dash — playable game" loading="lazy"></iframe>
-        </div>
-      </article>
-
-      <article class="game-card" data-game-name="Leke Penalties">
-        <img class="game-art" data-src="i6" alt="Illustration for Leke Penalties — a cartoon footballer striking a football from the penalty spot as the goalkeeper dives to save it, under floodlights in a purple stadium" loading="lazy" />
-        <div class="game-body">
-          <span class="status status-live">Penalty shootout</span>
-          <h3>Leke Penalties</h3>
-          <p>A penalty shootout — cartoon Abraham steps up from the spot. Tap anywhere in the goal to shoot past the keeper, chase your best score. Corners are hardest for him to reach, streaks earn bonus points, and three saves end the run — and the longer you play, the faster he dives.</p>
-          <p class="game-how">Tap / click anywhere in the goal to shoot · 3 saves = full time · Streaks earn bonus points · Keeper dives faster over time</p>
-          <p class="game-note">The real playable version from the Leke Games space, running right here — press play and it runs on this page.</p>
-          <button type="button" class="btn btn-play-game" data-game="pen" data-label="▶ Play Leke Penalties" aria-expanded="false" aria-controls="player-pen">▶ Play Leke Penalties</button>
-        </div>
-        <div class="game-player" id="player-pen">
-          <iframe data-src="m5" title="Leke Penalties — playable game" loading="lazy"></iframe>
-        </div>
-      </article>
-
-      <article class="game-card" data-game-name="Ava's Avantasia">
-        <img class="game-art" data-src="i7" alt="Illustration for Ava's Avantasia — a young explorer crossing floating purple isles in a starry dream world, collecting golden shards and heading for a swirling dream portal" loading="lazy" />
-        <div class="game-body">
-          <span class="status status-live">3D adventure · Free-roam</span>
-          <h3>Ava's Avantasia</h3>
-          <p>The big one — a dream world of floating isles, yours to roam freely in full 360°. Run, jump, climb and glide anywhere: collect the 8 Dream Shards, light the 3 Moon Beacons, fly the Sky Trail through 6 gold rings in order, and wake the Dream Portal.</p>
-          <p class="game-how">WASD / arrows or left stick to move · Drag to look around 360° · SPACE to jump (hold while falling to glide) · SHIFT / RUN to run fast · E / ACT to interact · Pink bounce pads to fly</p>
-          <p class="game-note">The real playable version from the Leke Games space, running right here — press play and it runs on this page.</p>
-          <button type="button" class="btn btn-play-game" data-game="avantasia" data-label="▶ Play Ava's Avantasia" aria-expanded="false" aria-controls="player-avantasia">▶ Play Ava's Avantasia</button>
-        </div>
-        <div class="game-player" id="player-avantasia">
-          <iframe data-src="m6" title="Ava's Avantasia — playable game" loading="lazy"></iframe>
-        </div>
-      </article>
-
-      <article class="game-card" data-game-name="Leke Tower">
-        <img class="game-art" data-src="i8" alt="Illustration for Leke Tower — a yellow crane lowering a parcel onto a tall tower of colourful stacked parcels under a purple starry sky, with cartoon Abraham and cartoon Ava cheering at the base" loading="lazy" />
-        <div class="game-body">
-          <span class="status status-live">New — tower stacking</span>
-          <h3>Leke Tower</h3>
-          <p>One tap is all it takes. A crane swings a parcel over the tower — drop it at just the right moment to stack the tallest tower you can. Perfect drops score bonus points, and cartoon Abraham and Ava are cheering you on from the base.</p>
-          <p class="game-how">Tap the sky, hit DROP, or press SPACE when the parcel lines up with the tower top · 3 misses end the run</p>
-          <p class="game-note">The real playable version from the Leke Games space, running right here — press play and it runs on this page.</p>
-          <button type="button" class="btn btn-play-game" data-game="tower" data-label="▶ Play Leke Tower" aria-expanded="false" aria-controls="player-tower">▶ Play Leke Tower</button>
-        </div>
-        <div class="game-player" id="player-tower">
-          <iframe data-src="m7" title="Leke Tower — playable game" loading="lazy"></iframe>
-        </div>
-      </article>
-
-      <article class="game-card" data-game-name="Ava's Star Merge">
-        <img class="game-art" data-src="i9" alt="Cover art for Ava's Star Merge — cartoon Ava in a pink dress waving a star wand beside a glass jar full of smiling stars, moons and planets under a purple starry sky" loading="lazy" />
-        <div class="game-body">
-          <span class="status status-live">New — drop &amp; merge</span>
-          <h3>Ava's Star Merge</h3>
-          <p>Drop stars into the jar — matching pairs merge into bigger stars. Climb from Spark to Moon, Planet and Sun, all the way to the Galaxy, but don't let the pile cross the danger line.</p>
-          <p class="game-how">Drag to aim · tap, hit DROP or press SPACE to drop · Two matching stars merge into the next</p>
-          <p class="game-note">From the Leke Games space — press play and it runs right on this page.</p>
-          <button type="button" class="btn btn-play-game" data-game="star" data-label="▶ Play Ava's Star Merge" aria-expanded="false" aria-controls="player-star">▶ Play Ava's Star Merge</button>
-        </div>
-        <div class="game-player" id="player-star">
-          <iframe data-src="m8" title="Ava's Star Merge — playable game" loading="lazy"></iframe>
-        </div>
-      </article>
-
-      <article class="game-card" data-game-name="Ava's Orbit Hop">
-        <img class="game-art" data-src="orbitArt" alt="Illustration for Ava's Orbit Hop — cartoon Ava in a pink astronaut suit and bubble helmet riding a tiny comet rocket, waving a star wand as she hops between glowing orbit rings around a teal planet where cartoon Abraham waves up at her, with golden stars to collect and spiky shards to dodge" loading="lazy" />
-        <div class="game-body">
-          <span class="status status-live">New — one-tap orbit hop</span>
-          <h3>Ava's Orbit Hop</h3>
-          <p>The newest Leke game. Ava circles a little planet on two glowing rings — tap to hop her between the INNER and OUTER orbits, collect the stars as they come round, and dodge the spiky shards. You have 3 lives.</p>
-          <p class="game-how">Tap anywhere, hit SWITCH ORBIT, or press SPACE to hop rings · 3 lives · Grab hearts and shields when they come round</p>
-          <p class="game-note">The real playable version from the Leke Games space, running right here — press play and it runs on this page.</p>
-          <button type="button" class="btn btn-play-game" data-game="orbit" data-label="▶ Play Ava's Orbit Hop" aria-expanded="false" aria-controls="player-orbit">▶ Play Ava's Orbit Hop</button>
-        </div>
-        <div class="game-player" id="player-orbit">
-          <iframe data-src="orbitGame" title="Ava's Orbit Hop — playable game" loading="lazy"></iframe>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- LEKE MOVIES -->
-<section id="movies" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-tag">Leke Movies</span>
-      <h2>Leke Movies</h2>
-      <p>The film house of LekeTrade. We are building realistic AI-generated films — full stories told in minutes, as episodes of 5, 10 and 30 minutes — researched and made in-house, and always being improved. The first films are in production now and will land here when they are ready. Every other video we make lives under Leke Movies too, starting with Tiny Stories.</p>
-    </div>
-    <div class="movies-note"><b>In production:</b> full AI films &amp; episodes — complete stories, minutes long, never just seconds. Nothing is posted until it is a proper film worth your time.</div>
-    <h3 class="movies-sub">Tiny Stories, Big Lessons</h3>
-    <p class="movies-sub-note">Our TikTok Shorts — little stories from the LekeTrade house: the trades, the finds, the family moments, and the lesson inside each one. New Shorts land on TikTok and YouTube first.</p>
-    <div class="social-links">
-      <a class="btn social-btn" href="https://www.tiktok.com/@tinystoriesbiglesson" target="_blank" rel="noopener">TikTok · @tinystoriesbiglesson</a>
-      <a class="btn social-btn yt" href="https://www.youtube.com/@TinyStories-Big-Lessons" target="_blank" rel="noopener">YouTube · @TinyStories-Big-Lessons</a>
-    </div>
-    <div class="shorts-grid">
-      <article class="short-card">
-        <span class="status status-live">Latest Short</span>
-        <h3>The Zone Worked. Abraham Was Asleep</h3>
-        <p>The setup played out exactly as planned — while Abraham slept through it. The lesson: a good plan works even when you're not watching it.</p>
-        <div class="watch-row">
-          <a class="watch-btn yt" href="https://www.youtube.com/shorts/BcZBjXX6W2w" target="_blank" rel="noopener">Watch on YouTube</a>
-          <a class="watch-btn tt" href="https://www.tiktok.com/@tinystoriesbiglesson/video/7715396699405126914" target="_blank" rel="noopener">Watch on TikTok</a>
-        </div>
-      </article>
-
-      <article class="short-card">
-        <span class="status status-dev">Short</span>
-        <h3>Christmas Costs £1,681. Abraham Has £50</h3>
-        <p>The real cost of Christmas, counted honestly — against a £50 starting pot. The lesson: big seasons are beaten with small, early steps.</p>
-        <div class="watch-row">
-          <a class="watch-btn yt" href="https://www.youtube.com/shorts/to9zHXcWsXo" target="_blank" rel="noopener">Watch on YouTube</a>
-          <a class="watch-btn tt" href="https://www.tiktok.com/@tinystoriesbiglesson/video/7715152622063324438" target="_blank" rel="noopener">Watch on TikTok</a>
-        </div>
-      </article>
-
-      <article class="short-card">
-        <span class="status status-dev">Short</span>
-        <h3>Ava Opened All 24 Doors on Day One</h3>
-        <p>Twenty-four advent doors, one excited Ava, zero patience. The lesson: some joys won't wait — and that's half the fun of them.</p>
-        <div class="watch-row">
-          <a class="watch-btn yt" href="https://www.youtube.com/shorts/axOUvq8vRyo" target="_blank" rel="noopener">Watch on YouTube</a>
-          <a class="watch-btn tt" href="https://www.tiktok.com/@tinystoriesbiglesson/video/7714782478430375190" target="_blank" rel="noopener">Watch on TikTok</a>
-        </div>
-      </article>
-    </div>
-    <p style="color:var(--muted);margin-top:18px;font-size:.96rem">Follow <b style="color:#fff">@tinystoriesbiglesson</b> on TikTok or <b style="color:#fff">@TinyStories-Big-Lessons</b> on YouTube so the next story finds you.</p>
-  </div>
-</section>
-
-<!-- SERVICES -->
-<section id="services">
+</div></details>
+<details class="v9fold"><summary>🎨 Design services &amp; prices — Logo £25 · Flyer £15 · 5 posts £50</summary><div class="v9body"><section id="services">
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-tag">Leke Design — one door, open today</span>
@@ -2559,7 +2598,8 @@ footer a,.contact-band a{min-height:44px;display:inline-flex;align-items:center}
 </section>
 
 <!-- PROOF -->
-<section id="proof" style="padding-top:0">
+</div></details>
+<details class="v9fold"><summary>🏷️ Brand, local business &amp; how it works</summary><div class="v9body"><section id="proof" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-tag">The proof</span>
@@ -2626,7 +2666,8 @@ footer a,.contact-band a{min-height:44px;display:inline-flex;align-items:center}
 </section>
 
 <!-- FINDS -->
-<section class="finds" id="finds">
+</div></details>
+<details class="v9fold"><summary>🔎 Finds, Caerphilly &amp; what’s next</summary><div class="v9body"><section class="finds" id="finds">
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-tag">Buy &amp; sell</span>
@@ -2730,7 +2771,8 @@ footer a,.contact-band a{min-height:44px;display:inline-flex;align-items:center}
 </section>
 
 <!-- MEET THE TEAM -->
-<section id="team" style="padding-top:0">
+</div></details>
+<details class="v9fold"><summary>👥 Team &amp; questions</summary><div class="v9body"><section id="team" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-tag">Meet the team</span>
@@ -2939,6 +2981,8 @@ footer a,.contact-band a{min-height:44px;display:inline-flex;align-items:center}
   </div>
 </section>
 
+</div></details>
+<details class="v9fold"><summary>🏷️ Price Checker</summary><div class="v9pc"><p>Same tool, one tap away — check what your item could sell for.</p><p><button type="button" class="v9pcbtn" id="v9pcGo">Open Price Checker →</button></p></div></details>
 <footer>
   <div class="wrap">
     <p style="display:flex;align-items:center;gap:12px"><img data-src="i1" alt="" width="52" height="51" style="border-radius:12px;border:1px solid rgba(168,148,255,.5)" /><span><b>LekeTrade</b> — Finance &amp; P2P exchange at the centre · LekeSend · Lekemusiz · Leke Clothing · Leke Fitness · Leke Real Estate · Leke Finds · Leke Design · Leke Shorts · Tiny Games · Leke Club. Caerphilly, South Wales.</span></p>
@@ -4795,6 +4839,20 @@ document.querySelectorAll('[data-poster]').forEach(el=>{const v=IMG[el.dataset.p
 document.querySelectorAll('[data-img]').forEach(el=>{const v=IMG[el.dataset.img]||MEDIA[el.dataset.img];if(v)el.content=v});
 document.querySelectorAll('[data-video]').forEach(el=>{const v=MEDIA[el.dataset.video]||IMG[el.dataset.video];if(v)el.setAttribute('data-src',v)});
 document.querySelectorAll('style').forEach(s=>{let t=s.textContent;for(const k in MEDIA)t=t.split('__LEKE_'+k+'__').join(MEDIA[k]);for(const k in IMG)t=t.split('__LEKE_'+k+'__').join(IMG[k]);if(t!==s.textContent)s.textContent=t});
+</script>
+<script id="tobi-v9-js">
+(function(){
+function show(p){document.querySelectorAll('[data-v9p]').forEach(function(b){b.setAttribute('aria-selected',b.dataset.v9p===p)});document.querySelectorAll('.v9panel').forEach(function(x){x.classList.toggle('on',x.id==='v9panel-'+p)});}
+document.querySelectorAll('[data-v9p]').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.v9p)});});
+var oa=document.getElementById('v9openAll'),ca=document.getElementById('v9closeAll');
+if(oa)oa.onclick=function(){document.querySelectorAll('.v9fold').forEach(function(d){d.open=true})};
+if(ca)ca.onclick=function(){document.querySelectorAll('.v9fold').forEach(function(d){d.open=false})};
+var pc=document.getElementById('v9pcGo');if(pc)pc.onclick=function(){var t=document.getElementById('tab-price-checker');if(t){t.click();window.scrollTo(0,0);}};
+function reveal(el){if(!el)return;var p=el.closest('.v9panel');if(p)show(p.id.replace('v9panel-',''));var d=el.closest('details.v9fold');if(d)d.open=true;}
+function fromHash(){try{if(location.hash&&location.hash.length>1)reveal(document.querySelector(location.hash));}catch(e){}}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href');if(id.length>1){try{reveal(document.querySelector(id));}catch(err){}}});
+window.addEventListener('hashchange',fromHash);fromHash();
+})();
 </script>
 </body>
 </html>
