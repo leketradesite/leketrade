@@ -669,8 +669,7 @@
   section.widget-collapsed .band-keep{ grid-template-columns:1fr; }
   section.widget-collapsed .band-keep > div:first-child > p{ display:none !important; }
   section.widget-collapsed .band-keep .contact-list{ display:none !important; }
-  /* The hero is a <header>, not a <section> — folding it leaves the
-     eyebrow line and its Hide / Show button, everything else drops away. */
+  
   header.hero.widget-collapsed .hero-grid{ grid-template-columns:1fr; }
   header.hero.widget-collapsed .hero-art{ display:none !important; }
   header.hero.widget-collapsed .hero-grid > div:first-child > *:not(.hero-eyebrow):not(.widget-drop-btn){ display:none !important; }
@@ -1300,11 +1299,51 @@ footer a,.contact-band a{min-height:44px;display:inline-flex;align-items:center}
 <section id="family">
   <div class="wrap">
     <div class="sec-head">
-      <span class="sec-tag">The houses under LekeTrade</span>
+      <span class="sec-tag">The houses under LekeTrade · Open today first</span>
       <h2>One trade, many houses</h2>
       <p>Finance is the foundation. Each house below is a way that exchange shows up — sending at the centre, then music, fashion, fitness, property and finds, with design as one door among them.</p>
     </div>
     <div class="family-grid">
+      <article class="fam">
+        <div class="bar" style="background:var(--teal)"></div>
+        <span class="status status-live">Open now · One door</span>
+        <h3>Leke Design <small style="color:#3ddc97">Logos · Flyers · Posts</small></h3>
+        <p>One expression of the trade — the door that's open today, not the whole house. Design for normal, local business needs.</p>
+        <ul>
+          <li>Logo £25 · Flyer / poster / post £15</li>
+          <li>5-post pack £50 · Logo animation on request</li>
+          <li>48-hour delivery, 2 revisions included</li>
+        </ul>
+        <a class="fam-link" href="#services">See prices &amp; order ↓</a>
+      </article>
+
+      <article class="fam featured">
+        <div class="bar" style="background:#35b558"></div>
+        <span class="status status-live">Free · Live today</span>
+        <h3>Leke Picks <small style="color:#7be495">Free picks · Daily Top 5</small></h3>
+        <p>Free daily picks and a weekly ticket — no charge, no sign-up. Tap a pick to play it yourself with your own bookmaker.</p>
+        <ul>
+          <li>Daily Top 5 + weekly Top 5 ticket, updated every morning</li>
+          <li>Honest record shown plainly — no proven edge, never a promise of profit</li>
+          <li>Free web page — add it to your home screen like an app</li>
+        </ul>
+        <a class="fam-link" href="#picks">See today's picks ↓</a>
+      </article>
+
+      <article class="fam">
+        <div class="bar" style="background:#7c3aed"></div>
+        <span class="status status-live">Free · Play here</span>
+        <h3>Tiny Games <small style="color:#c4b0ff">Our own little games</small></h3>
+        <p><span data-games-count>Eight</span> games made in-house — a space shooter, a coin catcher, a dash game, a penalty shootout, a 3D adventure, a parcel-stacking tower, a star-merging jar and an orbit-hopping adventure — free to play right on this page.</p>
+        <ul>
+          <li>Abe Invaders — submitted to CrazyGames, awaiting review</li>
+          <li>Ava's Coin Catch — not yet submitted, playable here first</li>
+          <li>Abraham's Leke Dash, Leke Penalties, Ava's Avantasia, Leke Tower, Ava's Star Merge &amp; Ava's Orbit Hop — playable here and in the Leke Games space</li>
+          <li>No downloads, no sign-up — just press play</li>
+        </ul>
+        <a class="fam-link" href="#games">Play the games ↓</a>
+      </article>
+
       <article class="fam">
         <div class="bar" style="background:var(--blue)"></div>
         <span class="status status-live">Hunting now</span>
@@ -1371,32 +1410,6 @@ footer a,.contact-band a{min-height:44px;display:inline-flex;align-items:center}
         </ul>
         <a class="fam-link" href="https://muse.ai/s/leke-herbs-gg6tkyxmxbxaxfxe/vulzHn7MU3xt9XuL1i1g2W4XifwgjF0vEXqtLSzO9nc" target="_blank" rel="noopener">Visit Leke Herbs →</a>
         <a class="fam-link" style="margin-top:0" href="https://wa.me/447359751743?text=Hi%20LekeTrade%2C%20I%27m%20interested%20in%20Leke%20Herbs." target="_blank" rel="noopener">Register interest on WhatsApp →</a>
-      </article>
-
-      <article class="fam featured">
-        <div class="bar" style="background:#35b558"></div>
-        <span class="status status-live">Free · Live today</span>
-        <h3>Leke Picks <small style="color:#7be495">Free picks · Daily Top 5</small></h3>
-        <p>Free daily picks and a weekly ticket — no charge, no sign-up. Tap a pick to play it yourself with your own bookmaker.</p>
-        <ul>
-          <li>Daily Top 5 + weekly Top 5 ticket, updated every morning</li>
-          <li>Honest record shown plainly — no proven edge, never a promise of profit</li>
-          <li>Free web page — add it to your home screen like an app</li>
-        </ul>
-        <a class="fam-link" href="#picks">See today's picks ↓</a>
-      </article>
-
-      <article class="fam">
-        <div class="bar" style="background:var(--teal)"></div>
-        <span class="status status-live">Open now · One door</span>
-        <h3>Leke Design <small style="color:#3ddc97">Logos · Flyers · Posts</small></h3>
-        <p>One expression of the trade — the door that's open today, not the whole house. Design for normal, local business needs.</p>
-        <ul>
-          <li>Logo £25 · Flyer / poster / post £15</li>
-          <li>5-post pack £50 · Logo animation on request</li>
-          <li>48-hour delivery, 2 revisions included</li>
-        </ul>
-        <a class="fam-link" href="#services">See prices &amp; order ↓</a>
       </article>
 
       <article class="fam">
@@ -1475,20 +1488,6 @@ footer a,.contact-band a{min-height:44px;display:inline-flex;align-items:center}
           <p><b>Leke Points</b> — Earn points every time you buy from LekeTrade, refer a friend, or play our games. 100 points = £1 off your next order. Buy a flip or a design and you earn 5 points for every £1 you spend. Refer a friend who buys and you earn 200 points. Join Leke Club and you start with 50 points. Points are for discounts on LekeTrade only — they are not money and cannot be cashed out. Ask us on WhatsApp any time and we will tell you your balance.</p>
         </div>
         <a class="fam-link" href="https://wa.me/447359751743?text=Hi%20LekeTrade%2C%20I%27m%20interested%20in%20Leke%20Club." target="_blank" rel="noopener">Register interest on WhatsApp →</a>
-      </article>
-
-      <article class="fam">
-        <div class="bar" style="background:#7c3aed"></div>
-        <span class="status status-live">Free · Play here</span>
-        <h3>Tiny Games <small style="color:#c4b0ff">Our own little games</small></h3>
-        <p><span data-games-count>Eight</span> games made in-house — a space shooter, a coin catcher, a dash game, a penalty shootout, a 3D adventure, a parcel-stacking tower, a star-merging jar and an orbit-hopping adventure — free to play right on this page.</p>
-        <ul>
-          <li>Abe Invaders — submitted to CrazyGames, awaiting review</li>
-          <li>Ava's Coin Catch — not yet submitted, playable here first</li>
-          <li>Abraham's Leke Dash, Leke Penalties, Ava's Avantasia, Leke Tower, Ava's Star Merge &amp; Ava's Orbit Hop — playable here and in the Leke Games space</li>
-          <li>No downloads, no sign-up — just press play</li>
-        </ul>
-        <a class="fam-link" href="#games">Play the games ↓</a>
       </article>
 
       <article class="fam" id="pantry">
@@ -1607,7 +1606,7 @@ footer a,.contact-band a{min-height:44px;display:inline-flex;align-items:center}
   <div class="wrap">
     <div class="widget-home-head">
       <div><span class="sec-tag">Your LekeTrade widgets</span><h2>Tap a widget to jump straight there</h2></div>
-      <p>The main widgets are the Leke houses — press one to jump. The money converter sits underneath as a small extra, not a widget. Use the Hide / Show button on any section to drop its information down or fold it away.</p>
+      <p>The main widgets are the Leke houses — press one to jump. The money converter sits underneath as a small extra, not a widget.</p>
     </div>
     <div class="widget-grid">
       <a class="wgt wgt-orange" href="#finds"><span class="wgt-icon">◎</span><b>Leke Finds</b><span>Trainers &amp; branded clothing — we hunt to order</span><small>Buy &amp; sell</small></a>
@@ -4095,56 +4094,7 @@ footer a,.contact-band a{min-height:44px;display:inline-flex;align-items:center}
      client code. */
 })();
 </script>
-<script>
-/* Widget drop-downs — press Hide / Show on any section (and the
-   hero) to fold its information away or drop it back down. Every
-   section gets a button: most sections carry it in their .sec-head;
-   the widget launcher uses its own head; the two split-layout
-   sections (Who it's for, Local & proud) and the closing contact
-   band have no .sec-head, so the button sits under their heading
-   and those blocks are marked keep-visible so folding hides only
-   their body content. All sections start open, so the full page
-   is visible on desktop and phone. */
-(function(){
-  function addToggle(host, root, afterEl){
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "widget-drop-btn";
-    btn.setAttribute("aria-expanded", "true");
-    btn.textContent = "Hide ↑";
-    btn.addEventListener("click", function(){
-      var closed = root.classList.toggle("widget-collapsed");
-      btn.setAttribute("aria-expanded", closed ? "false" : "true");
-      btn.textContent = closed ? "Show ↓" : "Hide ↑";
-    });
-    if (afterEl && afterEl.parentNode === host){
-      host.insertBefore(btn, afterEl.nextSibling);
-    } else {
-      host.appendChild(btn);
-    }
-  }
-
-  /* Tobi v7: hero Hide retired; section toggles remain. */
-
-  document.querySelectorAll("section").forEach(function(sec){
-    var head = sec.querySelector(".sec-head") || sec.querySelector(".widget-home-head");
-    if (head){ addToggle(head, sec); return; }
-    var split = sec.querySelector(".split");
-    if (split){
-      split.classList.add("split-keep");
-      var splitText = split.querySelector(":scope > div");
-      if (splitText) addToggle(splitText, sec, splitText.querySelector("h2"));
-      return;
-    }
-    var band = sec.querySelector(".contact-band");
-    if (band){
-      band.classList.add("band-keep");
-      var bandText = band.querySelector(":scope > div:first-child");
-      if (bandText) addToggle(bandText, sec, bandText.querySelector("h2"));
-    }
-  });
-})();
-</script>
+<!-- Section toggles retired 13 Dec -->
 <script>
 /* ============================================================
    MEET THE TEAM — ask a question, routed to a department.
