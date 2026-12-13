@@ -11,91 +11,131 @@
 body{background:linear-gradient(165deg,#04120a,#061a10 45%,#0d3b22);min-height:100dvh;color:#10233f;padding:18px 14px 44px}
 .wrap{max-width:430px;margin:0 auto}
 .rainbow{height:8px;border-radius:99px;background:linear-gradient(90deg,#29b6f6,#ec407a,#ab47bc,#ffa726,#66bb6a,#ef5350);margin-bottom:18px}
-h1{color:#fff;font-size:31px;line-height:1.15;letter-spacing:.3px}
-h1 .l1{color:#29b6f6}h1 .l2{color:#ec407a}h1 .l3{color:#ffa726}h1 .l4{color:#66bb6a}
-.sub{color:#d7f0e0;margin:8px 0 18px;font-size:16px;line-height:1.45}
+h1{color:#fff;font-size:31px;line-height:1.15}
+h1 .l1{color:#29b6f6}h1 .l2{color:#ec407a}h1 .l4{color:#66bb6a}
+.sub{color:#d7f0e0;margin:8px 0 16px;font-size:16px;line-height:1.45}
 .card{background:#eef8f1;border-radius:22px;padding:20px 18px;box-shadow:0 14px 34px rgba(0,0,0,.4)}
-.iconrow{display:flex;align-items:center;gap:14px;margin-bottom:6px}
-.iconrow img{width:72px;height:72px;border-radius:18px;box-shadow:0 6px 16px rgba(0,0,0,.28)}
-.iconrow b{font-size:20px;color:#0d3b22}
-.iconrow span{display:block;font-size:14px;color:#3c5a47;margin-top:2px}
-.bigbtn{display:block;width:100%;border:0;border-radius:16px;padding:18px;font-size:20px;font-weight:800;cursor:pointer;background:#16a34a;color:#fff;box-shadow:0 8px 20px rgba(22,163,74,.45);margin:16px 0 6px}
-.bigbtn:active{transform:scale(.98)}
-.bigbtn[disabled]{background:#9db8a7;box-shadow:none}
-.step{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid #cfe8d8;border-radius:16px;padding:14px;margin-top:12px}
-.num{flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:#0d3b22;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:17px}
-.step p{font-size:17px;line-height:1.4;color:#17301f}
-.step b{color:#0d3b22}
-.shareico{display:inline-block;vertical-align:-4px}
-.arrow{text-align:center;font-size:26px;color:#16a34a;margin-top:8px;animation:bounce 1.4s infinite}
-@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
-.note{font-size:14px;color:#3c5a47;line-height:1.5;margin-top:14px}
-.warn{background:#fff7e6;border:2px solid #ffd28a}
+.iconrow{display:flex;align-items:center;gap:14px}
+.iconrow img{width:64px;height:64px;border-radius:16px;box-shadow:0 6px 16px rgba(0,0,0,.28)}
+.iconrow b{font-size:20px;color:#0d3b22}.iconrow span{display:block;font-size:14px;color:#3c5a47;margin-top:2px}
+.switch{display:flex;gap:8px;margin:18px 0 4px;background:#d9ecdf;border-radius:16px;padding:6px}
+.switch button{flex:1;border:0;border-radius:12px;padding:14px 6px;font-size:17px;font-weight:800;background:transparent;color:#0d3b22;cursor:pointer;min-height:52px}
+.switch button[aria-pressed="true"]{background:#0d3b22;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.detect{font-size:14px;color:#3c5a47;margin-top:8px;text-align:center}
+.bigbtn{display:block;width:100%;border:0;border-radius:16px;padding:18px;font-size:20px;font-weight:800;cursor:pointer;background:#16a34a;color:#fff;box-shadow:0 8px 20px rgba(22,163,74,.45);margin:14px 0 6px;text-align:center;text-decoration:none;min-height:60px}
+.bigbtn:active{transform:scale(.98)}.bigbtn[disabled]{background:#9db8a7;box-shadow:none}
+.step{background:#fff;border:2px solid #cfe8d8;border-radius:18px;padding:16px 14px;margin-top:14px}
+.stephead{display:flex;gap:12px;align-items:flex-start}
+.num{flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:#0d3b22;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px}
+.step p{font-size:17px;line-height:1.4;color:#17301f}.step b{color:#0d3b22}
+.note{font-size:14px;color:#3c5a47;line-height:1.5;margin-top:12px}
+.warn{background:#fff7e6;border-color:#ffd28a}
+/* illustrated phone mockup */
+.phone{width:196px;margin:14px auto 4px;background:#111;border-radius:30px;padding:9px;box-shadow:0 12px 26px rgba(0,0,0,.35)}
+.screen{background:#f6fbf7;border-radius:23px;overflow:hidden;min-height:300px;display:flex;flex-direction:column;position:relative}
+.notch{width:74px;height:16px;background:#111;border-radius:0 0 10px 10px;margin:0 auto}
+.urlbar{margin:10px 12px 0;background:#e4efe7;border-radius:10px;padding:7px 10px;font-size:11px;color:#3c5a47;text-align:center;white-space:nowrap;overflow:hidden}
+.miniapp{margin:14px 12px 0;text-align:center}
+.miniapp img{width:58px;height:58px;border-radius:14px;box-shadow:0 5px 12px rgba(0,0,0,.25)}
+.miniapp b{display:block;font-size:15px;color:#0d3b22;margin-top:6px}
+.miniapp span{font-size:11px;color:#3c5a47}
+.spacer{flex:1}
+.toolbar{display:flex;justify-content:space-around;align-items:center;background:#eef3ef;border-top:1px solid #d5e2d9;padding:10px 4px 14px;font-size:19px;color:#5b7263}
+.menu{margin:12px;background:#fff;border:1px solid #dbe7de;border-radius:14px;box-shadow:0 8px 18px rgba(0,0,0,.14);overflow:hidden}
+.menu div{padding:11px 13px;font-size:13.5px;color:#17301f;border-bottom:1px solid #edf3ee;display:flex;gap:9px;align-items:center}
+.menu div:last-child{border-bottom:0}
+.sheet{margin:auto 0 0;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -8px 22px rgba(0,0,0,.16);padding:10px 0 14px}
+.grab{width:42px;height:5px;border-radius:99px;background:#c9d6cd;margin:0 auto 8px}
+.dialog{margin:64px 16px 0;background:#fff;border-radius:18px;box-shadow:0 14px 30px rgba(0,0,0,.25);padding:18px 16px;text-align:center}
+.dialog img{width:52px;height:52px;border-radius:13px}
+.dialog b{display:block;font-size:16px;color:#0d3b22;margin:7px 0 3px}
+.dialog span{font-size:12px;color:#3c5a47}
+.dialog .row{display:flex;gap:8px;margin-top:14px}
+.dialog .row span{flex:1;padding:11px;border-radius:11px;font-size:14px;font-weight:700;background:#eef3ef;color:#0d3b22}
+.dialog .row .go{background:#16a34a;color:#fff}
+.toprow{display:flex;justify-content:space-between;align-items:center;padding:12px 14px 0;font-size:14px;color:#0d3b22;font-weight:700}
+.toprow .add{color:#16a34a;font-size:16px}
+.homegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;padding:20px 16px}
+.homegrid i{display:block;height:34px;border-radius:9px;background:#dfe9e1}
+.homegrid .me{background:#061a10;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.homegrid .me img{width:100%;height:100%;object-fit:cover}
+.tap{position:relative;outline:3px solid #16a34a;outline-offset:2px;border-radius:10px;background:#e7f7ec!important;color:#0d3b22!important;font-weight:800}
+.tap::after{content:"👆";position:absolute;right:-13px;bottom:-17px;font-size:21px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));animation:tapmove 1.3s infinite;z-index:3}
+@keyframes tapmove{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.12)}}
+.dots{display:flex;justify-content:center;gap:7px;margin-top:14px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#bcd8c5}.dots i.on{background:#16a34a}
 .qrbox{text-align:center;margin-top:20px;background:#fff;border-radius:20px;padding:18px}
 .qr{width:190px;height:190px;max-width:70vw}
 .qrbox p{font-size:15px;color:#17301f;margin-top:8px;line-height:1.4}
 .linkline{word-break:break-all;font-size:13px;color:#3c5a47;margin-top:6px}
 .hidden{display:none!important}
 .foot{color:#9fc7ae;font-size:13px;text-align:center;margin-top:18px;line-height:1.5}
+@media(prefers-reduced-motion:reduce){.tap::after{animation:none}}
 </style></head><body><div class="wrap">
 <div class="rainbow"></div>
 <h1>Put <span class="l1">Leke</span><span class="l2">Trade</span> on your <span class="l4">home screen</span></h1>
-<p class="sub">One link. The icon sits with your other apps, opens full-screen, and updates itself — no deleting, no reinstalling. Free, no sign-up needed.</p>
-
+<p class="sub">One link, any phone. Follow the pictures for your phone — the icon sits with your other apps, opens full-screen, and updates itself. Free, no sign-up, your details stay on your phone.</p>
 <div class="card">
-  <div class="iconrow">
-    <img src="icon.svg" alt="LekeTrade app icon">
-    <div><b>LekeTrade</b><span>Fitness · Movies · Games · Music · Picks &amp; more</span></div>
-  </div>
+  <div class="iconrow"><img src="icon.svg" alt="LekeTrade app icon">
+    <div><b>LekeTrade</b><span>Fitness · Movies · Games · Music · Picks &amp; more</span></div></div>
 
-  <!-- ANDROID / CHROME: real one-tap install -->
-  <section id="view-android" class="hidden">
-    <button class="bigbtn" id="installBtn">📲 Install LekeTrade</button>
-    <p class="note" id="androidNote">Tap Install, then tap <b>Install</b> again on the little box Chrome shows. That's it — the icon lands on your home screen.</p>
-    <div id="androidFallback" class="hidden">
-      <div class="step"><div class="num">1</div><p>Tap the <b>⋮ menu</b> at the top of Chrome.</p></div>
-      <div class="step"><div class="num">2</div><p>Tap <b>Install app</b> (or <b>Add to Home screen</b>), then <b>Install</b>.</p></div>
-    </div>
-  </section>
-
-  <!-- IPHONE: Apple allows no automatic install; clearest possible 2 taps -->
-  <section id="view-ios" class="hidden">
-    <p class="note" style="margin-top:6px">On iPhone, Apple makes you tap it yourself — nobody can do it for you, whatever they promise. Three quick taps:</p>
-    <div class="step"><div class="num">1</div><p>Tap the <b>Share</b> button
-      <svg class="shareico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0d3b22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 13v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></svg>
-      at the bottom of Safari.</p></div>
-    <div class="step"><div class="num">2</div><p>Scroll down, tap <b>Add to Home Screen</b>, then <b>Add</b>. Can't see it? Bottom of the list → <b>Edit Actions</b> → turn it on.</p></div>
-    <div class="arrow">⬇</div>
-    <p class="note">The Share button is down there, at the bottom of your screen.</p>
-  </section>
-
-  <!-- IN-APP BROWSER: install blocked, escape first -->
   <section id="view-inapp" class="hidden">
-    <div class="step warn"><div class="num">!</div><p>You're inside <b id="inappName">another app</b>. It won't let the icon save from here — one escape tap first:</p></div>
-    <div class="step"><div class="num">1</div><p>Tap <b>•••</b> (top corner) → <b id="escapeHow">Open in Safari</b>.</p></div>
-    <div class="step"><div class="num">2</div><p>Then follow the simple steps this page shows you there.</p></div>
-    <button class="bigbtn" id="copyBtn">Copy the link</button>
-    <p class="note">Or copy the link and paste it into Safari/Chrome yourself.</p>
+    <div class="step warn"><div class="stephead"><div class="num">!</div><p>You're inside <b id="inappName">another app</b> — it won't let the icon save from here. One escape tap first:</p></div>
+    <div class="phone" aria-hidden="true"><div class="screen"><div class="notch"></div><div class="toprow"><span style="font-weight:400;color:#5b7263">✕</span><span style="font-size:12px">LekeTrade</span><span class="tap" style="padding:2px 9px">•••</span></div><div class="urlbar">🔒 leketradesite.github.io</div><div class="miniapp"><img src="icon.svg" alt=""><b>LekeTrade</b><span>Fitness · Games · Music · more</span></div><div class="spacer"></div></div></div>
+    <p class="note">Tap <b>•••</b> in the top corner → <b id="escapeHow">Open in Safari</b>. Then follow the pictures below.</p></div>
   </section>
 
-  <!-- DESKTOP / OTHER -->
-  <section id="view-other" class="hidden">
-    <p class="note" style="margin-top:6px">Open this page on your phone to put the icon on it — or scan the code below with your phone camera.</p>
-    <a class="bigbtn" style="text-align:center;text-decoration:none" href="https://leketradesite.github.io/leketrade/fitness/">Open LekeTrade</a>
+  <div class="switch" role="group" aria-label="Choose your phone">
+    <button id="tab-ios" type="button" aria-pressed="false">🍎 iPhone</button>
+    <button id="tab-android" type="button" aria-pressed="false">🤖 Android</button>
+  </div>
+  <p class="detect" id="detectLine">Showing the steps for your phone. Wrong phone? Tap the other one.</p>
+
+  <section id="view-ios" class="hidden">
+    <p class="note">On iPhone, Apple makes you tap it yourself — no link can install automatically, whatever anyone promises. Three quick taps, pictured:</p>
+    
+<div class="step"><div class="stephead"><div class="num">1</div><p>Tap the <b>Share</b> button at the <b>bottom of Safari</b> — the square with the arrow pointing up.</p></div>
+<div class="phone" aria-hidden="true"><div class="screen"><div class="notch"></div><div class="urlbar">🔒 leketradesite.github.io</div><div class="miniapp"><img src="icon.svg" alt=""><b>LekeTrade</b><span>Fitness · Games · Music · more</span></div><div class="spacer"></div><div class="toolbar"><span>‹</span><span>›</span><span class="tap" style="padding:4px 9px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 13v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></svg></span><span>📖</span><span>▦</span></div></div></div></div>
+<div class="step"><div class="stephead"><div class="num">2</div><p>A list pops up. Scroll down and tap <b>Add to Home Screen</b>.</p></div>
+<div class="phone" aria-hidden="true"><div class="screen"><div class="notch"></div><div class="spacer"></div><div class="sheet"><div class="grab"></div><div class="menu" style="margin:4px 12px"><div>📋 Copy</div><div>🔖 Add Bookmark</div><div class="tap">➕ Add to Home Screen</div><div>🖨️ Print</div></div></div></div></div>
+<p class="note">Can't see <b>Add to Home Screen</b>? Scroll to the very bottom of the list → <b>Edit Actions</b> → tap the green <b>+</b> beside it, then try again.</p></div>
+<div class="step"><div class="stephead"><div class="num">3</div><p>Tap <b>Add</b> at the top right. Done — the LekeTrade icon is on your home screen with your other apps.</p></div>
+<div class="phone" aria-hidden="true"><div class="screen"><div class="notch"></div><div class="toprow"><span style="color:#5b7263;font-weight:400">Cancel</span><span>Add to Home Screen</span><span class="tap add" style="padding:3px 9px">Add</span></div><div class="miniapp"><img src="icon.svg" alt=""><b>LekeTrade</b><span>leketradesite.github.io</span></div><div class="spacer"></div></div></div>
+<div class="phone" aria-hidden="true"><div class="screen"><div class="notch"></div><div class="homegrid"><i></i><i></i><i></i><i></i><i></i><i class="me tap"><img src="icon.svg" alt=""></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="spacer"></div><p style="text-align:center;font-size:12px;color:#3c5a47;padding-bottom:16px">Tap the icon — it opens full-screen 🎉</p></div></div></div>
+<div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+
   </section>
+  <section id="view-android" class="hidden">
+<button class="bigbtn" id="installBtn">📲 Install LekeTrade</button>
+<p class="note" id="androidNote" style="text-align:center">Tap <b>Install</b>, then tap <b>Install</b> again on the little box Chrome shows — like this:</p>
+<div class="step"><div class="stephead"><div class="num">1</div><p>Chrome shows this box. Tap <b>Install</b>.</p></div>
+<div class="phone" aria-hidden="true"><div class="screen"><div class="notch"></div><div class="dialog"><img src="icon.svg" alt=""><b>Install LekeTrade?</b><span>leketradesite.github.io</span><div class="row"><span>Cancel</span><span class="go tap">Install</span></div></div><div class="spacer"></div></div></div></div>
+<div id="androidFallback">
+<p class="note" style="text-align:center;margin-top:18px"><b>No box appeared?</b> Use Chrome's menu instead — three taps:</p>
+<div class="step"><div class="stephead"><div class="num">1</div><p>Tap the <b>⋮ three dots</b> at the top right of Chrome.</p></div>
+<div class="phone" aria-hidden="true"><div class="screen"><div class="notch"></div><div class="urlbar" style="display:flex;justify-content:space-between;align-items:center"><span>🔒 leketradesite.github.io</span><span class="tap" style="padding:1px 8px;font-size:17px">⋮</span></div><div class="miniapp"><img src="icon.svg" alt=""><b>LekeTrade</b><span>Fitness · Games · Music · more</span></div><div class="spacer"></div></div></div></div>
+<div class="step"><div class="stephead"><div class="num">2</div><p>Tap <b>Install app</b> (on some phones it says <b>Add to Home screen</b>).</p></div>
+<div class="phone" aria-hidden="true"><div class="screen"><div class="notch"></div><div class="menu" style="margin:14px 12px 0 auto;width:78%"><div>↻ Reload</div><div>⭐ Add bookmark</div><div class="tap">📲 Install app</div><div>⚙️ Settings</div></div><div class="spacer"></div></div></div></div>
+<div class="step"><div class="stephead"><div class="num">3</div><p>Tap <b>Install</b> to confirm. Done — the icon lands on your home screen.</p></div>
+<div class="phone" aria-hidden="true"><div class="screen"><div class="notch"></div><div class="homegrid"><i></i><i></i><i></i><i></i><i></i><i class="me tap"><img src="icon.svg" alt=""></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="spacer"></div><p style="text-align:center;font-size:12px;color:#3c5a47;padding-bottom:16px">Tap the icon — it opens full-screen 🎉</p></div></div></div>
+</div>
+<div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+</section>
 
   <section id="view-done" class="hidden">
-    <div class="step"><div class="num">✓</div><p><b>You're in.</b> LekeTrade is on your home screen — open it from the icon from now on.</p></div>
-    <a class="bigbtn" style="text-align:center;text-decoration:none" href="https://leketradesite.github.io/leketrade/fitness/">Open LekeTrade</a>
+    <div class="step"><div class="stephead"><div class="num">✓</div><p><b>You're in.</b> LekeTrade is on your home screen — open it from the icon from now on.</p></div></div>
+    <a class="bigbtn" href="https://leketradesite.github.io/leketrade/fitness/">Open LekeTrade</a>
   </section>
-</div>
 
+  <button class="bigbtn" id="copyBtn" style="background:#0d3b22;box-shadow:none">🔗 Copy the install link</button>
+  <p class="note" style="text-align:center">Send the link to anyone — it shows the right pictures for their phone, iPhone or Android.</p>
+</div>
 <div class="qrbox">
   <svg class="qr" role="img" aria-label="QR code to open the LekeTrade install page" xmlns="http://www.w3.org/2000/svg" width="222" height="222" class="segno"><g transform="scale(6)"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#061a10" d="M2 2.5h7m2 0h2m1 0h1m1 0h1m2 0h2m1 0h2m4 0h7m-33 1h1m5 0h1m1 0h1m2 0h1m2 0h1m2 0h2m1 0h1m1 0h1m1 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m4 0h1m1 0h1m3 0h2m4 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m1 0h3m3 0h1m4 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m3 0h1m1 0h2m2 0h2m1 0h3m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h1m2 0h1m4 0h1m3 0h1m4 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h3m3 0h1m-25 1h1m5 0h1m1 0h2m3 0h3m1 0h1m1 0h1m2 0h2m1 0h2m2 0h3m-32 1h3m2 0h1m3 0h1m1 0h6m1 0h2m1 0h3m4 0h3m-28 1h1m2 0h1m3 0h1m1 0h1m1 0h2m6 0h1m5 0h1m1 0h2m-32 1h2m1 0h1m3 0h1m3 0h1m3 0h1m2 0h1m1 0h1m4 0h1m1 0h4m-31 1h1m2 0h1m2 0h5m2 0h3m3 0h2m2 0h2m1 0h2m-27 1h2m4 0h1m1 0h2m2 0h1m1 0h2m1 0h3m2 0h1m2 0h2m1 0h4m-33 1h2m1 0h5m2 0h1m1 0h4m1 0h1m2 0h2m2 0h8m-32 1h1m4 0h1m1 0h1m1 0h1m3 0h1m2 0h1m3 0h1m2 0h1m1 0h1m2 0h3m1 0h1m-33 1h3m1 0h1m1 0h2m1 0h2m3 0h1m2 0h1m1 0h2m1 0h1m1 0h2m1 0h2m3 0h1m-33 1h1m1 0h1m1 0h1m2 0h3m1 0h1m2 0h3m1 0h3m2 0h1m2 0h1m2 0h2m1 0h1m-30 1h1m2 0h8m1 0h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h2m1 0h1m-33 1h1m1 0h1m1 0h1m5 0h2m1 0h2m1 0h1m5 0h3m3 0h5m-31 1h2m2 0h3m1 0h1m3 0h2m1 0h1m1 0h1m2 0h4m2 0h2m1 0h2m-33 1h6m4 0h1m1 0h4m1 0h3m3 0h1m3 0h2m-29 1h1m1 0h1m2 0h2m1 0h1m1 0h3m2 0h1m2 0h1m1 0h3m2 0h3m1 0h1m1 0h1m-32 1h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h3m2 0h2m2 0h1m3 0h1m1 0h2m1 0h1m-33 1h2m2 0h3m1 0h1m4 0h2m5 0h1m3 0h6m-22 1h3m1 0h6m1 0h2m3 0h1m3 0h1m1 0h1m1 0h1m-33 1h7m2 0h1m2 0h1m2 0h1m4 0h1m2 0h2m1 0h1m1 0h1m1 0h1m-31 1h1m5 0h1m3 0h2m1 0h2m1 0h1m1 0h3m2 0h2m3 0h4m-32 1h1m1 0h3m1 0h1m2 0h1m3 0h2m2 0h1m4 0h1m1 0h6m1 0h2m-33 1h1m1 0h3m1 0h1m3 0h2m3 0h1m2 0h2m2 0h4m1 0h6m-33 1h1m1 0h3m1 0h1m4 0h2m2 0h3m1 0h1m1 0h1m2 0h2m1 0h2m1 0h3m-33 1h1m5 0h1m3 0h1m1 0h1m3 0h1m1 0h2m2 0h1m2 0h1m1 0h4m-31 1h7m1 0h2m1 0h1m1 0h2m2 0h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1"/></g></svg>
-  <p><b>Showing someone in person?</b><br>They point their phone camera at this code — it opens LekeTrade, ready to put on their home screen.</p>
+  <p><b>Showing someone in person?</b><br>They point their phone camera at this code — it opens this page, with the pictures for their phone.</p>
   <p class="linkline">leketradesite.github.io/leketrade/fitness/install.html</p>
 </div>
-<p class="foot">Free · your details stay on your phone · updates arrive by themselves.</p>
+<p class="foot">Free · no payment · no sign-up · your details stay on your phone · updates arrive by themselves.</p>
 </div>
 <script>
 (function(){
@@ -106,39 +146,46 @@ var standalone=matchMedia("(display-mode: standalone)").matches||navigator.stand
 var isIOS=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1);
 var isAndroid=/Android/i.test(ua);
 var inapp=/WhatsApp/i.test(ua)?"WhatsApp":/Instagram/i.test(ua)?"Instagram":/FBAN|FBAV|FB_IAB/i.test(ua)?"Facebook":/TikTok|musical_ly/i.test(ua)?"TikTok":/Twitter/i.test(ua)?"X":null;
-function show(id){["android","ios","inapp","other","done"].forEach(function(v){
-  document.getElementById("view-"+v).classList.toggle("hidden",v!==id);});}
-function auto(){
-  if(standalone){show("done");
-    /* Icon saved from install.html must land in the app, never back here. */
-    if(/install\.html$/.test(location.pathname))setTimeout(function(){location.replace("./");},900);
-    return;}
-  if(inapp){document.getElementById("inappName").textContent=inapp;
-    document.getElementById("escapeHow").textContent=isAndroid?"Open in Chrome":"Open in Safari";
-    return show("inapp");}
-  if(isAndroid)return show("android");
-  if(isIOS)return show("ios");
-  show("other");
+var tabIos=document.getElementById("tab-ios"),tabAnd=document.getElementById("tab-android");
+function showTab(which){
+  document.getElementById("view-ios").classList.toggle("hidden",which!=="ios");
+  document.getElementById("view-android").classList.toggle("hidden",which!=="android");
+  tabIos.setAttribute("aria-pressed",which==="ios"?"true":"false");
+  tabAnd.setAttribute("aria-pressed",which==="android"?"true":"false");
 }
-auto();
-/* Android: capture Chrome's real install prompt. Fires only when served from the
-   app origin with a valid manifest (icons as real files) over HTTPS. */
+tabIos.addEventListener("click",function(){showTab("ios");});
+tabAnd.addEventListener("click",function(){showTab("android");});
+if(standalone){
+  document.getElementById("view-done").classList.remove("hidden");
+  document.querySelector(".switch").classList.add("hidden");
+  document.getElementById("detectLine").classList.add("hidden");
+  if(/install\.html$/.test(location.pathname))setTimeout(function(){location.replace("./");},900);
+}else{
+  if(inapp){document.getElementById("view-inapp").classList.remove("hidden");
+    document.getElementById("inappName").textContent=inapp;
+    document.getElementById("escapeHow").textContent=isAndroid?"Open in Chrome":"Open in Safari";}
+  showTab(isAndroid?"android":"ios");
+  document.getElementById("detectLine").textContent=isAndroid?"🤖 Android detected — showing your steps. iPhone instead? Tap 🍎 above.":
+    isIOS?"🍎 iPhone detected — showing your steps. Android instead? Tap 🤖 above.":
+    "Pick your phone above — or scan the code below with your phone camera.";
+}
 var deferred=null;
 addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;
   var b=document.getElementById("installBtn");b.disabled=false;b.textContent="📲 Install LekeTrade";});
-addEventListener("appinstalled",function(){deferred=null;show("done");});
+addEventListener("appinstalled",function(){deferred=null;
+  document.getElementById("view-android").classList.add("hidden");
+  document.getElementById("view-ios").classList.add("hidden");
+  document.getElementById("view-done").classList.remove("hidden");});
 var btn=document.getElementById("installBtn");
 if(isAndroid&&!standalone){btn.disabled=true;btn.textContent="📲 Getting install ready…";
-  setTimeout(function(){if(!deferred){btn.disabled=false;btn.textContent="📲 Install LekeTrade";
-    document.getElementById("androidFallback").classList.remove("hidden");
-    document.getElementById("androidNote").textContent="If the Install box does not appear, use Chrome's menu:";}},2500);}
+  setTimeout(function(){if(!deferred){btn.disabled=false;btn.textContent="📲 Install LekeTrade";}},2500);}
 btn.addEventListener("click",async function(){
   if(deferred){deferred.prompt();var c=await deferred.userChoice;deferred=null;
-    if(c&&c.outcome==="accepted")show("done");return;}
-  document.getElementById("androidFallback").classList.remove("hidden");
+    if(c&&c.outcome==="accepted")document.getElementById("view-done").classList.remove("hidden");return;}
+  document.getElementById("androidFallback").scrollIntoView({behavior:"smooth"});
 });
 document.getElementById("copyBtn").addEventListener("click",async function(){
-  var b=this;try{await navigator.clipboard.writeText(APP);b.textContent="Copied ✓ — paste it in Safari/Chrome";}
+  var b=this;try{await navigator.clipboard.writeText(APP);b.textContent="Copied ✓ — send it to anyone";}
   catch(e){b.textContent=APP;}
 });
 })();
