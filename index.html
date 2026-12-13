@@ -4319,6 +4319,18 @@
     msg += " I want to hear about: " + (topics.length ? topics.join(", ") : "Everything") + ".";
     msg += " Please reach me by: " + viaEl.value + ".";
     msg += " I joined from the website and I know I can reply “remove me” anytime to leave the list.";
+    /* Tagged profile links (13 Dec 2026): if the visitor arrived
+       via a channel link (?utm_source=instagram etc.), carry the
+       channel in the join message so sign-ups can be counted by
+       channel. No analytics, no cookies, nothing stored. Visitors
+       without a tag get the exact same message as before. */
+    try {
+      var src = new URLSearchParams(window.location.search).get("utm_source");
+      if (src) {
+        src = src.toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 30);
+        if (src) msg += " (via " + src + ")";
+      }
+    } catch (e) {}
     return msg;
   }
   function renderJoin(){
