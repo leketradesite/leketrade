@@ -1416,8 +1416,8 @@ small{font-size:.9rem}
     <div class="picks-wrap" id="picksApp">
       <div class="picks-top">
         <div>
-          <div class="picks-date" id="picksDateLabel">Sunday · Updated today</div>
-          <div class="picks-date-big" id="picksDateBig">Sun 13 Dec 2026</div>
+          <div class="picks-date" id="picksDateLabel">Monday · Updated today</div>
+          <div class="picks-date-big" id="picksDateBig">Mon 14 Dec 2026</div>
           <p style="color:var(--muted);margin-top:8px;max-width:34rem">Daily Top 5 ranked by probability. Probabilities are estimates from market prices with the bookmaker margin removed — not guarantees.</p>
         </div>
         <div style="display:grid;gap:10px;justify-items:end">
@@ -1432,8 +1432,8 @@ small{font-size:.9rem}
 
       <div class="record-strip" aria-label="Honest record">
         <div class="record-box"><small>Frozen-season test</small><b>-5.45%</b> <span>ROI</span></div>
-        <div class="record-box"><small>Board so far</small><b>-0.42</b> <span>units</span></div>
-        <div class="record-box"><small>Record</small><b>57W – 10L</b> <span>67 settled picks</span></div>
+        <div class="record-box"><small>Board so far</small><b>-0.09</b> <span>units</span></div>
+        <div class="record-box"><small>Record</small><b>62W – 10L</b> <span>72 settled picks</span></div>
         <div class="record-box"><small>Taps today (this device)</small><b id="totalTaps">0</b> <span id="tapHint">tap a pick below</span></div>
       </div>
 
@@ -1444,12 +1444,14 @@ small{font-size:.9rem}
         </div>
         <button type="button" class="live-refresh" id="liveRefresh">↻ Refresh scores</button>
       </div>
-      <p class="live-summary" id="liveSummary" aria-live="polite">When a match reaches full time, its pick is marked <b>✓ Correct</b> or <b>✗ Wrong</b> from the final score — automatically, right on the pick.</p>
+      <p class="live-summary" id="liveSummary" aria-live="polite">Monday's Daily Top 5 is not issued yet — picks update every morning, so check back later today.</p>
 
       <div class="picks-grid">
         <div>
           <h3 style="color:#fff;font-size:1.15rem;margin-bottom:12px">Daily Top 5 — tap to play</h3>
-          <div class="pick-list" id="dailyList"></div>
+          <div class="pick-list" id="dailyList">
+            <p class="home-hint" style="margin-top:0"><b>Monday's Daily Top 5 is not issued yet.</b> Picks update every morning — check back later today. Sunday's settled ticket is in Tickets &amp; Results below.</p>
+          </div>
           <p class="home-hint"><b>Played a pick?</b> Tapping just counts your tap on this device so we can see which picks people use, and marks it green for you. It does <b>not</b> place a bet — open your own bookmaker app and place it there if you choose to.</p>
         </div>
 
@@ -1538,52 +1540,52 @@ small{font-size:.9rem}
           </div>
         </details>
 
-        <details class="ticket-block">
-          <summary aria-label="Sunday 13 December daily ticket LP-20261213-D, pending. Tap to open or close.">
+        <details class="ticket-block" open>
+          <summary aria-label="Sunday 13 December daily ticket LP-20261213-D, all five correct. Tap to open or close.">
             <span class="ticket-when">
               <b>Sun 13 Dec — Daily Top 5</b>
-              <span>Ticket LP-20261213-D · 5 games · To play</span>
+              <span>Ticket LP-20261213-D · 5 games · All five correct</span>
             </span>
-            <span class="mini-seal seal-pending" aria-hidden="true">◷</span>
+            <span class="mini-seal" aria-hidden="true">✓</span>
             <span class="ticket-chevron" aria-hidden="true">⌄</span>
           </summary>
           <div class="ticket-body">
             <ul class="ticket-games">
               <li>
-                <span class="game-mark mark-wait" aria-label="Pending">◷</span>
-                <span class="game-main"><b>PSV Eindhoven</b><span>Daily Top 5 · Sun 13 Dec</span></span>
-                <span class="game-score">—<small>To play</small></span>
+                <span class="game-mark mark-ok" aria-label="Correct">✓</span>
+                <span class="game-main"><b>PSV Eindhoven — win or draw (1X)</b><span>PSV Eindhoven vs Telstar · Odds 1.07</span></span>
+                <span class="game-score">4–1<small>Full time</small></span>
               </li>
               <li>
-                <span class="game-mark mark-wait" aria-label="Pending">◷</span>
-                <span class="game-main"><b>Bodø/Glimt</b><span>Daily Top 5 · Sun 13 Dec</span></span>
-                <span class="game-score">—<small>To play</small></span>
+                <span class="game-mark mark-ok" aria-label="Correct">✓</span>
+                <span class="game-main"><b>Bodø/Glimt — win or draw (1X)</b><span>Bodø/Glimt vs Sarpsborg FK · Odds 1.06</span></span>
+                <span class="game-score">Won<small>Full time</small></span>
               </li>
               <li>
-                <span class="game-mark mark-wait" aria-label="Pending">◷</span>
-                <span class="game-main"><b>AEK Athens</b><span>Daily Top 5 · Sun 13 Dec</span></span>
-                <span class="game-score">—<small>To play</small></span>
+                <span class="game-mark mark-ok" aria-label="Correct">✓</span>
+                <span class="game-main"><b>AEK Athens — win or draw (1X)</b><span>AEK Athens vs Volos NFC · Odds 1.07</span></span>
+                <span class="game-score">Won<small>Full time</small></span>
               </li>
               <li>
-                <span class="game-mark mark-wait" aria-label="Pending">◷</span>
-                <span class="game-main"><b>Real Madrid</b><span>Daily Top 5 · Sun 13 Dec</span></span>
-                <span class="game-score">—<small>To play</small></span>
+                <span class="game-mark mark-ok" aria-label="Correct">✓</span>
+                <span class="game-main"><b>Real Madrid — win or draw (1X)</b><span>Real Madrid vs Osasuna · Odds 1.06</span></span>
+                <span class="game-score">5–0<small>Full time</small></span>
               </li>
               <li>
-                <span class="game-mark mark-wait" aria-label="Pending">◷</span>
-                <span class="game-main"><b>Porto</b><span>Daily Top 5 · Sun 13 Dec</span></span>
-                <span class="game-score">—<small>To play</small></span>
+                <span class="game-mark mark-ok" aria-label="Correct">✓</span>
+                <span class="game-main"><b>FC Porto — win or draw (1X)</b><span>FC Porto vs Estrela · Odds 1.07</span></span>
+                <span class="game-score">3–2<small>Full time</small></span>
               </li>
             </ul>
             <div class="seal-row">
-              <div class="wax-seal seal-pending" role="img" aria-label="Wax seal stamped PENDING — Sunday's games are still to play">
+              <div class="wax-seal" role="img" aria-label="Wax seal stamped CORRECT — all five games correct">
                 <span class="seal-in">
                   <span class="seal-stars" aria-hidden="true">★★★</span>
-                  <span class="seal-word">PENDING</span>
-                  <span class="seal-sub">To play</span>
+                  <span class="seal-word">CORRECT</span>
+                  <span class="seal-sub">All five</span>
                 </span>
               </div>
-              <p class="seal-caption">Sealed pending — the stamp changes when Sunday's games are done.</p>
+              <p class="seal-caption">Sealed correct — every game on Sunday's ticket landed.</p>
             </div>
           </div>
         </details>
@@ -1670,38 +1672,38 @@ small{font-size:.9rem}
 
     <div class="news-wrap">
       <div class="news-top">
-        <span class="news-updated">Updated Sun 13 Dec 2026</span>
+        <span class="news-updated">Updated Mon 14 Dec 2026</span>
       </div>
       <ul class="news-list">
         <li class="news-item">
-          <div class="news-meta"><span class="news-cat">Football</span><span class="news-date">12 Dec 2026</span></div>
-          <h3>Wasteful Liverpool need final-third solution after Leeds stalemate</h3>
-          <p>Liverpool were held 0-0 by Leeds at Anfield on Saturday, winless in three, third on 26 points, with captain Virgil van Dijk out injured.</p>
-          <a class="news-src" href="https://www.reuters.com/sports/soccer/wasteful-liverpool-need-final-third-solution-after-leeds-stalemate-2026-12-12/" target="_blank" rel="noopener">Read at Reuters →</a>
+          <div class="news-meta"><span class="news-cat">Football</span><span class="news-date">13 Dec 2026</span></div>
+          <h3>Unwanted goalless tally: Florian Wirtz penalty incident sparks anger at Liverpool</h3>
+          <p>Liverpool drew 0-0 with Leeds at Anfield, winless in three, with a Wirtz penalty appeal waved away.</p>
+          <a class="news-src" href="https://www.livescore.com/en/news/football/premier-league/unwanted-goalless-tally-florian-wirtz-penalty-incident-sparks-anger-at-liverpool-goal/" target="_blank" rel="noopener">Read at LiveScore →</a>
         </li>
         <li class="news-item">
-          <div class="news-meta"><span class="news-cat">Markets</span><span class="news-date">11 Dec 2026</span></div>
-          <h3>FTSE 100 snaps two-week run as oil slump hits BP and Shell</h3>
-          <p>The FTSE 100 closed down 0.79% at 10,790.92 on Friday 11 December as Brent fell more than 5% to about $85; Bank of England decision due Thursday 17 December.</p>
-          <a class="news-src" href="https://financetimes.uk/markets/ftse-100-snaps-two-week-run-oil-slump-hits-bp-shell-brent-85" target="_blank" rel="noopener">Read at Finance Times →</a>
+          <div class="news-meta"><span class="news-cat">Markets</span><span class="news-date">13 Dec 2026</span></div>
+          <h3>Bank of England expected to raise rates to 4.25%</h3>
+          <p>The Bank is expected to lift base rate by 0.25 points to 4.25% on Thursday 17 December, a second increase in as many months.</p>
+          <a class="news-src" href="https://www.verapips.com/news/bank-of-england-expected-to-raise-rates-to-4-25/" target="_blank" rel="noopener">Read at Verapips →</a>
         </li>
         <li class="news-item">
-          <div class="news-meta"><span class="news-cat">Crypto</span><span class="news-date">12 Dec 2026</span></div>
-          <h3>Bitcoin rebounds toward $48,000 as it closes in on snapping nine-week slide</h3>
-          <p>Bitcoin rose 2.3% to about $47,700 on Saturday; a Sunday close above $46,492 would end nine straight weekly declines.</p>
-          <a class="news-src" href="https://www.coindesk.com/markets/2026/12/12/bitcoin-rebounds-toward-usd48-000-as-it-closes-in-on-snapping-nine-week-slide" target="_blank" rel="noopener">Read at CoinDesk →</a>
+          <div class="news-meta"><span class="news-cat">Crypto</span><span class="news-date">13 Dec 2026</span></div>
+          <h3>Bitcoin hovers near $48,000 as historic 10-week losing streak looms</h3>
+          <p>Bitcoin rose 0.70% to $47,932.75 on Sunday, needing a weekly close above about $46,500 to end nine straight weekly declines.</p>
+          <a class="news-src" href="https://www.fool.com/coverage/stock-market-today/2026/12/13/crypto-market-today-dec-13-bitcoin-hovers-near-usd48-000-as-historic-10-week-losing-streak-looms/" target="_blank" rel="noopener">Read at The Motley Fool →</a>
         </li>
         <li class="news-item">
-          <div class="news-meta"><span class="news-cat">Local</span><span class="news-date">11 Dec 2026</span></div>
-          <h3>Caerphilly housing plans rejected by councillors</h3>
-          <p>Plans for 44 affordable homes at Nant y Calch Farm were rejected on 9 December, six votes to four, over contamination and settlement-boundary concerns.</p>
-          <a class="news-src" href="https://www.planninggeek.co.uk/2026/caerphilly-housing-plans/" target="_blank" rel="noopener">Read at Planning Geek →</a>
+          <div class="news-meta"><span class="news-cat">Local</span><span class="news-date">12 Dec 2026</span></div>
+          <h3>Caerphilly cabinet decisions due to come into force Monday</h3>
+          <p>Cabinet decisions from 9 December, including the 4% council rent rise from April 2027 and the Welsh-medium school split plan, are due in force at 5pm Monday 14 December unless called in.</p>
+          <a class="news-src" href="https://opencouncil.network/councils/caerphilly" target="_blank" rel="noopener">Read at Open Council Network →</a>
         </li>
         <li class="news-item">
-          <div class="news-meta"><span class="news-cat">Local</span><span class="news-date">10 Dec 2026</span></div>
-          <h3>Caerphilly council rents to rise by an average of £4.57 a week</h3>
-          <p>Cabinet agreed a 4% rise on 9 Dec; from April 2027 average weekly rent goes from £114.07 to £118.64.</p>
-          <a class="news-src" href="https://gwentvalleyshub.co.uk/local-news/" target="_blank" rel="noopener">Read at Gwent Valleys Hub →</a>
+          <div class="news-meta"><span class="news-cat">Markets</span><span class="news-date">13 Dec 2026</span></div>
+          <h3>Wall Street's week in numbers and the central bank test ahead</h3>
+          <p>A big week ahead: UK labour data Tuesday 15 December, UK inflation Wednesday 16 December, Bank of England and ECB decisions Thursday 17 December.</p>
+          <a class="news-src" href="https://financetimes.uk/markets/wall-street-week-in-numbers-central-bank-week-ahead-bank-of-england-ecb" target="_blank" rel="noopener">Read at Finance Times →</a>
         </li>
       </ul>
     </div>
@@ -1744,22 +1746,22 @@ small{font-size:.9rem}
         <h3>Caerphilly weather <small style="color:#9ecbff">Today · South Wales</small></h3>
         <p>What's it doing outside in Caerphilly — and today's outlook.</p>
         <div class="weather-now">
-          <img id="weatherIcon" data-src="i2" alt="Partly cloudy" width="64" height="64" />
+          <img id="weatherIcon" data-src="i2" alt="Cloudy" width="64" height="64" />
           <div>
-            <div class="weather-temp" id="weatherTemp">7°</div>
+            <div class="weather-temp" id="weatherTemp">9°</div>
             <div class="weather-cond" id="weatherCond">Cloudy</div>
           </div>
         </div>
         <div class="weather-meta" id="weatherMeta" aria-label="Weather details">
-          <span id="weatherWind">Wind WNW 9 mph</span>
-          <span id="weatherHumidity">Humidity 89%</span>
+          <span id="weatherWind">Wind SW 8 mph</span>
+          <span id="weatherHumidity">Humidity 91%</span>
           <span id="weatherRain">Rain chance 20% today</span>
         </div>
         <ul class="weather-forecast" id="weatherForecast" aria-label="Short forecast for Caerphilly">
-          <li><span class="wf-day">Today</span><span class="wf-cond">Cloudy · Sun 13 Dec · Rain 20%</span><b>10° / 8°</b></li>
+          <li><span class="wf-day">Today</span><span class="wf-cond">Cloudy · Mon 14 Dec · Rain 20%</span><b>12° / 11°</b></li>
         </ul>
-        <p class="tool-status" id="weatherUpdated">Weather fetched <b>Sun 13 Dec 2026, ~00:35 GMT</b> for this page — a snapshot at that time, not live.</p>
-        <p class="tool-src">Weather from <a href="https://weather.com/gb/wales/city/caerphilly/today" target="_blank" rel="noopener"><b>weather.com</b></a> (Caerphilly) — temperature, condition and short forecast as fetched at the time above.</p>
+        <p class="tool-status" id="weatherUpdated">Weather fetched <b>Mon 14 Dec 2026, ~00:35 GMT</b> for this page — a snapshot at that time, not live.</p>
+        <p class="tool-src">Weather from <a href="https://weather.com/gb/wales/city/caerphilly/hourbyhour" target="_blank" rel="noopener"><b>weather.com</b></a> (Caerphilly) — temperature, condition and short forecast as fetched at the time above.</p>
       </article>
 
       <article class="tool-card" id="cryptoCard">
@@ -1770,26 +1772,26 @@ small{font-size:.9rem}
         <ul class="crypto-list" aria-label="Crypto prices snapshot">
           <li>
             <span class="crypto-coin"><b>Bitcoin</b><span>BTC</span></span>
-            <span class="crypto-price"><b>$48,007</b><span class="crypto-change">+2.7% in 24h</span></span>
+            <span class="crypto-price"><b>$47,577</b><span class="crypto-change down">−0.1% in 24h</span></span>
           </li>
           <li>
             <span class="crypto-coin"><b>Ethereum</b><span>ETH</span></span>
-            <span class="crypto-price"><b>$1,468</b><span class="crypto-change">+1.6% in 24h</span></span>
+            <span class="crypto-price"><b>$1,470</b><span class="crypto-change">+0.8% in 24h</span></span>
           </li>
           <li>
             <span class="crypto-coin"><b>Fartcoin</b><span>FARTCOIN</span></span>
-            <span class="crypto-price"><b>$0.05775</b><span class="crypto-change">+3.3% in 24h</span></span>
+            <span class="crypto-price"><b>$0.05790</b><span class="crypto-change">+0.5% in 24h</span></span>
           </li>
           <li>
             <span class="crypto-coin"><b>Solana</b><span>SOL</span></span>
-            <span class="crypto-price"><b>$57.56</b><span class="crypto-change">+1.1% in 24h</span></span>
+            <span class="crypto-price"><b>$57.47</b><span class="crypto-change">+0.6% in 24h</span></span>
           </li>
           <li>
             <span class="crypto-coin"><b>XRP</b><span>XRP</span></span>
-            <span class="crypto-price"><b>$0.7822</b><span class="crypto-change">+1.2% in 24h</span></span>
+            <span class="crypto-price"><b>$0.7857</b><span class="crypto-change">+1.0% in 24h</span></span>
           </li>
         </ul>
-        <p class="tool-status">Prices fetched <b>~00:35 GMT, Sun 13 Dec 2026</b> — snapshot, not live, from <a href="https://cryptokeyhole.com/crypto-prices/" target="_blank" rel="noopener"><b>CryptoKeyhole</b></a></p>
+        <p class="tool-status">Prices fetched <b>~00:35 GMT, Mon 14 Dec 2026</b> — snapshot, not live, from <a href="https://cryptokeyhole.com/crypto-prices/" target="_blank" rel="noopener"><b>CryptoKeyhole</b></a></p>
         <p class="tool-src">24h moves differ between aggregators, so treat them as a guide, not definitive. Crypto moves fast and can go down as well as up — this is information only, not financial advice.</p>
       </article>
 
@@ -2200,7 +2202,7 @@ small{font-size:.9rem}
         <ul>
           <li>Headline, a short summary and the date for each story</li>
           <li>Every story links straight to its source</li>
-          <li>Updated Sun 13 Dec 2026</li>
+          <li>Updated Mon 14 Dec 2026</li>
         </ul>
         <a class="fam-link" href="#news">Read Leke News ↓</a>
       </article>
@@ -2386,7 +2388,7 @@ small{font-size:.9rem}
       <a class="wgt wgt-green" href="#picks"><span class="wgt-icon">5</span><span class="wgt-preview">Top 5</span><b>Leke Picks</b><span>Free daily picks + weekly ticket</span><small>Free · Live scores</small></a>
       <a class="wgt wgt-blue" href="#services"><span class="wgt-icon">✦</span><span class="wgt-preview">£25</span><b>Leke Design</b><span>Logos £25 · Flyers £15 · Post pack £50</span><small>Open today</small></a>
       <a class="wgt wgt-purple" href="#movies"><span class="wgt-icon">▷</span><b>Leke Movies</b><span>Films in production · Tiny Stories &amp; videos live here</span><small>Watch</small></a>
-      <a class="wgt wgt-blue" href="#news"><span class="wgt-icon">≡</span><b>Leke News</b><span>Latest headlines — football, markets, crypto &amp; Caerphilly</span><small>Updated Sun 13 Dec 2026</small></a>
+      <a class="wgt wgt-blue" href="#news"><span class="wgt-icon">≡</span><b>Leke News</b><span>Latest headlines — football, markets, crypto &amp; Caerphilly</span><small>Updated Mon 14 Dec 2026</small></a>
       <a class="wgt wgt-yellow" href="#family"><span class="wgt-icon">↔</span><b>LekeSend</b><span>Peer-to-peer sending, Africa ↔ UK. The heart of LekeTrade.</span><small>Coming soon</small></a>
       <a class="wgt wgt-pink" href="#gifts"><span class="wgt-icon">✧</span><b>Leke Gifts</b><span>Gift the Picture — a Christmas picture made for one person, with £10 inside it</span><small>Waitlist open</small></a>
       <a class="wgt wgt-green" href="#join"><span class="wgt-icon">✉</span><b>Join the list</b><span>Join the company list yourself — first to hear about drops, picks, films &amp; LekeSend</span><small>Opt-in only · Leave anytime</small></a>
@@ -3245,25 +3247,23 @@ small{font-size:.9rem}
    ============================================================ */
 (function(){
   var LEKE_PICKS = {
-    dateLabel: "Sunday · Updated today",
-    dateBig: "Sun 13 Dec 2026",
+    dateLabel: "Monday · Updated today",
+    dateBig: "Mon 14 Dec 2026",
     /* Live scores come from ESPN — the same source the picks are taken
        from. espnDate is the picks day as YYYYMMDD; league is the ESPN
        league slug and espn is the team's name as ESPN lists it, so each
        pick can be matched to its live match. fixture is what shows if
        the live feed can't be reached. */
-    espnDate: "20261213",
+    espnDate: "20261214",
     /* ft + won: the full-time score and whether the pick landed, read
        from ESPN once the match is over. A pick or leg with ft set is
        rendered settled straight away, so a finished match can never
        fall back to "to play" when the live feed can't be reached. */
-    daily: [
-      { team: "PSV Eindhoven", market: "PSV Eindhoven win or draw (1X) · Odds 1.07 · Eredivisie · Kick-off Sun 13 Dec 11:15 GMT", prob: 93.8, league: "ned.1", espn: "PSV Eindhoven", fixture: "PSV Eindhoven vs Telstar" },
-      { team: "Bodø/Glimt", market: "Bodø/Glimt win or draw (1X) · Odds 1.06 · Norwegian Eliteserien · Kick-off Sun 13 Dec 16:00 GMT", prob: 94.2, league: "nor.1", espn: "Bodø/Glimt", fixture: "Bodø/Glimt vs Sarpsborg FK" },
-      { team: "AEK Athens", market: "AEK Athens win or draw (1X) · Odds 1.07 · Greek Super League · Kick-off Sun 13 Dec 17:00 GMT", prob: 93.9, league: "gre.1", espn: "AEK Athens", fixture: "AEK Athens vs Volos NFC" },
-      { team: "Real Madrid", market: "Real Madrid win or draw (1X) · Odds 1.06 · La Liga · Kick-off Sun 13 Dec 20:00 GMT", prob: 94.1, league: "esp.1", espn: "Real Madrid", fixture: "Real Madrid vs Osasuna" },
-      { team: "FC Porto", market: "FC Porto win or draw (1X) · Odds 1.07 · Primeira Liga · Kick-off Sun 13 Dec 20:30 GMT", prob: 93.3, league: "por.1", espn: "FC Porto", fixture: "FC Porto vs Estrela" }
-    ],
+    /* Monday's Daily Top 5 has not been issued yet (read Mon 14 Dec
+       ~00:33 GMT) — the list stays empty and the page says so honestly
+       until the morning picks land. Sunday's five are settled history
+       in Tickets & Results (LP-20261213-D, all five correct). */
+    daily: [],
     weekly: {
       week: "8–14 Dec",
       /* Settled — LOST: the Bayern Munich leg lost, so the ticket
@@ -3587,7 +3587,11 @@ small{font-size:.9rem}
       if (counts.wrong) parts.push(counts.wrong + " wrong");
       if (counts.live) parts.push(counts.live + " live now");
       if (counts.pending) parts.push(counts.pending + " still to play");
-      liveSummaryEl.innerHTML = "Today's Top 5 so far: <b>" + (parts.length ? parts.join(" · ") : "no matches found yet") + "</b>. Full-time picks are marked from the final score.";
+      if (!LEKE_PICKS.daily.length){
+        liveSummaryEl.innerHTML = "Monday's Daily Top 5 is not issued yet — picks update every morning, so check back later today.";
+      } else {
+        liveSummaryEl.innerHTML = "Today's Top 5 so far: <b>" + (parts.length ? parts.join(" · ") : "no matches found yet") + "</b>. Full-time picks are marked from the final score.";
+      }
       if (wCounts.wrong > 0){
         ticketStatusEl.innerHTML = "<b>✗ Ticket lost</b> — settled. The Bayern Munich leg lost, so this ticket can't land.";
       } else if (wCounts.correct === LEKE_PICKS.weekly.legs.length){
@@ -4213,7 +4217,7 @@ small{font-size:.9rem}
   loadChart("ng", "chartNg");
   /* Weather card is a build-time snapshot (see card markup):
      values were fetched from weather.com for Caerphilly on
-     Sun 13 Dec 2026 (~00:35 GMT) and baked in, labelled with
+     Mon 14 Dec 2026 (~00:35 GMT) and baked in, labelled with
      that fetch time — not live. No API key is shipped in
      client code. */
 })();
@@ -4286,7 +4290,7 @@ small{font-size:.9rem}
     data: { name: "Samuel", role: "Data", color: "#9ecbff", colorInk: "#0d2154",
       img: IMG.i37, badge: IMG.i38,
       keys: ["data", "record", "statistics", "stats", "numbers"],
-      answer: "Samuel's team keeps the numbers honest. The picks record on this site shows a frozen-season test ROI of −5.45% and a board so far of −0.42 units (57W – 10L, 67 settled picks), shown plainly. The money converter uses live guide rates from ExchangeRate-API's free feed.",
+      answer: "Samuel's team keeps the numbers honest. The picks record on this site shows a frozen-season test ROI of −5.45% and a board so far of −0.09 units (62W – 10L, 72 settled picks), shown plainly. The money converter uses live guide rates from ExchangeRate-API's free feed.",
       jump: ["#picks", "See the honest record"] },
     it: { name: "Yuki", role: "IT & Security", color: "#5eead4", colorInk: "#04302a",
       img: IMG.i39, badge: IMG.i40,
