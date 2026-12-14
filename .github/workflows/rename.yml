@@ -10,7 +10,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Rename file
         run: |
-          git mv leketrade.html index.html
+          git mv -f leketrade.html index.html
           git config user.name "leketradesite"
           git config user.email "lekeabrahamtrade@gmail.com"
           git commit -m "Rename leketrade.html to index.html"
