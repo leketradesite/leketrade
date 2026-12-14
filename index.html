@@ -1444,13 +1444,13 @@ small{font-size:.9rem}
         </div>
         <button type="button" class="live-refresh" id="liveRefresh">↻ Refresh scores</button>
       </div>
-      <p class="live-summary" id="liveSummary" aria-live="polite">Monday's Daily Top 5 is not issued yet — picks update every morning, so check back later today.</p>
+      <p class="live-summary" id="liveSummary" aria-live="polite">Monday's Daily Top 5 is issued — five picks below, first kick-off 17:00 GMT. Live scores update here as matches play.</p>
 
       <div class="picks-grid">
         <div>
           <h3 style="color:#fff;font-size:1.15rem;margin-bottom:12px">Daily Top 5 — tap to play</h3>
           <div class="pick-list" id="dailyList">
-            <p class="home-hint" style="margin-top:0"><b>Monday's Daily Top 5 is not issued yet.</b> Picks update every morning — check back later today. Sunday's settled ticket is in Tickets &amp; Results below.</p>
+            <p class="home-hint" style="margin-top:0"><b>Played a pick?</b> Tapping just counts your tap on this device so we can see which picks people use, and marks it green for you. It does <b>not</b> place a bet — open your own bookmaker app and place it there if you choose to.</p>
           </div>
           <p class="home-hint"><b>Played a pick?</b> Tapping just counts your tap on this device so we can see which picks people use, and marks it green for you. It does <b>not</b> place a bet — open your own bookmaker app and place it there if you choose to.</p>
         </div>
@@ -3263,7 +3263,13 @@ small{font-size:.9rem}
        ~00:33 GMT) — the list stays empty and the page says so honestly
        until the morning picks land. Sunday's five are settled history
        in Tickets & Results (LP-20261213-D, all five correct). */
-    daily: [],
+    daily: [
+      { team: "Juventus", market: "Win or draw (1X) · Odds 1.15", prob: 86.8, league: "ita.1", espn: "Juventus", fixture: "Juventus vs Monza · Serie A · Mon 14 Dec 19:45 GMT" },
+      { team: "Benfica", market: "Win or draw (1X) · Odds 1.18", prob: 84.6, league: "por.1", espn: "Benfica", fixture: "Benfica vs Braga · Primeira Liga · Mon 14 Dec 20:15 GMT" },
+      { team: "Besiktas", market: "Win or draw (X2) · Odds 1.20", prob: 83.1, league: "tur.1", espn: "Besiktas", fixture: "Gaziantep FK vs Besiktas · Süper Lig · Mon 14 Dec 17:00 GMT" },
+      { team: "Tottenham Hotspur", market: "Win or draw (X2) · Odds 1.27", prob: 79.0, league: "eng.1", espn: "Tottenham Hotspur", fixture: "Hull City vs Tottenham Hotspur · Premier League · Mon 14 Dec 20:00 GMT" },
+      { team: "Atalanta", market: "Win or draw (1X) · Odds 1.31", prob: 76.5, league: "ita.1", espn: "Atalanta", fixture: "Atalanta vs Genoa · Serie A · Mon 14 Dec 17:30 GMT" }
+    ],
     weekly: {
       week: "8–14 Dec",
       /* Settled — LOST: the Bayern Munich leg lost, so the ticket
@@ -3588,7 +3594,7 @@ small{font-size:.9rem}
       if (counts.live) parts.push(counts.live + " live now");
       if (counts.pending) parts.push(counts.pending + " still to play");
       if (!LEKE_PICKS.daily.length){
-        liveSummaryEl.innerHTML = "Monday's Daily Top 5 is not issued yet — picks update every morning, so check back later today.";
+        liveSummaryEl.innerHTML = "Today's Daily Top 5 is not issued yet — picks update every morning, so check back later today.";
       } else {
         liveSummaryEl.innerHTML = "Today's Top 5 so far: <b>" + (parts.length ? parts.join(" · ") : "no matches found yet") + "</b>. Full-time picks are marked from the final score.";
       }
