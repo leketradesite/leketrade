@@ -1234,6 +1234,7 @@
 <style id="tobi-v7-design">
 /* Tobi v7 approved 13 Dec: design merged into full site; content unchanged */
 html{scroll-padding-top:92px}
+section[id],article[id]{scroll-margin-top:92px}
 :focus-visible{outline:4px solid #ffc61a!important;outline-offset:3px;border-radius:10px}
 body{padding-bottom:120px}
 button,.btn,a.btn,input,select,textarea,.join-pill,.help-chip,.member-ask,.svc,.tool-refresh,.live-refresh,.widget-drop-btn,.pc-check-btn,.pc-size-btn,.pc-history-main,.pc-chip,.pc-remove,.pc-out-link,.pc-ebay a{min-height:44px}
@@ -5096,10 +5097,52 @@ var oa=document.getElementById('v9openAll'),ca=document.getElementById('v9closeA
 if(oa)oa.onclick=function(){document.querySelectorAll('.v9fold').forEach(function(d){d.open=true})};
 if(ca)ca.onclick=function(){document.querySelectorAll('.v9fold').forEach(function(d){d.open=false})};
 var pc=document.getElementById('v9pcGo');if(pc)pc.onclick=function(){var t=document.getElementById('tab-price-checker');if(t){t.click();window.scrollTo(0,0);}};
-function reveal(el){if(!el)return;var p=el.closest('.v9panel');if(p)show(p.id.replace('v9panel-',''));var d=el.closest('details.v9fold');if(d)d.open=true;}
-function fromHash(){try{if(location.hash&&location.hash.length>1)reveal(document.querySelector(location.hash));}catch(e){}}
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href');if(id.length>1){try{reveal(document.querySelector(id));}catch(err){}}});
-window.addEventListener('hashchange',fromHash);fromHash();
+function reveal(el){
+  if(!el)return;
+  var home=document.getElementById('page-home');
+  if(home&&home.hidden&&home.contains(el)){var th=document.getElementById('tab-home');if(th)th.click();}
+  var p=el.closest('.v9panel');if(p)show(p.id.replace('v9panel-',''));
+  var n=el;
+  while(n){if(n.tagName==='DETAILS')n.open=true;n=n.parentElement;}
+}
+var reduceMotion=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+function scrollToEl(el,smooth){
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+    el.scrollIntoView({block:'start',behavior:(smooth&&!reduceMotion)?'smooth':'auto'});
+  });});
+}
+function targetFromHash(){
+  if(!location.hash||location.hash.length<2)return null;
+  try{return document.getElementById(decodeURIComponent(location.hash.slice(1)));}catch(e){return null;}
+}
+function fromHash(smooth){
+  var el=targetFromHash();
+  if(!el)return;
+  reveal(el);
+  scrollToEl(el,smooth);
+}
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href^="#"]');
+  if(!a)return;
+  var href=a.getAttribute('href');
+  if(!href||href.length<2)return;
+  var el=null;
+  try{el=document.getElementById(decodeURIComponent(href.slice(1)));}catch(err){}
+  if(!el)return;
+  e.preventDefault();
+  reveal(el);
+  try{history.pushState(null,'',href);}catch(err){}
+  scrollToEl(el,true);
+});
+window.addEventListener('hashchange',function(){fromHash(true);});
+fromHash(false);
+if(document.readyState!=='complete'){
+  var interacted=false;
+  ['pointerdown','wheel','touchstart','keydown'].forEach(function(t){
+    window.addEventListener(t,function(){interacted=true;},{once:true,passive:true});
+  });
+  window.addEventListener('load',function(){if(!interacted)fromHash(false);});
+}
 })();
 </script>
 </body>
