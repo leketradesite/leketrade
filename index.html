@@ -536,6 +536,7 @@
   .chart-song{font-weight:800;color:#fff;line-height:1.25;font-size:.95rem}
   .chart-artist{color:var(--muted);font-size:.87rem}
   .tool-status{font-size:.92rem;color:var(--muted)}
+  .snapshot-age.is-stale{color:#ffb3c2;font-weight:800}
   .tool-status b{color:#fff}
   /* Weather — Caerphilly (WeatherAPI) */
   .weather-now{display:flex;gap:16px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(168,148,255,.35);border-radius:14px;padding:16px}
@@ -1825,58 +1826,61 @@
         <p class="tool-src">Times from the free <b>Aladhan</b> feed for Caerphilly, South Wales. Your local mosque's timetable may differ slightly — follow theirs if you pray with a congregation.</p>
       </article>
 
-      <article class="tool-card" id="weatherCard">
+      <article class="tool-card" id="weatherCard" data-snapshot-time="2026-12-15T07:41:00Z">
         <div class="bar" style="background:#57b6ff"></div>
         <span class="tool-snapshot">Snapshot · Not live</span>
-        <h3>Caerphilly weather <small style="color:#9ecbff">Today · South Wales</small></h3>
-        <p>What's it doing outside in Caerphilly — and today's outlook.</p>
+        <h3>Caerphilly weather <small style="color:#9ecbff">Snapshot Tue 15 Dec 2026, ~07:41 GMT — not live</small></h3>
+        <p>What's it doing outside in Caerphilly, South Wales — as captured in the snapshot below.</p>
         <div class="weather-now">
           <img id="weatherIcon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAyRpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMy1jMDExIDY2LjE0NTY2MSwgMjAxMi8wMi8wNi0xNDo1NjoyNyAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RSZWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZVJlZiMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIENTNiAoTWFjaW50b3NoKSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDo2RUE2RjIxQkRCREExMUUyOEEzMEU0Rjc2NDkyREJFOCIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDo2RUE2RjIxQ0RCREExMUUyOEEzMEU0Rjc2NDkyREJFOCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOjZFQTZGMjE5REJEQTExRTI4QTMwRTRGNzY0OTJEQkU4IiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjZFQTZGMjFBREJEQTExRTI4QTMwRTRGNzY0OTJEQkU4Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+pN573gAACLZJREFUeNrsnWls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" alt="Cloudy" width="64" height="64" />
           <div>
-            <div class="weather-temp" id="weatherTemp">13°</div>
+            <div class="weather-temp" id="weatherTemp">12°</div>
             <div class="weather-cond" id="weatherCond">Cloudy</div>
           </div>
         </div>
         <div class="weather-meta" id="weatherMeta" aria-label="Weather details">
-          <span id="weatherWind">Wind SW 9 mph</span>
+          <span id="weatherWind">Wind S 7 mph</span>
           <span id="weatherHumidity">Humidity 96%</span>
-          <span id="weatherRain">Rain chance 60% today</span>
+          <span id="weatherRain">Rain chance 40% today</span>
         </div>
         <ul class="weather-forecast" id="weatherForecast" aria-label="Short forecast for Caerphilly">
-          <li><span class="wf-day">Today</span><span class="wf-cond">Light Rain · Tue 15 Dec · Rain 60%</span><b>13° / 10°</b></li>
+          <li><span class="wf-day">Today</span><span class="wf-cond">Cloudy · Tue 15 Dec · Rain 40%</span><b>13° / 10°</b></li>
+          <li><span class="wf-day">Tomorrow</span><span class="wf-cond">AM rain · Wed 16 Dec</span><b>12° / 5°</b></li>
         </ul>
-        <p class="tool-status" id="weatherUpdated">Weather fetched <b>Tue 15 Dec 2026, ~00:35 GMT</b> for this page — a snapshot at that time, not live.</p>
+        <p class="tool-status" id="weatherUpdated">Weather fetched <b>Tue 15 Dec 2026, ~07:41 GMT</b> — snapshot, not live.</p>
+        <p class="tool-status snapshot-age" data-snapshot-age>Snapshot taken Tue 15 Dec 2026, ~07:41 GMT — not live.</p>
         <p class="tool-src">Weather from <a href="https://weather.com/gb/wales/city/caerphilly/today" target="_blank" rel="noopener"><b>weather.com</b></a> (Caerphilly) — temperature, condition and short forecast as fetched at the time above.</p>
       </article>
 
-      <article class="tool-card" id="cryptoCard">
+      <article class="tool-card" id="cryptoCard" data-snapshot-time="2026-12-15T07:41:00Z">
         <div class="bar" style="background:#fb923c"></div>
         <span class="tool-snapshot">Snapshot · Not live</span>
-        <h3>Crypto prices <small style="color:#ffb37a">BTC · ETH · FARTCOIN · SOL · XRP</small></h3>
-        <p>A quick look at the coins people ask us about most — including Fartcoin — in dollars, with the move over the last 24 hours.</p>
+        <h3>Crypto prices <small style="color:#ffb37a">Snapshot Tue 15 Dec 2026, ~07:41 GMT — not live</small></h3>
+        <p>A quick look at the coins people ask us about most — BTC, ETH, FARTCOIN, SOL and XRP — in dollars, with the move over the 24 hours before the snapshot.</p>
         <ul class="crypto-list" aria-label="Crypto prices snapshot">
           <li>
             <span class="crypto-coin"><b>Bitcoin</b><span>BTC</span></span>
-            <span class="crypto-price"><b>$46,397</b><span class="crypto-change down">−3.1% in 24h</span></span>
+            <span class="crypto-price"><b>$44,458</b><span class="crypto-change down">−6.3% in 24h</span></span>
           </li>
           <li>
             <span class="crypto-coin"><b>Ethereum</b><span>ETH</span></span>
-            <span class="crypto-price"><b>$1,425</b><span class="crypto-change down">−3.5% in 24h</span></span>
+            <span class="crypto-price"><b>$1,375</b><span class="crypto-change down">−7.0% in 24h</span></span>
           </li>
           <li>
             <span class="crypto-coin"><b>Fartcoin</b><span>FARTCOIN</span></span>
-            <span class="crypto-price"><b>$0.05559</b><span class="crypto-change down">−4.2% in 24h</span></span>
+            <span class="crypto-price"><b>$0.05356</b><span class="crypto-change down">−8.6% in 24h</span></span>
           </li>
           <li>
             <span class="crypto-coin"><b>Solana</b><span>SOL</span></span>
-            <span class="crypto-price"><b>$56.60</b><span class="crypto-change down">−2.0% in 24h</span></span>
+            <span class="crypto-price"><b>$55.09</b><span class="crypto-change down">−4.9% in 24h</span></span>
           </li>
           <li>
             <span class="crypto-coin"><b>XRP</b><span>XRP</span></span>
-            <span class="crypto-price"><b>$0.7601</b><span class="crypto-change down">−3.7% in 24h</span></span>
+            <span class="crypto-price"><b>$0.7379</b><span class="crypto-change down">−6.1% in 24h</span></span>
           </li>
         </ul>
-        <p class="tool-status">Prices fetched <b>~00:35 GMT, Tue 15 Dec 2026</b> — snapshot, not live, from <a href="https://cryptokeyhole.com/crypto-prices/" target="_blank" rel="noopener"><b>CryptoKeyhole</b></a></p>
+        <p class="tool-status">Prices fetched <b>~07:41 GMT, Tue 15 Dec 2026</b> — snapshot, not live, from <a href="https://cryptokeyhole.com/crypto-prices/" target="_blank" rel="noopener"><b>CryptoKeyhole</b></a></p>
+        <p class="tool-status snapshot-age" data-snapshot-age>Snapshot taken Tue 15 Dec 2026, ~07:41 GMT — not live.</p>
         <p class="tool-src">24h moves differ between aggregators, so treat them as a guide, not definitive. Crypto moves fast and can go down as well as up — this is information only, not financial advice.</p>
       </article>
 
@@ -4126,11 +4130,56 @@
   }
   loadChart("gb", "chartGb");
   loadChart("ng", "chartNg");
-  /* Weather card is a build-time snapshot (see card markup):
-     values were fetched from weather.com for Caerphilly on
-     Tue 15 Dec 2026 (~00:35 GMT) and baked in, labelled with
-     that fetch time — not live. No API key is shipped in
-     client code. */
+  /* Weather + crypto cards are build-time snapshots (see card
+     markup): values fetched Tue 15 Dec 2026 (~07:41 GMT) and
+     baked in, labelled with that fetch time — not live. No API
+     key is shipped in client code.
+     Snapshot age: generic — any card carrying data-snapshot-time
+     (ISO, UTC) with a [data-snapshot-age] line inside gets its age
+     computed at view time. Past 6 hours the line flags the
+     snapshot as stale / refresh due. A refresh only needs to
+     change the timestamp attribute and the baked-in values. */
+  (function(){
+    var STALE_MS = 6 * 60 * 60 * 1000;
+    function stampText(when){
+      var day = when.toLocaleDateString("en-GB", { timeZone: "UTC", weekday: "short", day: "numeric", month: "short", year: "numeric" });
+      var hh = ("0" + when.getUTCHours()).slice(-2);
+      var mm = ("0" + when.getUTCMinutes()).slice(-2);
+      return day + ", ~" + hh + ":" + mm + " GMT";
+    }
+    function ageText(ms){
+      var mins = Math.round(ms / 60000);
+      if (mins < 2) return "just taken";
+      if (mins < 60) return "about " + mins + " min old";
+      var hours = Math.floor(mins / 60);
+      if (hours < 24) return "about " + hours + "h old";
+      var days = Math.floor(hours / 24);
+      return "about " + days + "d " + (hours % 24) + "h old";
+    }
+    function updateAges(){
+      var cards = document.querySelectorAll("[data-snapshot-time]");
+      for (var i = 0; i < cards.length; i++){
+        var line = cards[i].querySelector("[data-snapshot-age]");
+        if (!line) continue;
+        var when = new Date(cards[i].getAttribute("data-snapshot-time"));
+        if (isNaN(when.getTime())) continue;
+        var ageMs = Date.now() - when.getTime();
+        var stamp = "Snapshot taken " + stampText(when);
+        if (ageMs > STALE_MS){
+          line.textContent = stamp + " · stale — refresh due (" + ageText(ageMs) + "), not live.";
+          line.classList.add("is-stale");
+        } else if (ageMs >= 0){
+          line.textContent = stamp + " · " + ageText(ageMs) + " — not live.";
+          line.classList.remove("is-stale");
+        } else {
+          line.textContent = stamp + " — not live.";
+          line.classList.remove("is-stale");
+        }
+      }
+    }
+    updateAges();
+    setInterval(updateAges, 60000);
+  })();
 })();
 </script>
 <script>
