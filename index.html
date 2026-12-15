@@ -1443,13 +1443,13 @@ small{font-size:.9rem}
         </div>
         <button type="button" class="live-refresh" id="liveRefresh">↻ Refresh scores</button>
       </div>
-      <p class="live-summary" id="liveSummary" aria-live="polite">Current selections are held back until settled. Settled record: <b>65W–12L, −1.40u</b>. Paper only.</p>
+      <p class="live-summary" id="liveSummary" aria-live="polite">Free pick today: <b>AEK Athens X2 @1.20</b> — Wed 16 Dec · SportyBet code <b>TQGENY</b> (paper only). Settled record: <b>65W–12L, −1.40u</b>.</p>
 
       <div class="picks-grid">
         <div>
-          <h3 style="color:#fff;font-size:1.15rem;margin-bottom:12px">Today — current selections held back until settled</h3>
+          <h3 style="color:#fff;font-size:1.15rem;margin-bottom:12px">Today — free pick</h3>
           <div class="pick-list" id="dailyList"></div>
-          <p class="home-hint">Free pages show method and settled records only; current selections appear after settlement, so nothing current is given away free.</p>
+          <p class="home-hint">Free daily pick — Old Model: <b>AEK Athens X2 @1.20</b>, Wed 16 Dec 2026, 17:00 at Atromitos. SportyBet code <b>TQGENY</b> (paper only, no bet placed).</p>
           <p class="home-hint"><b>Played a pick?</b> Tapping just counts your tap on this device so we can see which picks people use, and marks it green for you. It does <b>not</b> place a bet — open your own bookmaker app and place it there if you choose to.</p>
         </div>
 
@@ -1638,7 +1638,7 @@ small{font-size:.9rem}
           </div>
         </details>
 
-        <details class="ticket-block" open><summary aria-label="Tuesday 15 December, current selections held back until settled. Tap to open or close."><span class="ticket-when"><b>Tue 15 Dec — held back</b><span>Current selections shown after settlement · Settled record 65W–12L, −1.40u</span></span><span class="mini-seal seal-pending" aria-hidden="true">·</span><span class="ticket-chevron" aria-hidden="true">⌄</span></summary><div class="ticket-body"><p class="home-hint">No current pick or ticket code is shown free before settlement.</p></div></details>
+        <details class="ticket-block" open><summary aria-label="Tuesday 15 December free daily pick AEK Athens X2. Tap to open or close."><span class="ticket-when"><b>Tue 15 Dec — Free daily pick</b><span>AEK Athens X2 @1.20 · Wed 16 Dec 17:00 at Atromitos · Old Model · SportyBet code TQGENY (paper only)</span></span><span class="mini-seal seal-pending" aria-hidden="true">·</span><span class="ticket-chevron" aria-hidden="true">⌄</span></summary><div class="ticket-body"><ul class="ticket-games"><li><span class="game-mark" aria-label="Pending">·</span><span class="game-main"><b>AEK Athens — win or draw (X2)</b><span>Atromitos vs AEK Athens · Wed 16 Dec 2026 · 17:00 · Odds 1.20 · SportyBet code TQGENY (paper only)</span></span><span class="game-score">To play<small>Wed 16 Dec</small></span></li></ul></div></details>
 
         <p class="ticket-cat">Weekly Top 5</p>
 
@@ -3352,7 +3352,7 @@ small{font-size:.9rem}
    ============================================================ */
 (function(){
   var LEKE_PICKS = {
-    dateLabel: "Tuesday · held back until settled",
+    dateLabel: "Tuesday · 1 pick today",
     dateBig: "Tue 15 Dec 2026",
     /* Live scores come from ESPN — the same source the picks are taken
        from. espnDate is the picks day as YYYYMMDD; league is the ESPN
@@ -3364,8 +3364,10 @@ small{font-size:.9rem}
        from ESPN once the match is over. A pick or leg with ft set is
        rendered settled straight away, so a finished match can never
        fall back to "to play" when the live feed can't be reached. */
-    /* Tuesday 15 Dec 2026 — current selections held back until settled (paid/free separation). Monday settled history only. */
-    daily: [],
+    /* Tuesday 15 Dec 2026 — AEK is FREE daily pick (Abraham correction 15 Dec ~14:58). Paid V9 stays off free. */
+    daily: [
+      { team: "AEK Athens", market: "Win or draw (X2) · Old Model · Odds 1.20", prob: 83.2, league: "gre.1", espn: "AEK Athens", fixture: "Atromitos vs AEK Athens · Wed 16 Dec 2026 · 17:00 · AEK Athens X2 @1.20 · SportyBet code TQGENY (paper only)" }
+    ],
     weekly: {
       week: "8–14 Dec",
       /* Settled — LOST: the Bayern Munich leg lost, so the ticket
@@ -3701,9 +3703,9 @@ small{font-size:.9rem}
       if (counts.live) parts.push(counts.live + " live now");
       if (counts.pending) parts.push(counts.pending + " still to play");
       if (!LEKE_PICKS.daily.length){
-        liveSummaryEl.innerHTML = "Current selections are held back until settled. Settled record: <b>65W–12L, −1.40u</b>. Paper only.";
+        liveSummaryEl.innerHTML = "Free pick: <b>AEK Athens X2 @1.20</b> Wed 16 Dec · SportyBet code <b>TQGENY</b> (paper only). Settled record: <b>65W–12L, −1.40u</b>.";
       } else {
-        liveSummaryEl.innerHTML = "Current selections are held back until settled.";
+        liveSummaryEl.innerHTML = "Free pick today: <b>AEK Athens X2 @1.20</b> — Wed 16 Dec · SportyBet code <b>TQGENY</b> (paper only)." + (parts.length ? " " + parts.join(" · ") + "." : "");
       }
       if (wCounts.wrong > 0){
         ticketStatusEl.innerHTML = "<b>✗ Ticket lost</b> — settled. The Bayern Munich leg lost, so this ticket can't land.";
