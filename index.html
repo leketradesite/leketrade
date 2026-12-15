@@ -1357,7 +1357,7 @@
 
       <article class="fam featured">
         <div class="bar" style="background:#35b558"></div>
-        <span class="status status-live">Free · Picks pending</span>
+        <span class="status status-live">Free · 1 pick today</span>
         <h3>Leke Picks <small style="color:#7be495">Free picks · Daily Top 5</small></h3>
         <p>Free daily picks and a weekly ticket — no charge, no sign-up. Tap a pick to play it yourself with your own bookmaker.</p>
         <ul>
@@ -1583,7 +1583,7 @@
       <a class="wgt wgt-red" href="#clothing"><span class="wgt-icon">◈</span><b>Leke Clothing</b><span>Fashion — wear the trade</span><small>Coming soon</small></a>
       <a class="wgt wgt-teal" href="#fitness"><span class="wgt-icon">♥</span><b>Leke Fitness</b><span>Twice-daily workouts — treadmill, strength &amp; sit-ups</span><small>New · Coming soon</small></a>
       <a class="wgt wgt-green" href="#herbs"><span class="wgt-icon">✿</span><b>Leke Herbs</b><span>Natural herbs in the alkaline tradition — research first</span><small>New · Research stage</small></a>
-      <a class="wgt wgt-green" href="#picks"><span class="wgt-icon">5</span><span class="wgt-preview">Top 5</span><b>Leke Picks</b><span>Free daily picks + weekly ticket</span><small>Free · Picks pending</small></a>
+      <a class="wgt wgt-green" href="#picks"><span class="wgt-icon">5</span><span class="wgt-preview">1 pick</span><b>Leke Picks</b><span>Free daily picks + weekly ticket</span><small>Free · 1 pick today</small></a>
       <a class="wgt wgt-blue" href="#services"><span class="wgt-icon">✦</span><span class="wgt-preview">£25</span><b>Leke Design</b><span>Logos £25 · Flyers £15 · Post pack £50</span><small>Open today</small></a>
       <a class="wgt wgt-purple" href="#movies"><span class="wgt-icon">▷</span><b>Leke Movies</b><span>Films in production · Tiny Stories &amp; videos live here</span><small>Watch</small></a>
       <a class="wgt wgt-blue" href="#news"><span class="wgt-icon">≡</span><b>Leke News</b><span>Latest headlines — football, markets, crypto &amp; Caerphilly</span><small>Updated Tue 15 Dec 2026</small></a>
@@ -1918,9 +1918,9 @@
     <div class="picks-wrap" id="picksApp">
       <div class="picks-top">
         <div>
-          <div class="picks-date" id="picksDateLabel">Tuesday · Picks pending</div>
+          <div class="picks-date" id="picksDateLabel">Tuesday · 1 pick today</div>
           <div class="picks-date-big" id="picksDateBig">Tue 15 Dec 2026</div>
-          <p style="color:var(--muted);margin-top:8px;max-width:34rem">Daily Top 5 ranked by probability. Probabilities are estimates from market prices with the bookmaker margin removed — not guarantees.</p>
+          <p style="color:var(--muted);margin-top:8px;max-width:34rem">One pick only today — only one priced fixture was available, so only one single ranks; it is not padded to five. The probability is an estimate from market prices with the bookmaker margin removed — not a guarantee.</p>
         </div>
         <div style="display:grid;gap:10px;justify-items:end">
           <span class="picks-free">● Free — no charge</span>
@@ -1946,12 +1946,13 @@
         </div>
         <button type="button" class="live-refresh" id="liveRefresh">↻ Refresh scores</button>
       </div>
-      <p class="live-summary" id="liveSummary" aria-live="polite">Tuesday's Daily Top 5 is not issued yet — picks pending. They will appear here when issued.</p>
+      <p class="live-summary" id="liveSummary" aria-live="polite">Today's one pick: <b>Atromitos vs AEK Athens</b> — AEK Athens win or draw (X2), kick-off Wed 16 Dec 2026 17:00 UTC. Result pending.</p>
 
       <div class="picks-grid">
         <div>
-          <h3 style="color:#fff;font-size:1.15rem;margin-bottom:12px">Daily Top 5 — picks pending</h3>
+          <h3 style="color:#fff;font-size:1.15rem;margin-bottom:12px">Today's pick — one single · Ticket LP-20261215-D01</h3>
           <div class="pick-list" id="dailyList"></div>
+          <p class="home-hint"><b>Why this pick:</b> AEK Athens are 3rd on 29 points, beat Volos 4–0 last time out and are unbeaten in 11 meetings with 13th-placed Atromitos, who have lost their last three league games. <b>Main risks:</b> the Athens derby setting and reported AEK absentees — Kervin Arriaga and Oleksandr Zubkov reported out; Kaan Kairinen and Barnabas Varga reported unavailable or doubtful. A short price is not proof of value.</p>
           <p class="home-hint"><b>Played a pick?</b> Tapping just counts your tap on this device so we can see which picks people use, and marks it green for you. It does <b>not</b> place a bet — open your own bookmaker app and place it there if you choose to.</p>
         </div>
 
@@ -1963,7 +1964,7 @@
             <ul class="weekly-legs" id="weeklyLegs"></ul>
             <div class="combined"><span style="font-weight:700;color:#c3cdea">Combined odds</span><b id="weeklyOdds">1.81x</b></div>
             <p class="ticket-status" id="ticketStatus"><b>✗ Ticket lost</b> — settled. The Bayern Munich leg lost, so this ticket can't land.</p>
-            <p style="font-size:.85rem;color:#9fb0d8;margin-top:10px">Next weekly ticket: <b style="color:#fff">due Tuesday 15 Dec — not issued yet</b>. It will appear here when issued.</p>
+            <p style="font-size:.85rem;color:#9fb0d8;margin-top:10px">Next weekly ticket: <b style="color:#fff">not issued</b> — no valid five-leg, one-per-match ticket could be built (only four distinct matches). It will appear here when issued.</p>
           </div>
 
           <div class="tap-summary" id="tapSummary" aria-live="polite">
@@ -2090,7 +2091,7 @@
           </div>
         </details>
 
-        <details class="ticket-block" open>
+        <details class="ticket-block">
           <summary aria-label="Monday 14 December daily ticket, three correct and two wrong. Tap to open or close.">
             <span class="ticket-when">
               <b>Mon 14 Dec — Daily Top 5</b>
@@ -2137,6 +2138,27 @@
               </div>
               <p class="seal-caption">Settled history — Monday finished 3 correct, 2 wrong (Juventus and Tottenham Hotspur lost).</p>
             </div>
+          </div>
+        </details>
+
+        <details class="ticket-block" open>
+          <summary aria-label="Tuesday 15 December daily ticket LP-20261215-D01, one single, result pending. Tap to open or close.">
+            <span class="ticket-when">
+              <b>Tue 15 Dec — Today's pick</b>
+              <span>Ticket LP-20261215-D01 · 1 game · Result pending</span>
+            </span>
+            <span class="mini-seal seal-pending" aria-hidden="true">·</span>
+            <span class="ticket-chevron" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="ticket-body">
+            <ul class="ticket-games">
+              <li>
+                <span class="game-mark mark-none" aria-label="Result pending">·</span>
+                <span class="game-main"><b>AEK Athens — win or draw (X2)</b><span>Atromitos vs AEK Athens · Greek Super League · Kick-off Wed 16 Dec 2026 17:00 UTC · Odds 1.20 · ~83.2% chance</span></span>
+                <span class="game-score">Pending<small>Result</small></span>
+              </li>
+            </ul>
+            <p class="seal-caption">One pick only today — only one priced fixture was available, so only one single ranks. Result pending; the seal is stamped at full time.</p>
           </div>
         </details>
 
@@ -2187,7 +2209,7 @@
                   <span class="seal-sub">Week 8–14 Dec</span>
                 </span>
               </div>
-              <p class="seal-caption">Sealed wrong — the Bayern Munich leg lost, so this ticket can't land. Next weekly ticket: due Tuesday 15 Dec — not issued yet.</p>
+              <p class="seal-caption">Sealed wrong — the Bayern Munich leg lost, so this ticket can't land. Next weekly ticket: not issued — no valid five-leg, one-per-match ticket could be built (only four distinct matches).</p>
             </div>
           </div>
         </details>
@@ -3155,24 +3177,25 @@
    ============================================================ */
 (function(){
   var LEKE_PICKS = {
-    dateLabel: "Tuesday · Picks pending",
+    dateLabel: "Tuesday · 1 pick today",
     dateBig: "Tue 15 Dec 2026",
     /* Live scores come from ESPN — the same source the picks are taken
        from. espnDate is the picks day as YYYYMMDD; league is the ESPN
        league slug and espn is the team's name as ESPN lists it, so each
        pick can be matched to its live match. fixture is what shows if
        the live feed can't be reached. */
-    espnDate: "20261215",
+    espnDate: "20261216", /* kick-off day of today's pick (Wed 16 Dec) */
     /* ft + won: the full-time score and whether the pick landed, read
        from ESPN once the match is over. A pick or leg with ft set is
        rendered settled straight away, so a finished match can never
        fall back to "to play" when the live feed can't be reached. */
-    /* Tuesday's Daily Top 5 — not issued yet (board picksToday
-       empty, agentPicksPending false, read Tue 15 Dec 2026).
-       Monday's five are settled history only, in Tickets &
-       Results below (3 correct, 2 wrong) — never shown as
-       today's picks. */
-    daily: [],
+    /* Tuesday 15 Dec 2026 — one pick only: only one priced fixture
+       was available, so only one single ranks (not padded to five).
+       Ticket LP-20261215-D01, result pending. Monday's five are
+       settled history only, in Tickets & Results below. */
+    daily: [
+      { team: "AEK Athens", market: "AEK Athens win or draw (X2) · Odds 1.20", prob: 83.2, league: "gre.1", espn: "AEK Athens", fixture: "Atromitos vs AEK Athens · Greek Super League · Wed 16 Dec 2026 17:00 UTC · Ticket LP-20261215-D01 · Result pending" }
+    ],
     weekly: {
       week: "8–14 Dec",
       /* Settled — LOST: the Bayern Munich leg lost, so the ticket
@@ -3226,7 +3249,7 @@
   if (!LEKE_PICKS.daily.length){
     var pending = document.createElement("p");
     pending.className = "home-hint";
-    pending.innerHTML = "<b>Picks pending.</b> Tuesday's Daily Top 5 is not issued yet — it will appear here when issued.";
+    pending.innerHTML = "<b>No picks to show.</b> Today's pick will appear here when issued.";
     dailyList.appendChild(pending);
   }
   LEKE_PICKS.daily.forEach(function(pick, i){
@@ -3503,9 +3526,9 @@
       if (counts.live) parts.push(counts.live + " live now");
       if (counts.pending) parts.push(counts.pending + " still to play");
       if (!LEKE_PICKS.daily.length){
-        liveSummaryEl.innerHTML = "Tuesday's Daily Top 5 is not issued yet — picks pending. They will appear here when issued.";
+        liveSummaryEl.innerHTML = "Today's pick will appear here when issued.";
       } else {
-        liveSummaryEl.innerHTML = "Today's Top 5 so far: <b>" + (parts.length ? parts.join(" · ") : "no matches found yet") + "</b>. Full-time picks are marked from the final score.";
+        liveSummaryEl.innerHTML = "Today's one pick — <b>Atromitos vs AEK Athens, AEK Athens win or draw (X2)</b> — so far: <b>" + (parts.length ? parts.join(" · ") : "no match found yet") + "</b>. Kick-off Wed 16 Dec 2026 17:00 UTC; result pending until full time, when it is marked from the final score.";
       }
       if (wCounts.wrong > 0){
         ticketStatusEl.innerHTML = "<b>✗ Ticket lost</b> — settled. The Bayern Munich leg lost, so this ticket can't land.";
