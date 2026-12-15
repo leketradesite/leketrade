@@ -1337,8 +1337,83 @@ small{font-size:.9rem}
  .sec-tag{font-size:15px!important}
 }
 </style>
+
+<style id="tobi-v12">
+/* Tobi v12 (approved 15 Dec): phone first screen + Today tabs.
+   One slim bar, green Join free, four Open-today tiles up front,
+   four equal Today tabs, rotating fold caret. Content unchanged. */
+html{scroll-padding-top:76px}
+section[id],article[id],header[id]{scroll-margin-top:76px}
+.skip-link{position:absolute;left:12px;top:-80px;z-index:200;background:#ffcf3f;color:#150838;
+  font-weight:800;padding:14px 18px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.skip-link:focus{top:10px}
+/* Price Checker is secondary now: its switcher only returns as the
+   way back while the Price Checker page itself is open. The footer
+   fold + footer link are the way in. */
+.page-switcher{display:none}
+body.pc-open .page-switcher{display:block}
+/* One slim top bar: wordmark + Today + Join */
+.v7bar{padding:8px 12px;gap:8px;overflow:visible}
+.v7bar a{min-height:44px;padding:9px 16px;font-size:15px}
+.v7bar a.primary{background:#3ddc97;color:#06281a;font-weight:900}
+/* Green Join free is the hero's main action */
+.hero-ctas .join-free{background:#3ddc97;color:#06281a;border-color:#3ddc97;font-weight:950;
+  box-shadow:0 10px 26px rgba(61,220,151,.35)}
+/* Open-today tiles: solid house colours, dark readable words */
+.v7tile{color:#150838;border:0;min-height:84px}
+.v7tile .st{color:#0b4d33}
+.v7tile.t-design{background:#c9a7ff;border-top:0}
+.v7tile.t-picks{background:#ffcf3f;border-top:0}
+.v7tile.t-games{background:#7ee8d8;border-top:0}
+.v7tile.t-finds{background:#ffb3c7;border-top:0}
+/* Today tabs: four equal, all on screen, no swipe strip */
+.v9tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;overflow:visible;padding:4px 0 12px}
+.v9tabs button{min-height:56px;padding:8px 4px;font-size:16px;line-height:1.15;
+  display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal}
+/* Fold caret points down and rotates up when open */
+.v9fold>summary::after{content:"\2304";margin-left:auto;color:#ffc61a;font-size:26px;
+  font-weight:900;line-height:1;transition:transform .2s ease}
+.v9fold[open]>summary::after{content:"\2304";transform:rotate(180deg)}
+.faq summary::after{content:"\2304";transition:transform .2s ease}
+.faq details[open ] summary::after{content:"\2304";transform:rotate(180deg)}
+/* Help sits below the first-screen tiles, and the page keeps
+   clear space under the last words so it never covers them. */
+.help-fab{bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+.help-panel{bottom:calc(80px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(max-width:760px){
+  body{padding-bottom:calc(130px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .v7bar{margin:0;border-radius:0;padding:6px 12px}
+  .v7bar .wm{font-size:20px}
+  .hero{padding:6px 10px 0!important}
+  .hero .wrap{padding:0;background:none;border:0;box-shadow:none}
+  .hero-grid>div:first-child{padding:16px 18px 14px;border-radius:22px}
+  .hero .widget-drop-btn{display:none}
+  .hero-eyebrow{font-size:11px!important;line-height:1.35;letter-spacing:.07em}
+  .hero h1{font-size:30px!important;line-height:1.07;margin:7px 0}
+  .hero-sub{font-size:15px!important;line-height:1.45}
+  .hero-ctas{display:grid;grid-template-columns:1.35fr 1fr;gap:8px;margin-top:12px}
+  .hero-ctas .join-free{grid-column:1/-1;min-height:52px;font-size:19px!important}
+  .hero-ctas .btn{min-height:44px;padding:8px 10px;font-size:14px!important;line-height:1.2;text-align:center}
+  .v7open{margin-top:6px;padding:0 12px 84px}
+  .v7open .legend{padding:7px 11px;margin:6px 0;font-size:13px;gap:10px}
+  .v7open h2{font-size:23px;margin:8px 2px 6px}
+  .v7tiles{gap:8px}
+  .v7tile{min-height:66px;padding:11px 13px;gap:3px}
+  .v7tile b{font-size:19px}
+  .v7tile span{font-size:14px}
+  .v9tabs button{font-size:15px;min-height:58px}
+  .help-fab{right:12px;min-height:50px;padding:12px 17px}
+  .help-panel{right:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto!important}
+}
+</style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content ↓</a>
 
 <!-- PAGE SWITCHER — each department its own page, in one home -->
 <nav class="page-switcher" aria-label="Pages in this space">
@@ -1349,19 +1424,19 @@ small{font-size:.9rem}
 </nav>
 
 <div id="page-home">
-<nav class="v7bar" aria-label="LekeTrade sections"><span class="wm" aria-label="LekeTrade"><span class="l1">L</span><span class="l2">e</span><span class="l3">k</span><span class="l4">e</span><span class="l5">T</span><span class="l6">r</span><span class="l7">a</span><span class="l8">d</span><span class="l9">e</span></span><a href="#open-today">Open today</a><a href="#picks">Picks</a><a class="primary" href="#join">Join</a></nav>
+<nav class="v7bar" aria-label="LekeTrade sections"><span class="wm" aria-label="LekeTrade"><span class="l1">L</span><span class="l2">e</span><span class="l3">k</span><span class="l4">e</span><span class="l5">T</span><span class="l6">r</span><span class="l7">a</span><span class="l8">d</span><span class="l9">e</span></span><a href="#today-tabs">Today</a><a class="primary" href="#join">Join</a></nav>
 
 
 <!-- HERO -->
-<header class="hero">
+<header class="hero" id="main" tabindex="-1">
   <div class="wrap hero-grid">
     <div>
       <span class="hero-eyebrow">Caerphilly · South Wales · Finance at the centre</span>
       <h1>Trade is <span class="hl-y">exchange</span>.<br />Energy. <span class="hl-p">Currency.</span><br /><span class="hl-t">People to people.</span></h1>
       <p class="hero-sub">At its heart, LekeTrade is about finance — value moving between people, peer to peer. Design is just the door that's open today. Behind it is the whole house: sending, music, fashion, fitness, property and finds — every one is trade, expressed a different way.</p>
       <div class="hero-ctas">
+        <a class="btn join-free" href="#join">Join free →</a>
         <a class="btn btn-wa" href="https://wa.me/447359751743?text=Hi%20LekeTrade%2C%20I%27m%20interested%20in%20LekeSend%20and%20the%20P2P%20idea." target="_blank" rel="noopener">Register interest in LekeSend</a>
-        <a class="btn btn-mail" href="#join">Join the list ↓</a>
         <a class="btn btn-mail" href="#idea">The idea ↓</a>
       </div>
       <div class="hero-chips">
@@ -1387,10 +1462,10 @@ small{font-size:.9rem}
 <div class="legend"><span class="st st-open">Open today</span><span class="st st-building">Building</span><span class="st st-soon">Coming soon</span></div>
 <h2>Open today first</h2>
 <div class="v7tiles">
-<a class="v7tile t-design" href="#services"><b>Design</b><span class="st">Open today</span></a>
-<a class="v7tile t-picks" href="#picks"><b>Picks</b><span class="st">Open today</span></a>
-<a class="v7tile t-games" href="#games"><b>Games</b><span class="st">Open today</span></a>
-<a class="v7tile t-finds" href="#finds"><b>Finds</b><span class="st">Open today</span></a>
+<a class="v7tile t-design" href="#services"><b>✎ Design</b><span class="st">Open today</span></a>
+<a class="v7tile t-picks" href="#picks"><b>★ Picks</b><span class="st">Open today</span></a>
+<a class="v7tile t-games" href="#games"><b>▶ Games</b><span class="st">Open today</span></a>
+<a class="v7tile t-finds" href="#finds"><b>◆ Finds</b><span class="st">Open today</span></a>
 </div></section>
 
 <div class="v9wrap" id="today-tabs">
@@ -3144,7 +3219,7 @@ small{font-size:.9rem}
       <span>Bank transfer or cash</span>
     </div>
     <p><b>SUMMUM X LTD</b> · Company No. 16398356 · Caerphilly, South Wales · <a href="mailto:leketrade@gmail.com">leketrade@gmail.com</a></p>
-    <p><a href="https://leketradesite.github.io/leketrade/fitness/install.html" target="_blank" rel="noopener"><b>Get the free app</b></a></p>
+    <p><a href="https://leketradesite.github.io/leketrade/fitness/install.html" target="_blank" rel="noopener"><b>Get the free app</b></a> · <a href="#price-checker">Price Checker</a></p>
     <details><summary>Privacy &amp; cookies</summary>
       <p>SUMMUM X LTD is responsible for personal information sent to us. If you message us by WhatsApp or email, we receive the name, contact details and message you choose to send. We use them to reply and take steps you ask for (legitimate interests / steps at your request); list updates are sent only with your consent, which you can withdraw anytime by replying “remove me”. We keep enquiries and list details only while needed for that purpose or our legal records, then delete them. We do not sell personal information. WhatsApp/Meta and email providers handle messages under their own terms. Separately, the PAN21 visitor counter in this footer counts page views: PAN21 states it sets no cookies, uses no fingerprinting, and stores IP addresses only as daily rotating anonymous hashes. This site sets no advertising cookies. You can ask us about access, correction, deletion, restriction or objection, and you can complain to the Information Commissioner’s Office (ico.org.uk). Links to other sites are covered by those sites’ policies.</p>
     </details>
@@ -5178,6 +5253,15 @@ if(document.readyState!=='complete'){
   });
   window.addEventListener('load',function(){if(!interacted)fromHash(false);});
 }
+})();
+</script>
+
+<script id="tobi-v12-js">
+(function(){
+  var pc=document.getElementById('page-price-checker');
+  function syncPc(){document.body.classList.toggle('pc-open',!!(pc&&!pc.hidden));}
+  if(pc&&window.MutationObserver){new MutationObserver(syncPc).observe(pc,{attributes:true,attributeFilter:['hidden']});}
+  syncPc();
 })();
 </script>
 </body>
