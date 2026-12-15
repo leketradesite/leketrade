@@ -1310,7 +1310,8 @@
           <li>Playlists shaped around the sounds we actually play</li>
           <li>Send us a track you love and we'll build around it</li>
         </ul>
-        <a class="fam-link" href="https://wa.me/447359751743?text=Hi%20LekeTrade%2C%20here%27s%20a%20track%20for%20Lekemusiz%3A" target="_blank" rel="noopener">Send a track on WhatsApp →</a>
+        <a class="fam-link" href="https://open.spotify.com/playlist/2OcvJzdJQqInf6m24OUIr7" target="_blank" rel="noopener">Listen on Spotify →</a>
+        <a class="fam-link" style="margin-top:0" href="https://wa.me/447359751743?text=Hi%20LekeTrade%2C%20here%27s%20a%20track%20for%20Lekemusiz%3A" target="_blank" rel="noopener">Send a track on WhatsApp →</a>
       </article>
 
       <article class="fam" id="clothing">
@@ -2176,29 +2177,29 @@
           <div class="ticket-body">
             <ul class="ticket-games">
               <li>
-                <span class="game-mark mark-none" aria-hidden="true">·</span>
-                <span class="game-main"><b>PSV Eindhoven — to win</b><span>PSV Eindhoven vs Telstar</span></span>
-                <span class="game-score">—<small>Leg</small></span>
-              </li>
-              <li>
                 <span class="game-mark mark-no" aria-label="Wrong">✗</span>
-                <span class="game-main"><b>Bayern Munich — to win</b><span>Bayern Munich vs Slavia Prague — Bayern lost</span></span>
-                <span class="game-score">Lost<small>Full time</small></span>
-              </li>
-              <li>
-                <span class="game-mark mark-none" aria-hidden="true">·</span>
-                <span class="game-main"><b>Benfica — to win</b><span>Benfica vs OFI Crete</span></span>
-                <span class="game-score">—<small>Leg</small></span>
-              </li>
-              <li>
-                <span class="game-mark mark-none" aria-hidden="true">·</span>
-                <span class="game-main"><b>AEK Athens — to win</b><span>AEK Athens vs Volos NFC</span></span>
-                <span class="game-score">—<small>Leg</small></span>
+                <span class="game-main"><b>Bayern Munich — to win</b><span>Bayern Munich vs Slavia Prague · Tue 8 Dec 2026</span></span>
+                <span class="game-score">3–5<small>FT · ✗ Wrong</small></span>
               </li>
               <li>
                 <span class="game-mark mark-ok" aria-label="Correct">✓</span>
-                <span class="game-main"><b>Barcelona — to win</b><span>Málaga vs Barcelona</span></span>
-                <span class="game-score">0–6<small>Full time</small></span>
+                <span class="game-main"><b>Benfica — to win</b><span>Benfica vs OFI Crete · Thu 10 Dec 2026</span></span>
+                <span class="game-score">6–1<small>FT · ✓ Correct</small></span>
+              </li>
+              <li>
+                <span class="game-mark mark-ok" aria-label="Correct">✓</span>
+                <span class="game-main"><b>Barcelona — to win</b><span>Málaga vs Barcelona · Sat 12 Dec 2026</span></span>
+                <span class="game-score">0–6<small>FT · ✓ Correct</small></span>
+              </li>
+              <li>
+                <span class="game-mark mark-ok" aria-label="Correct">✓</span>
+                <span class="game-main"><b>PSV Eindhoven — to win</b><span>PSV Eindhoven vs Telstar · Sun 13 Dec 2026</span></span>
+                <span class="game-score">4–1<small>FT · ✓ Correct</small></span>
+              </li>
+              <li>
+                <span class="game-mark mark-ok" aria-label="Correct">✓</span>
+                <span class="game-main"><b>AEK Athens — to win</b><span>AEK Athens vs Volos NFC · Sun 13 Dec 2026</span></span>
+                <span class="game-score">4–0<small>FT · ✓ Correct</small></span>
               </li>
             </ul>
             <div class="seal-row">
@@ -3199,14 +3200,20 @@
     weekly: {
       week: "8–14 Dec",
       /* Settled — LOST: the Bayern Munich leg lost, so the ticket
-         can't land. No tap-to-play is offered on a settled ticket. */
+         can't land. No tap-to-play is offered on a settled ticket.
+         Every leg is frozen below as a dated full-time result
+         (ft + won). Frozen legs are rendered settled straight away
+         and are never sent to the live ESPN refresh, so the feed
+         can never overwrite them. Benfica 6–1 OFI Crete, Thu 10 Dec
+         2026, verified against Transfermarkt / Soccerway /
+         Sportradar. */
       weekDates: ["20261208", "20261209", "20261210", "20261211", "20261212", "20261213", "20261214"],
       legs: [
-        { team: "PSV Eindhoven", league: "ned.1", espn: "PSV Eindhoven", fixture: "PSV Eindhoven vs Telstar · PSV to win · 1.10" },
-        { team: "Bayern Munich", league: "uefa.champions", espn: "Bayern Munich", fixture: "Bayern Munich vs Slavia Prague · Bayern to win · 1.14", ft: "Bayern Munich vs Slavia Prague — Bayern lost", won: false },
-        { team: "Benfica", league: "uefa.europa", espn: "Benfica", fixture: "Benfica vs OFI Crete · Benfica to win · 1.14" },
-        { team: "AEK Athens", league: "gre.1", espn: "AEK Athens", fixture: "AEK Athens vs Volos NFC · AEK to win · 1.11" },
-        { team: "Barcelona", league: "esp.1", espn: "Barcelona", fixture: "Málaga vs Barcelona · Barcelona to win · 1.14" }
+        { team: "Bayern Munich", league: "uefa.champions", espn: "Bayern Munich", fixture: "Bayern Munich vs Slavia Prague · Tue 8 Dec 2026 · Bayern to win · 1.14", ft: "3–5", won: false },
+        { team: "Benfica", league: "uefa.europa", espn: "Benfica", fixture: "Benfica vs OFI Crete · Thu 10 Dec 2026 · Benfica to win · 1.14", ft: "6–1", won: true },
+        { team: "Barcelona", league: "esp.1", espn: "Barcelona", fixture: "Málaga vs Barcelona · Sat 12 Dec 2026 · Barcelona to win · 1.14", ft: "0–6", won: true },
+        { team: "PSV Eindhoven", league: "ned.1", espn: "PSV Eindhoven", fixture: "PSV Eindhoven vs Telstar · Sun 13 Dec 2026 · PSV to win · 1.10", ft: "4–1", won: true },
+        { team: "AEK Athens", league: "gre.1", espn: "AEK Athens", fixture: "AEK Athens vs Volos NFC · Sun 13 Dec 2026 · AEK to win · 1.11", ft: "4–0", won: true }
       ],
       combined: "1.81x"
     }
@@ -3291,19 +3298,16 @@
   var weeklyLive = [];
   LEKE_PICKS.weekly.legs.forEach(function(leg){
     var li = document.createElement("li");
+    // A frozen leg (ft set) is born settled — dated fixture, FT score
+    // and its ✓/✗ mark in the first paint, never "Loading…".
+    var scoreText = leg.ft ? "FT " + leg.ft : "";
+    var badgeCls = leg.ft ? (leg.won ? "v-correct" : "v-wrong") : "v-pending";
+    var badgeText = leg.ft ? (leg.won ? "✓ Correct" : "✗ Wrong") : "Loading…";
     li.innerHTML = '<span style="display:grid;gap:2px"><b>' + leg.team + '</b><small style="color:#c3cdea;font-weight:600">' + leg.fixture + '</small></span>' +
-      '<span class="wl-meta"><span class="wl-score"></span><span class="live-badge v-pending">Loading…</span><span>To win</span></span>';
+      '<span class="wl-meta"><span class="wl-score">' + scoreText + '</span><span class="live-badge ' + badgeCls + '">' + badgeText + '</span><span>To win</span></span>';
+    if (leg.ft) li.classList.add(leg.won ? "leg-correct" : "leg-wrong");
     weeklyLegs.appendChild(li);
     weeklyLive.push({ li: li, scoreEl: li.querySelector(".wl-score"), badgeEl: li.querySelector(".live-badge") });
-    if (leg.ft){
-      // Already played — settle the leg from the start (see daily picks).
-      var wui = weeklyLive[weeklyLive.length - 1];
-      wui.scoreEl.textContent = "FT · " + leg.ft;
-      wui.badgeEl.className = "live-badge " + (leg.won ? "v-correct" : "v-wrong");
-      wui.badgeEl.textContent = leg.won ? "✓ Correct" : "✗ Wrong";
-      li.classList.toggle("leg-correct", !!leg.won);
-      li.classList.toggle("leg-wrong", !leg.won);
-    }
   });
 
   if (weeklyBtn) weeklyBtn.addEventListener("click", function(){
@@ -3455,10 +3459,10 @@
   function renderWeeklyMatch(i, leg, m, feedOk){
     var ui = weeklyLive[i];
     if (!ui) return "pending";
+    // Frozen leg: the baked dated FT result stands. The live feed
+    // must never overwrite it, whatever ESPN returns for that team.
+    if (leg && leg.ft) return leg.won ? "correct" : "wrong";
     if (!m){
-      // No live match found — a leg with a baked full-time result stays
-      // settled (it was rendered settled on load); anything else is pending.
-      if (leg && leg.ft) return leg.won ? "correct" : "wrong";
       setBadge(ui.badgeEl, "v-pending", feedOk ? "No live data" : "Unavailable");
       return "pending";
     }
@@ -3491,6 +3495,8 @@
       });
     });
     var weeklyJobs = LEKE_PICKS.weekly.legs.map(function(leg){
+      // Frozen settled legs don't go to ESPN at all.
+      if (leg.ft) return Promise.resolve({ match: null, feedOk: true });
       var chain = Promise.resolve(null);
       LEKE_PICKS.weekly.weekDates.forEach(function(ds){
         chain = chain.then(function(found){
