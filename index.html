@@ -1443,13 +1443,14 @@ small{font-size:.9rem}
         </div>
         <button type="button" class="live-refresh" id="liveRefresh">↻ Refresh scores</button>
       </div>
-      <p class="live-summary" id="liveSummary" aria-live="polite">Free pick today: <b>AEK Athens X2 @1.20</b> — Wed 16 Dec · SportyBet code <b>TQGENY</b> (paper only). Settled record: <b>65W–12L, −1.40u</b>.</p>
+      <p class="live-summary" id="liveSummary" aria-live="polite">Free pick today: AEK Athens X2 @1.20 — Wed 16 Dec · SportyBet code TQGENY (paper only). Settled record: 65W–12L, −1.40u.</p>
 
       <div class="picks-grid">
         <div>
           <h3 style="color:#fff;font-size:1.15rem;margin-bottom:12px">Today — free pick</h3>
+          <p class="home-hint" style="margin-top:0;margin-bottom:12px">Free daily pick — Old Model: AEK Athens X2 @1.20, Wed 16 Dec 2026, 17:00 at Atromitos. SportyBet code TQGENY (paper only, no bet placed).</p>
           <div class="pick-list" id="dailyList"></div>
-          <p class="home-hint">Free daily pick — Old Model: <b>AEK Athens X2 @1.20</b>, Wed 16 Dec 2026, 17:00 at Atromitos. SportyBet code <b>TQGENY</b> (paper only, no bet placed).</p>
+          <p class="home-hint"><b>Why this pick:</b> AEK Athens are 3rd on 29 points, beat Volos 4–0 last time out and are unbeaten in 11 meetings with 13th-placed Atromitos, who have lost their last three league games. <b>Main risks:</b> the Athens derby setting and reported AEK absentees — Kervin Arriaga and Oleksandr Zubkov reported out; Kaan Kairinen and Barnabas Varga reported unavailable or doubtful. A short price is not proof of value.</p>
           <p class="home-hint"><b>Played a pick?</b> Tapping just counts your tap on this device so we can see which picks people use, and marks it green for you. It does <b>not</b> place a bet — open your own bookmaker app and place it there if you choose to.</p>
         </div>
 
@@ -1638,7 +1639,26 @@ small{font-size:.9rem}
           </div>
         </details>
 
-        <details class="ticket-block" open><summary aria-label="Tuesday 15 December free daily pick AEK Athens X2. Tap to open or close."><span class="ticket-when"><b>Tue 15 Dec — Free daily pick</b><span>AEK Athens X2 @1.20 · Wed 16 Dec 17:00 at Atromitos · Old Model · SportyBet code TQGENY (paper only)</span></span><span class="mini-seal seal-pending" aria-hidden="true">·</span><span class="ticket-chevron" aria-hidden="true">⌄</span></summary><div class="ticket-body"><ul class="ticket-games"><li><span class="game-mark" aria-label="Pending">·</span><span class="game-main"><b>AEK Athens — win or draw (X2)</b><span>Atromitos vs AEK Athens · Wed 16 Dec 2026 · 17:00 · Odds 1.20 · SportyBet code TQGENY (paper only)</span></span><span class="game-score">To play<small>Wed 16 Dec</small></span></li></ul></div></details>
+        <details class="ticket-block" open>
+          <summary aria-label="Tue 15 Dec — Free daily pick / AEK Athens X2 @1.20 · Wed 16 Dec 17:00 at Atromitos · Old Model · SportyBet code TQGENY (paper only) · Ticket LP-20261215-D01 · Result pending. Tap to open or close.">
+            <span class="ticket-when">
+              <b>Tue 15 Dec — Free daily pick</b>
+              <span>AEK Athens X2 @1.20 · Wed 16 Dec 17:00 at Atromitos · Old Model · SportyBet code TQGENY (paper only)</span>
+            </span>
+            <span class="mini-seal seal-pending" aria-hidden="true">·</span>
+            <span class="ticket-chevron" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="ticket-body">
+            <ul class="ticket-games">
+              <li>
+                <span class="game-mark mark-none" aria-label="Result pending">·</span>
+                <span class="game-main"><b>AEK Athens — win or draw (X2)</b><span>Atromitos vs AEK Athens · Greek Super League · Kick-off Wed 16 Dec 2026 17:00 UTC · Odds 1.20 · ~83.2% chance</span></span>
+                <span class="game-score">Pending<small>Result</small></span>
+              </li>
+            </ul>
+            <p class="seal-caption">One pick only today — only one priced fixture was available, so only one single ranks. Result pending; the seal is stamped at full time.</p>
+          </div>
+        </details>
 
         <p class="ticket-cat">Weekly Top 5</p>
 
@@ -2344,9 +2364,9 @@ small{font-size:.9rem}
 
       <article class="fam" id="pantry">
         <div class="bar" style="background:#eab308"></div>
-        <span class="status status-building">New · At the stall</span>
+        <span class="status status-building">New</span>
         <h3>Leke Pantry Shelf <small style="color:#fde68a">Take what you need · Leave what you can</small></h3>
-        <p>A small shelf at the market stall for the community — no charge, no fuss.</p>
+        <p>A small community shelf — no charge, no fuss.</p>
         <ul>
           <li>Sealed, in-date tins and packets only</li>
           <li>Take what you need, leave what you can</li>
@@ -3364,9 +3384,12 @@ small{font-size:.9rem}
        from ESPN once the match is over. A pick or leg with ft set is
        rendered settled straight away, so a finished match can never
        fall back to "to play" when the live feed can't be reached. */
-    /* Tuesday 15 Dec 2026 — AEK is FREE daily pick (Abraham correction 15 Dec ~14:58). Paid V9 stays off free. */
+    /* Tuesday 15 Dec 2026 — one pick only: only one priced fixture
+       was available, so only one single ranks (not padded to five).
+       Ticket LP-20261215-D01, result pending. Monday's five are
+       settled history only, in Tickets & Results below. */
     daily: [
-      { team: "AEK Athens", market: "Win or draw (X2) · Old Model · Odds 1.20", prob: 83.2, league: "gre.1", espn: "AEK Athens", fixture: "Atromitos vs AEK Athens · Wed 16 Dec 2026 · 17:00 · AEK Athens X2 @1.20 · SportyBet code TQGENY (paper only)" }
+      { team: "AEK Athens", market: "Win or draw (X2) · Old Model · Odds 1.20", prob: 83.2, league: "gre.1", espn: "AEK Athens", fixture: "Atromitos vs AEK Athens · Greek Super League · Wed 16 Dec 2026 17:00 UTC · AEK Athens X2 @1.20 · SportyBet code TQGENY (paper only) · Ticket LP-20261215-D01 · Result pending" }
     ],
     weekly: {
       week: "8–14 Dec",
@@ -3427,7 +3450,7 @@ small{font-size:.9rem}
   if (!LEKE_PICKS.daily.length){
     var pending = document.createElement("p");
     pending.className = "home-hint";
-    pending.innerHTML = "<b>No picks to show.</b> Today's pick will appear here when issued.";
+    pending.innerHTML = "<b>Free pick today: AEK Athens X2 @1.20 — Wed 16 Dec · SportyBet code TQGENY (paper only). Settled record: 65W–12L, −1.40u.</b>";
     dailyList.appendChild(pending);
   }
   LEKE_PICKS.daily.forEach(function(pick, i){
@@ -3703,9 +3726,9 @@ small{font-size:.9rem}
       if (counts.live) parts.push(counts.live + " live now");
       if (counts.pending) parts.push(counts.pending + " still to play");
       if (!LEKE_PICKS.daily.length){
-        liveSummaryEl.innerHTML = "Free pick: <b>AEK Athens X2 @1.20</b> Wed 16 Dec · SportyBet code <b>TQGENY</b> (paper only). Settled record: <b>65W–12L, −1.40u</b>.";
+        liveSummaryEl.innerHTML = "Free pick today: AEK Athens X2 @1.20 — Wed 16 Dec · SportyBet code TQGENY (paper only). Settled record: 65W–12L, −1.40u.";
       } else {
-        liveSummaryEl.innerHTML = "Free pick today: <b>AEK Athens X2 @1.20</b> — Wed 16 Dec · SportyBet code <b>TQGENY</b> (paper only)." + (parts.length ? " " + parts.join(" · ") + "." : "");
+        liveSummaryEl.innerHTML = "Free pick today: AEK Athens X2 @1.20 — Wed 16 Dec · SportyBet code TQGENY (paper only). Settled record: 65W–12L, −1.40u. So far: <b>" + (parts.length ? parts.join(" · ") : "no match found yet") + "</b>. Kick-off Wed 16 Dec 2026 17:00 UTC; result pending until full time, when it is marked from the final score.";
       }
       if (wCounts.wrong > 0){
         ticketStatusEl.innerHTML = "<b>✗ Ticket lost</b> — settled. The Bayern Munich leg lost, so this ticket can't land.";
@@ -3925,7 +3948,7 @@ small{font-size:.9rem}
     },
     {
       keys: ["pantry", "pantry shelf", "food shelf", "tins"],
-      html: "<b>Leke Pantry Shelf</b> is a small shelf at the market stall — sealed, in-date tins and packets only. Take what you need, leave what you can. Nothing perishable, nothing opened, nothing out of date. The shelf <b>never takes cash and never sells anything</b>. " +
+      html: "<b>Leke Pantry Shelf</b> is a small community shelf — sealed, in-date tins and packets only. Take what you need, leave what you can. Nothing perishable, nothing opened, nothing out of date. The shelf <b>never takes cash and never sells anything</b>. " +
         jump("#pantry", "See the Pantry Shelf")
     },
     {
