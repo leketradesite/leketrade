@@ -1,4 +1,4 @@
-const C="leke-fitness-v116";
+const C="leke-fitness-v117";
 const CORE=["./","./index.html","./manifest.webmanifest","./icon.svg","./install.html","./diag.html"];
 const GAMES=["abe-invaders","ava-avantasia","ava-coin-catch","ava-orbit-hop","ava-lantern-crossing","ava-pendulum-post","ava-star-merge","leke-dash","leke-penalties","leke-tower"].flatMap(g=>["./games/"+g+"/","./games/"+g+"/index.html"]);
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(CORE).then(()=>Promise.allSettled(GAMES.map(g=>c.add(g))))))});
