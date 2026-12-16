@@ -1,6 +1,6 @@
-const C="leke-fitness-v110";
+const C="leke-fitness-v112";
 const CORE=["./","./index.html","./manifest.webmanifest","./icon.svg","./install.html","./diag.html"];
-const GAMES=["abe-invaders","ava-avantasia","ava-coin-catch","ava-orbit-hop","ava-pendulum-post","ava-star-merge","leke-dash","leke-penalties","leke-tower"].flatMap(g=>["./games/"+g+"/","./games/"+g+"/index.html"]);
+const GAMES=["abe-invaders","ava-avantasia","ava-coin-catch","ava-orbit-hop","ava-lantern-crossing","ava-pendulum-post","ava-star-merge","leke-dash","leke-penalties","leke-tower"].flatMap(g=>["./games/"+g+"/","./games/"+g+"/index.html"]);
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(CORE).then(()=>Promise.allSettled(GAMES.map(g=>c.add(g))))))});
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener("message",e=>{if(e.data&&e.data.type==="SKIP_WAITING")self.skipWaiting()});
