@@ -1702,7 +1702,7 @@ const installedApp=matchMedia("(display-mode: standalone)").matches||navigator.s
 if(installedApp)$("installCard").hidden=true;
 let deferred=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});
 $("installBtn").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;return}$("installHelp").scrollIntoView({behavior:"smooth",block:"center"})};
-const APP_VERSION="v175";document.getElementById("appVersion").textContent=APP_VERSION;
+const APP_VERSION="v176";document.getElementById("appVersion").textContent=APP_VERSION;
 const versionNum=v=>{const m=String(v||"").match(/(\d+)/);return m?+m[1]:0};
 const isNewerVersion=(latest,current)=>versionNum(latest)>versionNum(current);
 let swReg=null,updateWorker=null,refreshing=false;
