@@ -398,6 +398,43 @@ body{background:#5b2a9d!important;color:#fff!important}
 .appsearch input{background:#fff!important;color:#101038!important;border-radius:20px!important;padding:20px!important}
 #view-picks{background:#ffc21c!important;color:#241a00!important;border-radius:24px;padding:20px}
 #view-picks h2,#view-picks p,#view-picks small,#view-picks li,#view-picks summary{color:#241a00!important}
+</style><style id="house-cards-v182">
+/* v182 house cards: exact preview shape/colour, crisp, content/ON/badges preserved */
+html,body{overflow-x:hidden!important}
+.v12openlabel{color:#ffc21c!important;font-size:28px!important;font-weight:800!important;margin:6px 0 16px!important}
+.v12open,.hubgrid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:14px!important}
+.v12tile,.hubgrid .house{border-radius:32px!important;padding:22px 18px!important;min-height:150px!important;color:#101038!important;border:0!important;filter:none!important;opacity:1!important;text-shadow:none!important;box-shadow:none!important;-webkit-font-smoothing:antialiased!important;text-rendering:optimizeLegibility!important}
+.v12tile{font-size:24px!important;font-weight:800!important;line-height:1.2!important}
+.v12tile small{display:block!important;margin-top:8px!important;font-size:17px!important;font-weight:700!important;color:#101038!important}
+.hubgrid .house:before,.hubgrid .house:after{content:none!important}
+.hubgrid .house .ic{display:inline!important;width:auto!important;height:auto!important;font-size:24px!important;line-height:1.2!important;background:transparent!important;border:0!important;box-shadow:none!important;filter:none!important;margin:0!important}
+.hubgrid .house b{display:inline!important;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;font-size:24px!important;font-weight:800!important;line-height:1.2!important;letter-spacing:0!important;text-transform:none!important;color:#101038!important;text-shadow:none!important;margin:0!important;text-align:left!important}
+.hubgrid .house b .mc-l{color:#101038!important;text-shadow:none!important}
+.hubgrid .house b.long{font-size:20px!important}
+.hubgrid .house b.xl{font-size:19px!important}
+.hubgrid .house .house-on{display:inline-block!important;background:#16a34a!important;color:#fff!important;border-radius:99px!important;padding:2px 10px!important;font-size:12px!important;font-weight:800!important;line-height:1.5!important;margin:0 0 0 8px!important;vertical-align:middle!important;white-space:nowrap!important;text-shadow:none!important}
+.hubgrid .house>span:last-child{display:block!important;margin-top:8px!important;font-size:17px!important;font-weight:700!important;color:#101038!important;text-shadow:none!important}
+.hubgrid .house .syncbadge{display:block!important;margin-top:8px!important;text-shadow:none!important}
+.hubgrid .house[href="#fitness"],.v12tile[href="#fitness"]{background:#35d99a!important}
+.hubgrid .house[href="#picks"],.v12tile[href="#picks"]{background:#ffc21c!important}
+.hubgrid .house[href="#games"],.v12tile[href="#games"]{background:#7fe7dc!important}
+.hubgrid .house[href="#movies"],.v12tile[href="#movies"]{background:#ff5c8a!important}
+.hubgrid .house[href="#trading"],.v12tile[href="#trading"]{background:#4da3ff!important}
+.hubgrid .house[href="#music"],.v12tile[href="#music"]{background:#c792ff!important}
+.hubgrid .house[href="#learn"],.v12tile[href="#learn"]{background:#6fd3ff!important}
+.hubgrid .house[href="#money"],.v12tile[href="#money"]{background:#2fd4c4!important}
+.hubgrid .house[href="#herbs"],.v12tile[href="#herbs"]{background:#8ee63a!important}
+.hubgrid .house[href="#coin"],.v12tile[href="#coin"]{background:#ffb03a!important}
+.hubgrid .house[href="#marketplace"],.v12tile[href="#marketplace"]{background:#ff8a5c!important}
+.hubgrid .house[href="#lottery"],.v12tile[href="#lottery"]{background:#ff6fd8!important}
+.hubgrid .house[href="#school"],.v12tile[href="#school"]{background:#ffe14d!important}
+.hubgrid .house[href="#partners"],.v12tile[href="#partners"]{background:#5ce68a!important}
+.hubgrid .house[href="#restate"],.v12tile[href="#restate"]{background:#ffb03a!important}
+.hubgrid .house[href="#driving"],.v12tile[href="#driving"]{background:#ff7a7a!important}
+.hubgrid .house[href="#mineral"],.v12tile[href="#mineral"]{background:#ffd166!important}
+.hubgrid .house[href="#send"],.v12tile[href="#send"]{background:#6fd3ff!important}
+.hubgrid .house[href="#price"],.v12tile[href="#price"]{background:#ff6fd8!important}
+.hubgrid .house[href="#suggestions"],.v12tile[href="#suggestions"]{background:#c792ff!important}
 </style></head><body>
 <a class="skip-link" href="#main">Skip to content ↓</a>
 <header class="brand"><div class="wm mc" aria-label="LekeTrade">LekeTrade</div></header><div class="rainbow"></div>
@@ -1728,7 +1765,7 @@ const installedApp=matchMedia("(display-mode: standalone)").matches||navigator.s
 if(installedApp)$("installCard").hidden=true;
 let deferred=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});
 $("installBtn").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;return}$("installHelp").scrollIntoView({behavior:"smooth",block:"center"})};
-const APP_VERSION="v180";document.getElementById("appVersion").textContent=APP_VERSION;
+const APP_VERSION="v184";document.getElementById("appVersion").textContent=APP_VERSION;
 const versionNum=v=>{const m=String(v||"").match(/(\d+)/);return m?+m[1]:0};
 const isNewerVersion=(latest,current)=>versionNum(latest)>versionNum(current);
 let swReg=null,updateWorker=null,refreshing=false;
