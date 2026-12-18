@@ -435,6 +435,13 @@ html,body{overflow-x:hidden!important}
 .hubgrid .house[href="#send"],.v12tile[href="#send"]{background:#6fd3ff!important}
 .hubgrid .house[href="#price"],.v12tile[href="#price"]{background:#ff6fd8!important}
 .hubgrid .house[href="#suggestions"],.v12tile[href="#suggestions"]{background:#c792ff!important}
+</style><style id="clarity-v185">
+/* v185 clarity: flat saturated cards exactly Abraham screenshot, NO blackish/dark gradient covering, no pale wash */
+body{background:#5b2a9d!important;background-image:none!important}
+#view-hub{background:transparent!important;background-image:none!important;box-shadow:none!important}
+.v12tile,.hubgrid .house,.hubgrid .house:active,.hubgrid .house:focus,.hubgrid .house:focus-visible{background-image:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;mix-blend-mode:normal!important;opacity:1!important;box-shadow:none!important;text-shadow:none!important}
+.v12tile:before,.v12tile:after,.hubgrid .house:before,.hubgrid .house:after{content:none!important;background:none!important;background-image:none!important;box-shadow:none!important}
+.hubgrid .house .ic{background:transparent!important;background-image:none!important;box-shadow:none!important;filter:none!important;width:auto!important;height:auto!important}
 </style></head><body>
 <a class="skip-link" href="#main">Skip to content ↓</a>
 <header class="brand"><div class="wm mc" aria-label="LekeTrade">LekeTrade</div></header><div class="rainbow"></div>
@@ -1765,7 +1772,7 @@ const installedApp=matchMedia("(display-mode: standalone)").matches||navigator.s
 if(installedApp)$("installCard").hidden=true;
 let deferred=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});
 $("installBtn").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;return}$("installHelp").scrollIntoView({behavior:"smooth",block:"center"})};
-const APP_VERSION="v184";document.getElementById("appVersion").textContent=APP_VERSION;
+const APP_VERSION="v185";document.getElementById("appVersion").textContent=APP_VERSION;
 const versionNum=v=>{const m=String(v||"").match(/(\d+)/);return m?+m[1]:0};
 const isNewerVersion=(latest,current)=>versionNum(latest)>versionNum(current);
 let swReg=null,updateWorker=null,refreshing=false;
