@@ -1527,9 +1527,9 @@ input,select,textarea,button{max-width:100%}
     <div class="picks-wrap" id="picksApp">
       <div class="picks-top">
         <div>
-          <div class="picks-date" id="picksDateLabel">Saturday · picks pending</div>
+          <div class="picks-date" id="picksDateLabel">Saturday · 5 picks today</div>
           <div class="picks-date-big" id="picksDateBig">Sat 19 Dec 2026</div>
-          <p style="color:var(--muted);margin-top:8px;max-width:34rem"><b style="color:#fff">Saturday picks — Sat 19 Dec 2026.</b> Not issued yet — no Saturday picks on the board yet. Friday's 5 free picks, issued Fri 18 Dec 2026, are below: Manchester City win or draw (1X) @1.10, AFC Bournemouth win or draw (1X) @1.14, Internazionale win or draw (X2) @1.14, Bayern Munich win or draw (1X) @1.16 and Vancouver Whitecaps win or draw (1X) @1.21. Settled record: 70W–12L, −0.20u.</p>
+          <p style="color:var(--muted);margin-top:8px;max-width:34rem"><b style="color:#fff">Saturday picks — Sat 19 Dec 2026.</b> 5 free picks issued Sat 19 Dec 2026: Olympiacos win or draw (1X) @1.05, Barcelona win or draw (1X) @1.07, Panathinaikos win or draw (1X) @1.08, Real Madrid win or draw (X2) @1.09 and Manchester City win or draw (1X) @1.10. Settled record: 70W–12L, −0.20u.</p>
         </div>
         <div style="display:grid;gap:10px;justify-items:end">
           <span class="picks-free">● Free — no charge</span>
@@ -1551,16 +1551,16 @@ input,select,textarea,button{max-width:100%}
       <div class="live-bar">
         <div class="live-bar-left">
           <span class="live-dot" aria-hidden="true"></span>
-          <span><b>Saturday picks pending.</b> Friday's 5 free picks are below — scores update here once they kick off.<br><span id="liveUpdated">Fixtures Fri 18 – Sat 19 Dec 2026 — to play.</span></span>
+          <span><b>Saturday picks issued.</b> 5 free picks below — scores update here once they kick off.<br><span id="liveUpdated">Fixtures Sat 19 – Sun 20 Dec 2026 — to play.</span></span>
         </div>
         <button type="button" class="live-refresh" id="liveRefresh">↻ Refresh scores</button>
       </div>
-      <p class="live-summary" id="liveSummary" aria-live="polite">Saturday picks not issued yet. Friday picks issued — 5 free picks for Fri 18 – Sat 19 Dec fixtures. Settled record: 70W–12L, −0.20u. Wednesday's AEK Athens pick is settled history only, in Tickets &amp; Results below.</p>
+      <p class="live-summary" id="liveSummary" aria-live="polite">Saturday picks issued — 5 free picks for Sat 19 – Sun 20 Dec fixtures. Settled record: 70W–12L, −0.20u. Wednesday's AEK Athens pick is settled history only, in Tickets &amp; Results below.</p>
 
       <div class="picks-grid">
         <div>
-          <h3 style="color:#fff;font-size:1.15rem;margin-bottom:12px">Friday picks (Fri 18 Dec) — Saturday pending</h3>
-          <p class="home-hint" style="margin-top:0;margin-bottom:12px"><b>5 free singles issued Fri 18 Dec 2026.</b> Manchester City (1X) @1.10, AFC Bournemouth (1X) @1.14, Internazionale (X2) @1.14, Bayern Munich (1X) @1.16, Vancouver Whitecaps (1X) @1.21.</p>
+          <h3 style="color:#fff;font-size:1.15rem;margin-bottom:12px">Saturday picks (Sat 19 Dec)</h3>
+          <p class="home-hint" style="margin-top:0;margin-bottom:12px"><b>5 free singles issued Sat 19 Dec 2026.</b> Olympiacos win or draw (1X) @1.05, Barcelona win or draw (1X) @1.07, Panathinaikos win or draw (1X) @1.08, Real Madrid win or draw (X2) @1.09 and Manchester City win or draw (1X) @1.10.</p>
           <div class="pick-list" id="dailyList"></div>
           <p class="home-hint"><b>Settled history only:</b> Wednesday's AEK Athens X2 pick won 0–3 at Atromitos (FT) and is sealed in Tickets &amp; Results below. It is not a Thursday pick. Settled record: 70W–12L, −0.20u.</p>
           <p class="home-hint"><b>Played a pick?</b> Tapping a pick just counts your tap on this device and marks it green for you. It does <b>not</b> place a bet — open your own bookmaker app and place it there if you choose to.</p>
@@ -1873,7 +1873,7 @@ input,select,textarea,button{max-width:100%}
         </div>
       </div>
 
-      <p style="margin-top:18px;font-size:.85rem;color:var(--muted)">The date at the top always shows which day you're looking at: Sat 19 Dec 2026, with Saturday's picks not issued yet and Friday's 5 free picks below. Wednesday's AEK result in Tickets &amp; Results is settled history only. Leke Picks is information only and is not a betting service.</p>
+      <p style="margin-top:18px;font-size:.85rem;color:var(--muted)">The date at the top always shows which day you're looking at: Sat 19 Dec 2026, with Saturday's 5 free picks below. Wednesday's AEK result in Tickets &amp; Results is settled history only. Leke Picks is information only and is not a betting service.</p>
     </div>
   </div>
 </section>
@@ -3750,14 +3750,14 @@ document.getElementById('leak-score-btn').addEventListener('click',function(){
    ============================================================ */
 (function(){
   var LEKE_PICKS = {
-    dateLabel: "Saturday · picks pending",
+    dateLabel: "Saturday · 5 picks today",
     dateBig: "Sat 19 Dec 2026",
     /* Live scores come from ESPN — the same source the picks are taken
        from. espnDate is the picks day as YYYYMMDD; league is the ESPN
        league slug and espn is the team's name as ESPN lists it, so each
        pick can be matched to its live match. fixture is what shows if
        the live feed can't be reached. */
-    espnDate: "20261218", /* Fri 18 Dec — picks issued today */
+    espnDate: "20261219", /* Sat 19 Dec — picks issued today */
     /* ft + won: the full-time score and whether the pick landed, read
        from ESPN once the match is over. A pick or leg with ft set is
        rendered settled straight away, so a finished match can never
@@ -3769,11 +3769,11 @@ document.getElementById('leak-score-btn').addEventListener('click',function(){
        history only, in Tickets & Results. Settled record:
        70W–12L, −0.20u. */
     daily: [
-      { team: "Manchester City", market: "Win or draw (1X) · Ticket LP-20261218-D01 · Premier League · Odds 1.10 · Confidence high", prob: 90.5, league: "eng.1", espn: "Manchester City", fixture: "Manchester City vs Hull City · Kick-off Sat 19 Dec 2026 15:00 UTC", detail: "<b>Why / main risk:</b> Sat 19 Dec: 91% market-implied chance (not a value claim); City are 2nd, beat Bradford 5-0 in midweek with key men rested, have won six of the last seven meetings with Hull and only Mateo Kovacic is out. Main risk is real: Hull are 6th, unbeaten in five with four wins, while City have one win in their last five league games." },
-      { team: "AFC Bournemouth", market: "Win or draw (1X) · Ticket LP-20261218-D02 · Premier League · Odds 1.14 · Confidence medium", prob: 88.0, league: "eng.1", espn: "AFC Bournemouth", fixture: "AFC Bournemouth vs Coventry City · Kick-off Sat 19 Dec 2026 15:00 UTC", detail: "<b>Why / main risk:</b> Sat 19 Dec: 88% market-implied chance, helped by Coventry's joint-worst away record (one win, six defeats, four goals scored) and Bournemouth winning three of the last five meetings. Main risk is Bournemouth themselves: four straight defeats in all competitions, two games in the last seven days, and Juanlu Sanchez, Alex Toth and Julian Araujo still out." },
-      { team: "Internazionale", market: "Win or draw (X2) · Ticket LP-20261218-D03 · Serie A · Odds 1.14 · Confidence medium", prob: 87.8, league: "ita.1", espn: "Inter Milan", fixture: "Lecce vs Internazionale · Kick-off Fri 18 Dec 2026 19:45 UTC", detail: "<b>Why / main risk:</b> Fri 18 Dec: 88% market-implied chance; Inter are 2nd with 43 goals in 15 league games, have won their last six meetings with Lecce without conceding, and Lecce have lost five straight home league games. Main risk: Inter are winless in three, have conceded 11 in their last three league games, are without Hakan Calhanoglu, Piotr Zielinski and Carlos Augusto, and may rotate before Tuesday's Supercoppa final." },
-      { team: "Bayern Munich", market: "Win or draw (1X) · Ticket LP-20261218-D04 · Bundesliga · Odds 1.16 · Confidence medium", prob: 85.9, league: "ger.1", espn: "Bayern Munich", fixture: "Bayern Munich vs Werder Bremen · Kick-off Fri 18 Dec 2026 19:30 UTC", detail: "<b>Why / main risk:</b> Fri 18 Dec: 86% market-implied chance; Bayern have won seven of the last eight meetings with Werder, who are winless in three, have one win in nine away league games and travel without suspended captain Marco Friedl among many absentees. Main risk is Bayern's own state: two straight defeats and Harry Kane, Jamal Musiala, Manuel Neuer, Konrad Laimer and Ismael Saibari injured with Joshua Kimmich suspended." },
-      { team: "Vancouver Whitecaps", market: "Win or draw (1X) · Ticket LP-20261218-D05 · MLS · Odds 1.21 · Confidence medium", prob: 82.5, league: "usa.1", espn: "Vancouver Whitecaps", fixture: "Vancouver Whitecaps vs New England Revolution · Kick-off Sat 19 Dec 2026 02:00 UTC", detail: "<b>Why / main risk:</b> Sat 19 Dec (02:00 London): 82% market-implied chance in the MLS Cup final; Vancouver won the Western Conference, have won seven straight including 2-0 over St. Louis on 12 Dec, and host at BC Place. Main risk: it is a one-off final, New England have won four of their last five and are unbeaten in the recent head-to-head, while Sam Adekugbe, Kenji Cabrera, Rayan Elloumi and Belal Halbouni are out for Vancouver." }
+      { team: "Olympiacos", market: "Win or draw (1X) · Ticket LP-20261219-D01 · Greek Super League · Odds 1.05 · Confidence high", prob: 95.6, league: "gre.1", espn: "Olympiacos", fixture: "Olympiacos vs Panetolikos · Kick-off Sun 20 Dec 2026 15:00 UTC", detail: "<b>Why / main risk:</b> Sun 20 Dec: 96% market-implied chance (not a value claim); Olympiacos are unbeaten in nine league games and won the last four meetings with Panetolikos, who lost 3 of their last 5. Main risk: reported absences including Ayoub El Kaabi and Gustavo Puerta, and a high chance is not value — no proven edge." },
+      { team: "Barcelona", market: "Win or draw (1X) · Ticket LP-20261219-D02 · La Liga · Odds 1.07 · Confidence high", prob: 93.2, league: "esp.1", espn: "Barcelona", fixture: "Barcelona vs Real Sociedad · Kick-off Sat 19 Dec 2026 20:00 UTC", detail: "<b>Why / main risk:</b> Sat 19 Dec: 93% market-implied chance; Barcelona have won 16 of 17 league games and 27 of the last 28 home league meetings with Real Sociedad. Main risk: Lamine Yamal, Frenkie de Jong, Andreas Christensen and Roony Bardghji are out, and Sociedad have won three straight." },
+      { team: "Panathinaikos", market: "Win or draw (1X) · Ticket LP-20261219-D03 · Greek Super League · Odds 1.08 · Confidence high", prob: 92.9, league: "gre.1", espn: "Panathinaikos", fixture: "Panathinaikos vs Iraklis · Kick-off Sun 20 Dec 2026 15:30 UTC", detail: "<b>Why / main risk:</b> Sun 20 Dec: 93% market-implied chance; Panathinaikos top the league and have won all seven home league games, while Iraklis are 10th and lost 4 of their last 5. Main risk: short rest after Brighton on Thu 17 Dec and several absences including Rick van Drongelen and Azzedine Ounahi." },
+      { team: "Real Madrid", market: "Win or draw (X2) · Ticket LP-20261219-D04 · La Liga · Odds 1.09 · Confidence high", prob: 92.1, league: "esp.1", espn: "Real Madrid", fixture: "Deportivo vs Real Madrid · Kick-off Sun 20 Dec 2026 20:00 UTC", detail: "<b>Why / main risk:</b> Sun 20 Dec: 92% market-implied chance; Madrid won 4 and drew 1 of their last five and won their last 10 meetings with Deportivo. Main risk: Raul Asencio, Dean Huijsen and Rodrygo are out, and Deportivo are unbeaten in four." },
+      { team: "Manchester City", market: "Win or draw (1X) · Ticket LP-20261219-D05 · Premier League · Odds 1.10 · Confidence medium", prob: 90.5, league: "eng.1", espn: "Manchester City", fixture: "Manchester City vs Hull City · Kick-off Sat 19 Dec 2026 15:00 UTC", detail: "<b>Why / main risk:</b> Sat 19 Dec: 91% market-implied chance, but judgement is cautious: City have one win in eight league games, while Hull are unbeaten in five. Cover is the draw; main risk is Hull's form, though top scorer Oli McBurnie is out and City's only absentee is Mateo Kovacic." }
     ],
     weekly: {
       week: "8–14 Dec",
