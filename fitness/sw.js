@@ -1,9 +1,9 @@
-/* LekeTrade app service worker v196 (Hiro, 18 Dec 2026).
+/* LekeTrade app service worker v197 (Hiro, 18 Dec 2026).
    Fixes stuck-old-app: previous live sw.js was 0 bytes, so no worker ever
    skipWaiting/clients.claim/deleted old caches and phones kept the old app.
    This worker activates immediately, deletes every old cache, and is
    network-first (no-store) for the app page and version.json. */
-const CACHE = "leke-app-v196";
+const CACHE = "leke-app-v197";
 self.addEventListener("install", (e) => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then((c) => c.add("./index.html")).catch(() => {}));
