@@ -1,37 +1,69 @@
 <!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SUMMUM X — Trade, Exchange & Finance</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:linear-gradient(165deg,#2a0a5e,#12062e 55%,#042f2e);color:#fff;font-size:18px}
-.wrap{max-width:1460px;margin:auto;padding:clamp(20px,4vw,64px)}
-.eyebrow{color:#facc15;font-weight:800;letter-spacing:.14em}h1{font-size:clamp(52px,8vw,104px);line-height:.98;margin:18px 0}.hl-y{color:#facc15}.hl-p{color:#c084fc}.hl-t{color:#2dd4bf}
-.sub{font-size:22px;color:#ede9fe;max-width:860px}
-.stack{display:grid;gap:24px;margin:44px 0}
-details{border-radius:32px;border:2px solid rgba(250,204,21,.55);box-shadow:0 28px 60px rgba(0,0,0,.45);overflow:hidden}
-summary{cursor:pointer;list-style:none;padding:30px 34px;display:flex;align-items:center;gap:20px;font-size:32px;font-weight:850}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;color:#fff;font-size:18px;background:
+radial-gradient(900px 520px at 12% -5%,rgba(192,132,252,.55),transparent 60%),
+radial-gradient(900px 560px at 95% 8%,rgba(45,212,191,.38),transparent 60%),
+radial-gradient(700px 420px at 50% 42%,rgba(250,204,21,.16),transparent 65%),
+linear-gradient(165deg,#2a0a5e,#12062e 55%,#042f2e)}
+.wrap{max-width:1500px;margin:auto;padding:clamp(24px,4.5vw,72px)}
+/* HEADING UNCHANGED from v28 — Abraham: top, colours, everything stays */
+.eyebrow{color:#facc15;font-weight:800;letter-spacing:.14em}
+h1{font-size:clamp(52px,8vw,104px);line-height:.98;margin:18px 0}
+.hl-y{color:#facc15}.hl-p{color:#c084fc}.hl-t{color:#2dd4bf}
+.sub{font-size:22px;color:#ede9fe;max-width:900px;line-height:1.5}
+/* Below: only the heading's colour way — deep purple, gold, violet, teal, white/cream */
+.stack{display:grid;gap:28px;margin:52px 0}
+details{border-radius:36px;border:2px solid rgba(250,204,21,.6);box-shadow:0 30px 70px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.25);overflow:hidden}
+summary{cursor:pointer;list-style:none;padding:34px 38px;display:flex;align-items:center;gap:22px;font-size:34px;font-weight:850;letter-spacing:-.01em}
 summary::-webkit-details-marker{display:none}
-.ico{flex:0 0 72px;width:72px;height:72px;display:grid;place-items:center;font-size:40px;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.35);border-radius:22px}
-summary:after{content:"＋";margin-left:auto;font-size:32px}.meta{margin-left:16px;font-size:16px;font-weight:800;background:rgba(0,0,0,.28);padding:10px 16px;border-radius:999px;white-space:nowrap}
-.body{padding:0 34px 34px 126px;font-size:18px;line-height:1.6}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.tile{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:24px;padding:22px}
-.tile b{font-size:22px}
-.picks{background:linear-gradient(155deg,#fff7d6,#fde68a);color:#1e0650}.trading{background:linear-gradient(155deg,#7c3aed,#1e0650)}
-.games{background:linear-gradient(155deg,#be185d,#500724)}.money{background:linear-gradient(155deg,#0d9488,#042f2e)}
-.fitness{background:linear-gradient(155deg,#15803d,#052e16)}.movies{background:linear-gradient(155deg,#1d4ed8,#172554)}
-.learn{background:linear-gradient(155deg,#0369a1,#082f49)}.market{background:linear-gradient(155deg,#6d28d9,#2e1065)}
-@media(max-width:700px){summary{font-size:26px;padding:24px}.ico{flex-basis:60px;width:60px;height:60px;font-size:34px}.body{padding:0 24px 28px}}
-footer{font-size:16px;padding:24px 0}
+summary:focus-visible{outline:4px solid #facc15;outline-offset:-4px}
+.ico{flex:0 0 76px;width:76px;height:76px;display:grid;place-items:center;font-size:42px;line-height:1;background:rgba(18,6,46,.35);border:2px solid rgba(250,204,21,.65);border-radius:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+summary:after{content:"＋";margin-left:auto;font-size:34px;color:#facc15;transition:transform .25s}
+details[open ] summary:after{transform:rotate(45deg)}
+.meta{margin-left:18px;font-size:16px;font-weight:800;letter-spacing:.06em;background:rgba(18,6,46,.45);color:#fff7d6;padding:11px 18px;border-radius:999px;white-space:nowrap;border:1px solid rgba(250,204,21,.5)}
+.body{padding:4px 38px 40px 136px;font-size:19px;line-height:1.65}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:20px}
+.tile{background:rgba(18,6,46,.32);border:1px solid rgba(255,255,255,.32);border-radius:26px;padding:26px;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.tile b{font-size:23px;color:#facc15}
+.tile p{margin:10px 0 0}
+.game{display:flex;align-items:center;gap:18px}
+.game .g-ico{flex:0 0 64px;width:64px;height:64px;display:grid;place-items:center;font-size:36px;line-height:1;background:rgba(255,255,255,.16);border:2px solid rgba(250,204,21,.55);border-radius:20px}
+.game b{color:#fff;font-size:22px;line-height:1.25}
+/* House gradients: blends of the heading palette only */
+.picks{background:linear-gradient(155deg,#fff7d6,#fde68a 55%,#facc15);color:#1e0650}
+.picks .meta{background:#1e0650;color:#facc15}.picks summary:after{color:#1e0650}
+.picks .tile{background:rgba(255,255,255,.55);border-color:rgba(30,6,80,.25)}.picks .tile b{color:#1e0650}
+.picks .ico{background:rgba(255,255,255,.5);border-color:rgba(30,6,80,.35)}
+.trading{background:linear-gradient(155deg,#7c3aed,#2a0a5e 70%)}
+.games{background:linear-gradient(155deg,#9333ea,#4c1d95 55%,#042f2e)}
+.money{background:linear-gradient(155deg,#0d9488,#042f2e 75%)}
+.money .tile b{color:#2dd4bf}
+.fitness{background:linear-gradient(155deg,#6d28d9,#1e0650 70%)}
+.movies{background:linear-gradient(155deg,#5b21b6,#12062e 60%,#042f2e)}
+.learn{background:linear-gradient(155deg,#0f766e,#12062e 80%)}
+.learn .tile b{color:#2dd4bf}
+.market{background:linear-gradient(155deg,#7e22ce,#2e1065 65%,#713f12)}
+@media(max-width:700px){summary{font-size:27px;padding:26px;gap:16px;flex-wrap:wrap}.ico{flex-basis:64px;width:64px;height:64px;font-size:36px}.meta{margin-left:80px}.body{padding:0 26px 32px}}
+footer{font-size:16px;padding:28px 0;color:#ede9fe}
+footer b{color:#facc15}
 </style></head><body><main class="wrap">
 <div class="eyebrow">ONE COMPANY · MANY HOUSES · TAP A HOUSE</div>
 <h1>Trade is <span class="hl-y">exchange</span>.<br>Energy. <span class="hl-p">Currency.</span><br><span class="hl-t">People to people.</span></h1>
-<p class="sub">Tap a house — it opens down in place.</p>
+<p class="sub">Tap a house — it opens down in place. Every colour below comes from the heading above: deep purple, gold, violet and teal, blended house to house.</p>
 <div class="stack">
 <details class="picks" open><summary><span class="ico">⚽</span>Leke Picks<span class="meta">● FREE · OPEN</span></summary><div class="body"><div class="grid"><div class="tile"><b>Today · Sat 19 Dec</b><p>Manchester City 1X · Barcelona 1X</p></div><div class="tile"><b>Sun 20 Dec</b><p>Olympiacos · Panathinaikos · Real Madrid</p></div><div class="tile"><b>Record</b><p>70W–12L · ✅ correct / ✗ wrong</p></div></div></div></details>
 <details class="trading"><summary><span class="ico">📈</span>Leke Trading<span class="meta">FREE / 🔒 PAID</span></summary><div class="body"><p>Free is free. Paid is paid. One glance tells you.</p><div class="grid"><div class="tile"><b>Free</b><p>15 open systems</p></div><div class="tile"><b>Paid</b><p>13 locked · £9.99/month founding</p></div></div></div></details>
-<details class="games"><summary><span class="ico">🎮</span>Leke Games<span class="meta">TAP TO PLAY</span></summary><div class="body"><div class="grid"><div class="tile"><span style="display:inline-grid;place-items:center;width:56px;height:56px;font-size:32px;background:rgba(255,255,255,.18);border-radius:16px">🪙</span><b> Leke Coin Catch</b></div><div class="tile"><span style="display:inline-grid;place-items:center;width:56px;height:56px;font-size:32px;background:rgba(255,255,255,.18);border-radius:16px">🚀</span><b> Leke Orbit Hop</b></div><div class="tile"><span style="display:inline-grid;place-items:center;width:56px;height:56px;font-size:32px;background:rgba(255,255,255,.18);border-radius:16px">🥁</span><b> Leke Drum Parade</b></div><div class="tile"><span style="display:inline-grid;place-items:center;width:56px;height:56px;font-size:32px;background:rgba(255,255,255,.18);border-radius:16px">🏮</span><b> Leke Lantern Crossing</b></div></div></div></details>
-<details class="money"><summary><span class="ico">💷</span>Leke Money<span class="meta">PAPER ONLY</span></summary><div class="body"><p>Converter, value-picture and partner route — no customer money until a verified licensed partner.</p></div></details>
+<details class="games"><summary><span class="ico">🎮</span>Leke Games<span class="meta">TAP TO PLAY</span></summary><div class="body"><div class="grid">
+<div class="tile game"><span class="g-ico">🪙</span><b>Leke Coin Catch</b></div>
+<div class="tile game"><span class="g-ico">🚀</span><b>Leke Orbit Hop</b></div>
+<div class="tile game"><span class="g-ico">🥁</span><b>Leke Drum Parade</b></div>
+<div class="tile game"><span class="g-ico">🏮</span><b>Leke Lantern Crossing</b></div>
+</div></div></details>
+<details class="money"><summary><span class="ico">💷</span>Leke Money<span class="meta">PAPER ONLY</span></summary><div class="body"><p>Converter and partner route — no customer money until a verified licensed partner.</p><p><b>Sending this? Send it as a picture instead.</b></p></div></details>
 <details class="fitness"><summary><span class="ico">🏃</span>Leke Fitness<span class="meta">● ON</span></summary><div class="body"><p>Routine, meals, weight and sleep in one package. Every exercise pictured.</p></div></details>
 <details class="movies"><summary><span class="ico">🎬</span>Leke Movies<span class="meta">DAILY</span></summary><div class="body"><p>Tiny Stories, Big Lessons — moving cartoons, frozen cast, preview before posting.</p></div></details>
 <details class="learn"><summary><span class="ico">🗣️</span>Leke Learn<span class="meta">COACHES</span></summary><div class="body"><p>Conversation-first language coaches, Welsh included, click through each page.</p></div></details>
 <details class="market"><summary><span class="ico">🛍️</span>Marketplace<span class="meta">£0</span></summary><div class="body"><p>Gifts waitlist open. Orders notify Abraham for fee and fulfilment.</p></div></details>
 </div>
-<footer>summumx.co.uk · hello@summumx.co.uk · SUMMUM X LTD · Company No. 16398356 · <a href="/privacy.html" style="color:#facc15">Privacy &amp; cookies</a> · <a href="/terms.html" style="color:#facc15">Terms of use</a> · <a href="https://summumx.co.uk/fitness/install.html" style="color:#facc15;font-weight:800">Get the free app</a></footer>
+<footer><b>summumx.co.uk</b> · hello@summumx.co.uk · SUMMUM X LTD · Company No. 16398356 · <a href="/privacy.html" style="color:#facc15">Privacy &amp; cookies</a> · <a href="/terms.html" style="color:#facc15">Terms of use</a> · <a href="https://summumx.co.uk/fitness/install.html" style="color:#2dd4bf;font-weight:800">Get the free app</a></footer>
 </main></body></html>
