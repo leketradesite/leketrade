@@ -1444,6 +1444,13 @@ section,.tool-card,.fam,.member,.game-card{border-radius:30px!important}
 p,li{font-size:max(16px,1em)}
 .freshness-stamp{font-size:16px!important}
 @media(max-width:760px){.wrap{padding-left:18px!important;padding-right:18px!important}.tool-card,.fam,.member,.game-card{padding:24px!important}}
+/* v26 visible fix: rich colour must show on phone too, heading untouched */
+.wrap{background:radial-gradient(760px 460px at 8% 0%,rgba(168,85,247,.95),transparent 62%),radial-gradient(700px 460px at 96% 12%,rgba(20,184,166,.75),transparent 58%),radial-gradient(760px 560px at 50% 58%,rgba(219,39,119,.42),transparent 62%),linear-gradient(165deg,#3b0a7a,#1e0650 48%,#0b2a4a)!important;border:2px solid rgba(250,204,21,.55)!important;box-shadow:0 30px 80px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.35)!important}
+section{margin-top:34px!important;margin-bottom:34px!important}
+.tool-card,.fam,.member,.game-card{background:linear-gradient(155deg,rgba(255,255,255,.20),rgba(255,255,255,.06))!important;border:2px solid rgba(250,204,21,.45)!important;backdrop-filter:blur(6px)}
+.fam:nth-child(3n+1),.tool-card:nth-child(3n+1){background:linear-gradient(155deg,rgba(124,58,237,.88),rgba(30,6,80,.92))!important}
+.fam:nth-child(3n+2),.tool-card:nth-child(3n+2){background:linear-gradient(155deg,rgba(13,148,136,.88),rgba(4,47,46,.92))!important}
+.fam:nth-child(3n),.tool-card:nth-child(3n){background:linear-gradient(155deg,rgba(190,24,93,.82),rgba(80,7,36,.92))!important}
 </style>
 </head>
 <body>
