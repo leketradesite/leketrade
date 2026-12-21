@@ -1816,7 +1816,7 @@ const installedApp=matchMedia("(display-mode: standalone)").matches||navigator.s
 if(installedApp)$("installCard").hidden=true;
 let deferred=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});
 $("installBtn").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;return}$("installHelp").scrollIntoView({behavior:"smooth",block:"center"})};
-const APP_VERSION="v245";document.getElementById("appVersion").textContent=APP_VERSION;
+const APP_VERSION="v247";document.getElementById("appVersion").textContent=APP_VERSION;
 const versionNum=v=>{const m=String(v||"").match(/(\d+)/);return m?+m[1]:0};
 const isNewerVersion=(latest,current)=>versionNum(latest)>versionNum(current);
 let swReg=null,updateWorker=null,refreshing=false;
@@ -2218,5 +2218,13 @@ img{filter:saturate(1.18) contrast(1.05)}
 #view-hub .wn-bar,#view-hub .offline-card,#view-hub .wn-panel{background:#fff8e7!important;color:#07122e!important}
 #view-hub .wn-date,.houseview .sub,.lrn-chip{color:#07122e!important}
 .lab{color:#ffffff!important}
+</style>
+<style id="no-yellowish-main-background">
+/* Abraham 21 Dec: remove yellowish wash from main purple background only.
+   House card colours, Picks/Fitness house backgrounds, wordmark, formation unchanged. */
+body:not([data-house="picks"]):not([data-house="fitness"]){
+ background:radial-gradient(100% 55% at 90% 4%,rgba(168,85,247,.55),transparent 60%),linear-gradient(180deg,#7c3aed 0%,#5b21b6 46%,#3b1470 100%)!important;
+ background-attachment:fixed!important;color:#fff!important}
+#view-hub .eyebrow,.v12openlabel,.v12bar a,body:not([data-house="picks"]) footer a{color:#ffffff!important}
 </style>
 </body></html>
