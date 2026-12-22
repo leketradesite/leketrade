@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Potion Pour</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;user-select:none;-webkit-user-select:none;touch-action:manipulation;overflow:hidden;background:#1b1035}
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column;position:relative;
+padding:calc(10px + env(safe-area-inset-top,0px) + var(--sdk-safe-top,0px)) calc(12px + env(safe-area-inset-right,0px) + var(--sdk-safe-right,0px)) calc(10px + env(safe-area-inset-bottom,0px) + var(--sdk-safe-bottom,0px)) calc(12px + env(safe-area-inset-left,0px) + var(--sdk-safe-left,0px));
+background:radial-gradient(120% 70% at 50% -10%,#5b3a8e 0%,#2a1a52 45%,#160b30 100%)}
+#bg{position:absolute;inset:-40px;pointer-events:none;opacity:.55;transition:transform .6s ease;
+background:radial-gradient(14px 14px at 12% 22%,#ffd97a88,transparent 70%),radial-gradient(10px 10px at 84% 16%,#8ef0ff77,transparent 70%),radial-gradient(18px 18px at 70% 78%,#ff9ad588,transparent 70%),radial-gradient(9px 9px at 24% 84%,#b6ff9a66,transparent 70%),radial-gradient(7px 7px at 48% 10%,#ffffff88,transparent 70%)}
+header{position:relative;display:flex;align-items:center;gap:8px;z-index:2}
+h1{font-size:26px;margin:0;letter-spacing:.5px;text-shadow:0 2px 10px #0009}
+h1 .a{color:#ffd97a}h1 .b{color:#8ef0ff}
+#hud{margin-left:auto;text-align:right;font-size:13px;line-height:1.35;color:#e9e2ff}
+#hud b{color:#ffd97a}
+#cast{position:relative;z-index:2;display:flex;align-items:flex-end;gap:6px;margin-top:2px}
+#cast figure{margin:0;text-align:center}
+#cast figcaption{font-size:11px;font-weight:700;color:#fff;text-shadow:0 1px 4px #000}
+#msg{position:relative;z-index:2;min-height:24px;text-align:center;font-size:16px;font-weight:700;margin:4px 0 0;text-shadow:0 1px 5px #000}
+#teach{position:relative;z-index:3;display:none;align-items:center;gap:10px;justify-content:center;background:#000a;border:1px solid #ffd97a;border-radius:14px;padding:8px 12px;margin-top:4px;font-size:16px;font-weight:700}
+#teach.on{display:flex}
+button{font:inherit;color:#fff;background:#3d2a6e;border:2px solid #8f7bd8;border-radius:14px;min-height:48px;min-width:48px;padding:8px 14px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #1c1140}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 #1c1140}
+button:focus-visible,.flask:focus-visible{outline:3px solid #ffd97a;outline-offset:2px}
+#board{position:relative;z-index:2;flex:1;display:grid;gap:14px 10px;align-content:center;justify-items:center;max-width:560px;width:100%;margin:0 auto;padding:8px 2px}
+.flask{position:relative;width:62px;height:128px;border:0;background:none;cursor:pointer;padding:0;transition:transform .18s ease}
+.flask .glass{position:absolute;inset:0;border:3px solid #d9f4ffcc;border-top-width:5px;border-radius:10px 10px 22px 22px;background:linear-gradient(100deg,#ffffff2e,#ffffff08 40%,#ffffff22 75%,#ffffff05);box-shadow:inset 0 0 14px #bfeaff33,0 10px 14px #0008;overflow:hidden}
+.flask .glass:before{content:"";position:absolute;left:7px;top:8px;bottom:12px;width:9px;border-radius:8px;background:linear-gradient(#ffffffcc,#ffffff11);z-index:3;pointer-events:none}
+.flask .layers{position:absolute;left:3px;right:3px;bottom:3px;top:14px;display:flex;flex-direction:column-reverse;border-radius:0 0 17px 17px;overflow:hidden}
+.layer{flex:1;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:#fff;text-shadow:0 1px 3px #000c,0 0 3px #0008;position:relative}
+.layer:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#ffffff55,#ffffff00 45%,#00000033)}
+.layer span{position:relative;z-index:1}
+.flask.sel{transform:translateY(-14px) scale(1.05)}
+.flask.sel .glass{border-color:#ffd97a;box-shadow:0 0 0 3px #ffd97a88,0 16px 18px #000a}
+.flask.hint .glass{border-color:#7dff9a;box-shadow:0 0 0 4px #7dff9a99,0 10px 14px #0008}
+.flask.done .glass{border-color:#7dff9a}
+.flask .shelf{position:absolute;left:-6px;right:-6px;bottom:-9px;height:8px;border-radius:6px;background:linear-gradient(#8a5a33,#5d3a1e);box-shadow:0 5px 7px #000a}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.flask.shake{animation:shake .3s ease 2}
+@keyframes wob{0%{transform:scaleY(1)}40%{transform:scaleY(1.04)}100%{transform:scaleY(1)}}
+.flask.poured .layers{animation:wob .45s ease}
+.bubble{position:absolute;border-radius:50%;background:#ffffffaa;z-index:2;pointer-events:none}
+#bar{position:relative;z-index:2;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#bar button{flex:1;max-width:130px;font-size:15px}
+.overlay{position:absolute;inset:0;z-index:10;display:none;align-items:center;justify-content:center;background:#120826d9;padding:18px}
+.overlay.on{display:flex}
+.card{background:linear-gradient(165deg,#3a2568,#211244);border:2px solid #8f7bd8;border-radius:24px;padding:24px 20px;text-align:center;max-width:420px;width:100%;box-shadow:0 24px 50px #000c}
+.card h2{margin:0 0 8px;font-size:34px}.card p{margin:6px 0;color:#e9e2ff;font-size:16px;line-height:1.45}
+.big{display:block;width:100%;font-size:26px;padding:18px;margin:16px 0 8px;background:linear-gradient(180deg,#ffb340,#f07f13);border-color:#ffe1a8;color:#2a1500;box-shadow:0 6px 0 #8a4a00;border-radius:20px}
+.stars{font-size:40px;letter-spacing:6px;color:#ffd97a;text-shadow:0 2px 8px #000}
+#levels{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+#levels button{min-width:48px;padding:6px 8px;font-size:14px}
+#levels button.locked{opacity:.35}
+.particle{position:absolute;width:9px;height:9px;border-radius:50%;pointer-events:none;z-index:9}
+@media (max-height:640px){.flask{height:104px;width:56px}#cast svg{height:44px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="app"><div id="bg"></div>
+<header><h1><span class="a">Potion</span> <span class="b">Pour</span></h1>
+<div id="hud" aria-live="polite"></div></header>
+<div id="cast" aria-hidden="true">
+<figure><svg width="52" height="64" viewBox="0 0 52 64"><circle cx="26" cy="17" r="12" fill="#8a5a3b"/><path d="M14 16a12 12 0 0 1 24 0l-2-8a12 9 0 0 0-20 0z" fill="#161616"/><path d="M17 25q9 9 18 0l-2 9q-7 5-14 0z" fill="#161616"/><circle cx="21" cy="17" r="1.8" fill="#111"/><circle cx="31" cy="17" r="1.8" fill="#111"/><path d="M21 23q5 3 10 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M13 64V42q13-8 26 0v22z" fill="#0e7c86"/><rect x="22" y="44" width="8" height="10" rx="3" fill="#ffd97a"/></svg><figcaption>Abraham</figcaption></figure>
+<figure><svg width="42" height="52" viewBox="0 0 42 52"><circle cx="10" cy="9" r="7" fill="#161616"/><circle cx="32" cy="9" r="7" fill="#161616"/><circle cx="21" cy="16" r="11" fill="#a06a42"/><circle cx="17" cy="16" r="1.6" fill="#111"/><circle cx="25" cy="16" r="1.6" fill="#111"/><path d="M16 21q5 4 10 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="13" cy="20" r="2.4" fill="#ff9ad5"/><circle cx="29" cy="20" r="2.4" fill="#ff9ad5"/><path d="M21 27l11 25H10z" fill="#e84393"/><circle cx="21" cy="38" r="3" fill="#ffd97a"/></svg><figcaption>Ava</figcaption></figure>
+<div id="msg" role="status"></div></div>
+<div id="teach"><span id="teachText">Tap a flask</span><button id="skipTeach" type="button">Skip</button></div>
+<main id="board" aria-label="Potion flasks"></main>
+<nav id="bar">
+<button id="undoBtn" type="button">↩ Undo</button>
+<button id="hintBtn" type="button">💡 Hint</button>
+<button id="restartBtn" type="button">⟳ Restart</button>
+<button id="pauseBtn" type="button">⏸ Pause</button>
+<button id="muteBtn" type="button">🔊 Sound</button>
+</nav>
+<div class="overlay on" id="menu"><div class="card">
+<h2>🧪 Potion Pour</h2><p>Sort every potion so each flask holds one colour.</p>
+<p id="menuStats"></p>
+<button class="big" id="playBtn" type="button">▶ PLAY</button>
+<p style="font-size:13px">One tap, straight in. No account, no ads.</p>
+<div id="levels" aria-label="Levels"></div></div></div>
+<div class="overlay" id="win"><div class="card">
+<h2>🎉 Level complete!</h2><div class="stars" id="winStars">★★★</div><p id="winText"></p>
+<button class="big" id="nextBtn" type="button">NEXT LEVEL ▶</button>
+<button id="replayBtn" type="button">Replay level</button></div></div>
+<div class="overlay" id="pause"><div class="card"><h2>⏸ Paused</h2>
+<button class="big" id="resumeBtn" type="button">▶ RESUME</button>
+<button id="pauseRestartBtn" type="button">⟳ Restart level</button>
+<button id="pauseMenuBtn" type="button">Menu</button></div></div>
+<div class="overlay" id="err"><div class="card"><h2>Something went wrong</h2>
+<p>Sorry — the game hit a snag. Your progress is saved.</p>
+<button class="big" id="errBtn" type="button">Restart game</button><p id="errNote"></p></div></div>
+</div>
+<script>
+"use strict";
+/* Potion Pour — original code and art. Water-sort principles only. */
+var CAP=4,SAVE_KEY="potion-pour:v1";
+var COLOURS=[
+ {name:"Ruby",letter:"R",sym:"♥",css:"linear-gradient(180deg,#ff7a8a,#d81f3e)"},
+ {name:"Blue",letter:"B",sym:"●",css:"linear-gradient(180deg,#6ec6ff,#1565d8)"},
+ {name:"Green",letter:"G",sym:"▲",css:"linear-gradient(180deg,#8dff9a,#159947)"},
+ {name:"Yellow",letter:"Y",sym:"★",css:"linear-gradient(180deg,#ffe97a,#e8a400)"},
+ {name:"Purple",letter:"P",sym:"◆",css:"linear-gradient(180deg,#d29aff,#7b2fd0)"},
+ {name:"Teal",letter:"T",sym:"✚",css:"linear-gradient(180deg,#7affec,#0097a7)"},
+ {name:"Orange",letter:"O",sym:"■",css:"linear-gradient(180deg,#ffb37a,#e85d04)"},
+ {name:"Pink",letter:"K",sym:"✿",css:"linear-gradient(180deg,#ffb3e2,#e84393)"}];
+function clamp(v,a,b){v=+v;if(!isFinite(v))return a;return Math.max(a,Math.min(b,Math.floor(v)))}
+function mulberry(seed){var t=seed>>>0;return function(){t+=0x6D2B79F5;var r=Math.imul(t^t>>>15,1|t);r^=r+Math.imul(r^r>>>7,61|r);return((r^r>>>14)>>>0)/4294967296}}
+function coloursFor(level){return Math.min(8,3+Math.floor((level-1)/2))}
+function parFor(level){return coloursFor(level)*4+4}
+function topRun(f){if(!f.length)return{colour:-1,count:0};var c=f[f.length-1],n=0;for(var i=f.length-1;i>=0&&f[i]===c;i--)n++;return{colour:c,count:n}}
+function isUniform(f){return f.every(function(x){return x===f[0]})}
+function isWinState(flasks){return flasks.every(function(f){return f.length===0||(f.length===CAP&&isUniform(f))})}
+function legalPour(flasks,i,j){
+ if(i===j||!flasks[i]||!flasks[j])return 0;
+ var a=flasks[i],b=flasks[j];if(!a.length||b.length>=CAP)return 0;
+ var run=topRun(a);
+ if(b.length&&b[b.length-1]!==run.colour)return 0;
+ return Math.min(run.count,CAP-b.length);
+}
+function applyPour(flasks,i,j){
+ var k=legalPour(flasks,i,j);if(!k)return 0;
+ var c=flasks[i][flasks[i].length-1];
+ for(var n=0;n<k;n++){flasks[i].pop();flasks[j].push(c)}
+ return k;
+}
+/* Solvable by construction: scramble with reverse pours from the solved
+   state. Each reverse move moves k<top-run (or empties the flask) onto a
+   different/empty top, so the exact forward pour back is always legal and
+   moves exactly k. Reversing the whole sequence therefore solves it. */
+function generateLevel(level){
+ level=clamp(level,1,9999);
+ var colours=coloursFor(level);
+ for(var attempt=0;attempt<200;attempt++){
+  var rnd=mulberry(level*2654435761+attempt*40503+97);
+  var flasks=[];for(var c=0;c<colours;c++)flasks.push([c,c,c,c]);
+  flasks.push([]);flasks.push([]);
+  var target=26+level*3+attempt*4,last=null,made=0,guard=0;
+  while(made<target&&guard++<target*40){
+   var i=Math.floor(rnd()*flasks.length),j=Math.floor(rnd()*flasks.length);
+   if(i===j)continue;
+   var a=flasks[i],b=flasks[j];
+   if(!a.length||b.length>=CAP)continue;
+   var run=topRun(a);
+   if(b.length&&b[b.length-1]===run.colour)continue; /* reverse onto same = forward-trivial */
+   var maxK=Math.min(run.count,CAP-b.length);
+   if(maxK<1)continue;
+   var k=1+Math.floor(rnd()*maxK);
+   if(k===run.count&&a.length>k)continue; /* keep A top = colour, or A empty */
+   if(last&&last[0]===j&&last[1]===i)continue; /* no immediate undo */
+   var col=a[a.length-1];
+   for(var n=0;n<k;n++){a.pop();b.push(col)}
+   last=[i,j];made++;
+  }
+  var mixed=flasks.filter(function(f){return f.length&&!isUniform(f)}).length;
+  var spread=0;for(var c2=0;c2<colours;c2++){var homes=flasks.filter(function(f){return f.indexOf(c2)>=0}).length;if(homes>1)spread++}
+  if(!isWinState(flasks)&&mixed>=Math.min(colours,3)&&spread>=colours-1)return flasks;
+ }
+ /* deterministic fallback (attempt loop virtually always succeeds) */
+ var fb=[];for(var c3=0;c3<colours;c3++)fb.push([c3,(c3+1)%colours,c3,(c3+1)%colours]);
+ fb.push([]);fb.push([]);return fb;
+}
+function hintPour(flasks){
+ var best=null,bestScore=-1;
+ for(var i=0;i<flasks.length;i++)for(var j=0;j<flasks.length;j++){
+  var k=legalPour(flasks,i,j);if(!k)continue;
+  var a=flasks[i],b=flasks[j];
+  if(isUniform(a)&&!b.length)continue; /* pointless shuffle */
+  var score=0;
+  if(b.length+k===CAP&&isUniform(b.concat(a.slice(a.length-k))))score+=50;
+  if(b.length)score+=20+k*3; else score+=5;
+  if(a.length===k)score+=12; /* frees a flask */
+  if(!isUniform(a)&&a.length-k>0&&a[a.length-k-1]!==a[a.length-1])score+=8;
+  if(score>bestScore){bestScore=score;best=[i,j]}
+ }
+ return best;
+}
+function anyHelpfulMove(flasks){return !!hintPour(flasks)}
+/* ---- save ---- */
+var memoryStore={},storageOK=true;
+function storeGet(k){try{return localStorage.getItem(k)}catch(e){storageOK=false;return k in memoryStore?memoryStore[k]:null}}
+function storeSet(k,v){try{localStorage.setItem(k,v)}catch(e){storageOK=false;memoryStore[k]=v}}
+function defaults(){return{level:1,unlocked:1,stars:{},best:{},taught:false,muted:false}}
+function cleanSave(raw){
+ var d=defaults();if(!raw||typeof raw!=="object")return d;
+ d.level=clamp(raw.level,1,9999);d.unlocked=clamp(raw.unlocked,1,9999);
+ if(d.unlocked<d.level)d.unlocked=d.level;
+ d.taught=!!raw.taught;d.muted=!!raw.muted;
+ if(raw.stars&&typeof raw.stars==="object")for(var k in raw.stars){var lv=clamp(k,1,9999);if(String(lv)===String(k))d.stars[k]=clamp(raw.stars[k],0,3)}
+ if(raw.best&&typeof raw.best==="object")for(var k2 in raw.best){var lv2=clamp(k2,1,9999);if(String(lv2)===String(k2))d.best[k2]=clamp(raw.best[k2],1,99999)}
+ return d;
+}
+function loadSave(){
+ try{var s=storeGet(SAVE_KEY);if(!s)return defaults();return cleanSave(JSON.parse(s))}
+ catch(e){return defaults()}
+}
+var save=loadSave();
+function persist(){ /* read-before-write: never clobber a newer save */
+ var cur=loadSave();
+ if(cur.unlocked>save.unlocked)save.unlocked=cur.unlocked;
+ for(var k in cur.stars)if((cur.stars[k]||0)>(save.stars[k]||0))save.stars[k]=cur.stars[k];
+ for(var k2 in cur.best)if(!save.best[k2]||cur.best[k2]<save.best[k2])save.best[k2]=cur.best[k2];
+ storeSet(SAVE_KEY,JSON.stringify(save));
+}
+function totalStars(){var t=0;for(var k in save.stars)t+=save.stars[k];return t}
+/* ---- game state ---- */
+var state={level:save.level,flasks:[],initial:[],moves:0,history:[],selected:-1,hint:null,playing:false,paused:false,won:false,teachStep:0};
+function cloneFlasks(f){return f.map(function(x){return x.slice()})}
+function startLevel(n){
+ state.level=clamp(n,1,9999);
+ state.flasks=generateLevel(state.level);
+ state.initial=cloneFlasks(state.flasks);
+ state.moves=0;state.history=[];state.selected=-1;state.hint=null;
+ state.playing=true;state.paused=false;state.won=false;
+ state.teachStep=save.taught?9:0;
+ save.level=state.level;if(save.unlocked<state.level)save.unlocked=state.level;persist();
+ if(typeof render==="function")render();
+ return state;
+}
+function pour(i,j){
+ if(!state.playing||state.paused||state.won)return 0;
+ var before=cloneFlasks(state.flasks);
+ var k=applyPour(state.flasks,i,j);
+ if(!k)return 0;
+ state.history.push(before);state.moves++;state.selected=-1;state.hint=null;
+ if(!save.taught&&state.teachStep>0){save.taught=true;state.teachStep=9;persist()}
+ if(isWinState(state.flasks))onWin();
+ if(typeof render==="function")render(i,j);
+ return k;
+}
+function undo(){
+ if(!state.history.length||state.won)return false;
+ state.flasks=state.history.pop();state.moves=Math.max(0,state.moves-1);
+ state.selected=-1;state.hint=null;
+ if(typeof render==="function")render();
+ return true;
+}
+function starsFor(level,moves){var par=parFor(level);return moves<=par?3:(moves<=Math.ceil(par*1.6)?2:1)}
+function onWin(){
+ state.won=true;
+ var st=starsFor(state.level,state.moves);
+ if(st>(save.stars[state.level]||0))save.stars[state.level]=st;
+ if(!save.best[state.level]||state.moves<save.best[state.level])save.best[state.level]=state.moves;
+ if(save.unlocked<state.level+1)save.unlocked=state.level+1;
+ persist();
+ if(typeof showWin==="function")showWin(st);
+}
+/* ---- audio (procedural, no files) ---- */
+var AC=null,musicTimer=null,noteIdx=0;
+var SCALE=[261.63,293.66,329.63,392,440,523.25,587.33,659.25];
+function audio(){
+ if(AC)return AC;
+ try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){AC=null}
+ return AC;
+}
+function tone(freq,dur,type,vol,when){
+ if(save.muted||!audio())return;
+ var t=AC.currentTime+(when||0),o=AC.createOscillator(),g=AC.createGain();
+ o.type=type||"sine";o.frequency.setValueAtTime(freq,t);
+ g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.08,t+0.02);
+ g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+ o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur+0.05);
+}
+function sfxPour(){if(save.muted||!audio())return;var t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();
+ o.type="sine";o.frequency.setValueAtTime(700,t);o.frequency.exponentialRampToValueAtTime(240,t+0.28);
+ g.gain.setValueAtTime(0.07,t);g.gain.exponentialRampToValueAtTime(0.0001,t+0.3);
+ o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+0.32)}
+function sfxWin(){[0,1,2,4,7].forEach(function(n,i){tone(SCALE[n],0.5,"triangle",0.1,i*0.11)})}
+function sfxBad(){tone(140,0.18,"square",0.04)}
+function startMusic(){
+ if(musicTimer||save.muted)return;audio();if(!AC)return;
+ musicTimer=setInterval(function(){
+  if(save.muted||state.paused||!state.playing)return;
+  var seq=[0,2,4,2,5,4,2,1];
+  tone(SCALE[seq[noteIdx%seq.length]]/2,1.1,"triangle",0.035);
+  if(noteIdx%4===0)tone(SCALE[seq[noteIdx%seq.length]],1.4,"sine",0.02,0.05);
+  noteIdx++;
+ },620);
+}
+/* ---- UI ---- */
+var hasDOM=typeof document!=="undefined"&&document.getElementById&&document.getElementById("board");
+var reduced=typeof matchMedia!=="undefined"&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function el(id){return document.getElementById(id)}
+function msg(t){if(hasDOM)el("msg").textContent=t||""}
+function render(from,to){
+ if(!hasDOM)return;
+ var cols=state.flasks.length>8?5:(state.flasks.length>6?4:state.flasks.length);
+ el("board").style.gridTemplateColumns="repeat("+cols+",62px)";
+ var html="";
+ state.flasks.forEach(function(f,i){
+  var done=f.length===CAP&&isUniform(f);
+  var cls="flask"+(state.selected===i?" sel":"")+(done?" done":"")+
+   (state.hint&&(state.hint[0]===i||state.hint[1]===i)?" hint":"")+(to===i?" poured":"");
+  var label=f.length?f.map(function(c){return COLOURS[c].name}).join(", "):"empty";
+  html+='<button type="button" class="'+cls+'" data-i="'+i+'" aria-label="Flask '+(i+1)+': '+label+'"><span class="glass"><span class="layers">';
+  f.forEach(function(c){html+='<span class="layer" style="background:'+COLOURS[c].css+'"><span>'+COLOURS[c].sym+" "+COLOURS[c].letter+"</span></span>"});
+  html+='</span></span><span class="shelf"></span></button>';
+ });
+ el("board").innerHTML=html;
+ Array.prototype.forEach.call(el("board").querySelectorAll(".flask"),function(b){
+  b.addEventListener("click",function(){tapFlask(+b.getAttribute("data-i"))});
+ });
+ var best=save.best[state.level];
+ el("hud").innerHTML="Level <b>"+state.level+"</b> · Moves <b>"+state.moves+"</b> (par "+parFor(state.level)+")<br>⭐ <b>"+totalStars()+"</b> total"+(best?" · Best <b>"+best+"</b>":"")+" · Reached <b>"+save.unlocked+"</b>";
+ el("muteBtn").textContent=save.muted?"🔇 Muted":"🔊 Sound";
+ var teach=el("teach");
+ if(state.playing&&!save.taught&&state.teachStep<9){
+  teach.className="on";
+  el("teachText").textContent=state.teachStep===0?"👆 Tap a flask":"👆 Tap where to pour";
+ }else teach.className="";
+ el("menuStats").textContent="Level reached: "+save.unlocked+" · ⭐ "+totalStars()+" stars";
+ el("playBtn").textContent="▶ PLAY · Level "+save.level;
+ var lv="";
+ for(var n=1;n<=Math.min(save.unlocked,30);n++)
+  lv+='<button type="button" data-lv="'+n+'">'+n+(save.stars[n]?" "+"★".repeat(save.stars[n]):"")+"</button>";
+ el("levels").innerHTML=lv;
+ Array.prototype.forEach.call(el("levels").querySelectorAll("button"),function(b){
+  b.addEventListener("click",function(){begin(+b.getAttribute("data-lv"))});
+ });
+ if(state.playing&&!state.won&&!anyHelpfulMove(state.flasks))
+  msg("No helpful pours left — Undo or Restart, no penalty.");
+}
+function particles(x,y){
+ if(!hasDOM||reduced)return;
+ var app=el("app");
+ for(var i=0;i<28;i++){ /* capped */
+  var p=document.createElement("div");p.className="particle";
+  p.style.background=["#ffd97a","#8ef0ff","#ff9ad5","#7dff9a"][i%4];
+  p.style.left=x+"px";p.style.top=y+"px";app.appendChild(p);
+  (function(p){var dx=(Math.random()-0.5)*260,dy=-Math.random()*220-40;
+   p.animate([{transform:"translate(0,0)",opacity:1},{transform:"translate("+dx+"px,"+(dy+260)+"px)",opacity:0}],{duration:950,easing:"ease-out"})
+    .onfinish=function(){p.remove()}})(p);
+ }
+}
+function bubbles(flaskEl){
+ if(reduced||!flaskEl)return;
+ var glass=flaskEl.querySelector(".glass");
+ for(var i=0;i<5;i++){var b=document.createElement("span");b.className="bubble";
+  var s=3+Math.random()*5;b.style.width=s+"px";b.style.height=s+"px";
+  b.style.left=(8+Math.random()*40)+"px";b.style.bottom="6px";glass.appendChild(b);
+  (function(b){b.animate([{transform:"translateY(0)",opacity:.9},{transform:"translateY(-78px)",opacity:0}],{duration:700})
+   .onfinish=function(){b.remove()}})(b)}
+}
+function tapFlask(i){
+ if(!state.playing||state.paused||state.won)return;
+ audio();if(AC&&AC.state==="suspended")AC.resume();startMusic();
+ if(state.selected===-1){
+  if(!state.flasks[i].length){msg("That flask is empty — tap a full one.");return}
+  if(state.flasks[i].length===CAP&&isUniform(state.flasks[i])){msg("That one is finished ✓");return}
+  state.selected=i;if(!save.taught)state.teachStep=1;
+  tone(520,0.12,"sine",0.05);render();return;
+ }
+ if(state.selected===i){state.selected=-1;render();return}
+ var from=state.selected;
+ if(!legalPour(state.flasks,from,i)){
+  sfxBad();msg("Can't pour there — same colour on top, or an empty flask.");
+  state.selected=state.flasks[i].length?i:-1;render();
+  var b=el("board").querySelectorAll(".flask")[i];
+  if(b&&!reduced){b.classList.add("shake");setTimeout(function(){b.classList.remove("shake")},650)}
+  return;
+ }
+ var k=pour(from,i);
+ if(k){sfxPour();msg("Poured "+k+" 💧");
+  bubbles(el("board").querySelectorAll(".flask")[i]);
+  if(!reduced)el("bg").style.transform="translateX("+((state.moves%5)-2)*6+"px)";
+ }
+}
+function showWin(st){
+ if(!hasDOM)return;
+ sfxWin();
+ el("winStars").textContent="★".repeat(st)+"☆".repeat(3-st);
+ el("winText").textContent="Level "+state.level+" in "+state.moves+" moves (par "+parFor(state.level)+") · ⭐ "+totalStars()+" total";
+ el("nextBtn").textContent="NEXT LEVEL "+(state.level+1)+" ▶";
+ setTimeout(function(){el("win").className="overlay on";
+  particles(innerWidth/2,innerHeight/3)},reduced?0:450);
+}
+function begin(level){
+ el("menu").className="overlay";el("win").className="overlay";el("pause").className="overlay";
+ startLevel(level);msg("Sort each colour into its own flask.");
+ audio();if(AC&&AC.state==="suspended")AC.resume();startMusic();
+}
+function setPaused(p){
+ if(!state.playing||state.won)return;
+ state.paused=p;el("pause").className=p?"overlay on":"overlay";
+}
+function toggleMute(){
+ save.muted=!save.muted;persist();render();
+ if(!save.muted){audio();startMusic()}
+}
+if(hasDOM){
+ el("playBtn").addEventListener("click",function(){begin(save.level)});
+ el("nextBtn").addEventListener("click",function(){begin(state.level+1)});
+ el("replayBtn").addEventListener("click",function(){begin(state.level)});
+ el("undoBtn").addEventListener("click",function(){if(undo()){tone(380,0.1,"sine",0.05);msg("Undone.")}else msg("Nothing to undo.")});
+ el("restartBtn").addEventListener("click",function(){begin(state.level)});
+ el("hintBtn").addEventListener("click",function(){
+  state.hint=hintPour(state.flasks);
+  msg(state.hint?"Hint: pour flask "+(state.hint[0]+1)+" → flask "+(state.hint[1]+1):"No helpful pour — Undo or Restart.");
+  render();
+ });
+ el("pauseBtn").addEventListener("click",function(){setPaused(true)});
+ el("resumeBtn").addEventListener("click",function(){setPaused(false)});
+ el("pauseRestartBtn").addEventListener("click",function(){begin(state.level)});
+ el("pauseMenuBtn").addEventListener("click",function(){setPaused(false);state.playing=false;el("menu").className="overlay on";render()});
+ el("muteBtn").addEventListener("click",toggleMute);
+ el("skipTeach").addEventListener("click",function(){save.taught=true;state.teachStep=9;persist();render()});
+ document.addEventListener("keydown",function(e){
+  var k=(e.key||"").toLowerCase();
+  if(k==="m")toggleMute();
+  else if(k==="p"||k==="escape")setPaused(!state.paused);
+  else if(k==="r"&&state.playing)begin(state.level);
+  else if(k==="u"||(k==="z"&&(e.ctrlKey||e.metaKey))){if(undo())msg("Undone.")}
+ });
+ document.addEventListener("visibilitychange",function(){
+  persist();
+  if(document.hidden&&state.playing&&!state.won)setPaused(true);
+ });
+ window.addEventListener("pagehide",persist);
+ if(typeof ResizeObserver!=="undefined")new ResizeObserver(function(){render()}).observe(el("app"));
+ var retries=0;
+ try{retries=+sessionStorage.getItem("potion-pour:retries")||0}catch(e){}
+ window.addEventListener("error",function(){
+  el("err").className="overlay on";
+  el("errNote").textContent=retries>=3?"Still stuck? Close and reopen the game — progress stays saved.":"";
+ });
+ el("errBtn").addEventListener("click",function(){
+  persist();
+  if(retries>=3){el("errNote").textContent="Please close and reopen the game — progress stays saved.";return}
+  try{sessionStorage.setItem("potion-pour:retries",String(retries+1))}catch(e){}
+  location.reload();
+ });
+ state.flasks=generateLevel(save.level);state.level=save.level;state.initial=cloneFlasks(state.flasks);
+ render();
+}
+/* test hooks */
+var hooks={get state(){return state},get save(){return save},
+ pour:pour,startLevel:startLevel,undo:undo,
+ isWin:function(){return isWinState(state.flasks)},
+ solveCheck:function(f){return isWinState(f||state.flasks)},
+ generateLevel:generateLevel,legalPour:legalPour,applyPour:applyPour,
+ hintPour:hintPour,loadSave:loadSave,cleanSave:cleanSave,
+ coloursFor:coloursFor,parFor:parFor,starsFor:starsFor};
+if(typeof window!=="undefined")window.__potionPour=hooks;
+if(typeof module!=="undefined"&&module.exports)module.exports=hooks;
+</script></body></html>
