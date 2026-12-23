@@ -1481,14 +1481,11 @@ body{background:#150838;background-image:none}
 h3 .lucide-icon{color:#ffcf3f}
 </style>
 <!-- Fonts: Bricolage Grotesque + Manrope Latin subsets, SIL Open Font License 1.1; licence: fonts/LICENCES.txt --><style id="trading-live-preview-fix">
-#trend-houses{max-width:min(1280px,calc(100% - 32px))!important;background:#fff!important;background-image:none!important;color:#150838!important}
-#trend-houses h2,#trend-houses h3,#trend-houses h4,#trend-houses p,#trend-houses li,#trend-houses b,#trend-houses span,#trend-houses a,#trend-houses summary,#trend-houses details,#trend-houses article{color:#150838!important}
-#trend-houses article,#trend-houses details,#trend-houses summary,#trend-houses li{background:#fff!important;background-image:none!important}
-#trend-houses a[href="#free-strategies"],#trend-houses a[href="#paid-strategies"]{border-color:#150838!important}
-#trend-houses .expire-pill,#trend-houses #trend-watcher-status{background:#35b558!important;color:#061b0c!important}
-#trend-houses #trading-proof-standard{margin-top:18px;background:#fff!important;background-image:none!important;border:1px solid rgba(21,8,56,.20);border-radius:20px;padding:20px;color:#150838!important}
-#trend-houses #trading-proof-standard .door-systems{background:#fff!important;border-color:#57b6ff}
-#trend-houses #trading-proof-standard .slate-pill-locked{background:#fff!important;color:#150838!important;border:1px solid #150838}
+#trend-houses{max-width:min(1280px,calc(100% - 32px))!important;background-color:#150838!important;color:#f4f1ff!important}
+#trend-houses h2,#trend-houses h3,#trend-houses h4{color:#fff!important}
+#trend-houses p,#trend-houses li{color:#f4f1ff}
+#trend-houses #trading-proof-standard{margin-top:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.20);border-radius:20px;padding:20px;color:#f4f1ff}
+#trend-houses #trading-proof-standard p,#trend-houses #trading-proof-standard li{color:#f4f1ff!important}
 #cf-backbar{overflow:visible;flex-wrap:nowrap;justify-content:space-between;width:100%;max-width:100%;box-sizing:border-box}
 #cf-backbar button{box-sizing:border-box;min-width:0;max-width:100%}
 #cf-backbar button:first-child{background:#ffc94d;color:#1b0b3b;flex:0 1 auto;white-space:normal;line-height:1.15;text-align:center}
@@ -1504,6 +1501,22 @@ h3 .lucide-icon{color:#ffcf3f}
  #trend-houses{max-width:calc(100% - 20px)!important;padding:18px!important}
  #trend-houses #trading-proof-standard{padding:16px}
 }
+</style><style id="trading-collapse-preview">
+#trend-houses details.strategy-house{margin:14px 0;border:1px solid rgba(255,255,255,.20);border-radius:20px;background:rgba(255,255,255,.07);padding:0 20px;box-sizing:border-box;max-width:100%}
+#trend-houses details.strategy-house>summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:800;color:#fff;overflow-wrap:break-word}
+#trend-houses details.strategy-house>summary::-webkit-details-marker{display:none}
+#trend-houses details.strategy-house>summary .house-count{color:#7ee2a8}
+#trend-houses details.strategy-house.paid-house>summary .house-count{color:#ffe27a}
+#trend-houses details.strategy-house>summary .house-tap{color:#f4f1ff;font-weight:700}
+#trend-houses details.strategy-house[open]{padding-bottom:18px}
+@media(max-width:520px){#trend-houses details.strategy-house{padding:0 16px}}
+</style><style id="proof-purple-exact">
+#trading-proof-standard{background:linear-gradient(165deg,rgba(84,54,180,.48),rgba(28,15,72,.94))!important;color:#fff!important;border:1px solid rgba(168,148,255,.42)}
+#trading-proof-standard h3{color:#fff!important;overflow-wrap:break-word;max-width:100%}
+#trading-proof-standard p,#trading-proof-standard li{color:#f4f1ff!important;overflow-wrap:break-word;max-width:100%}
+#trading-proof-standard .tool-snapshot{color:#ffe27a!important}
+.strategy-house{max-width:100%;box-sizing:border-box}
+.strategy-house>summary{overflow-wrap:break-word;max-width:100%}
 </style></head>
 <body>
 
@@ -1647,6 +1660,8 @@ window.__cfOpen=openPage;window.__cfHome=home;
      block turns ○ OFF (badges + note flip in the expiry script) instead of
      sitting stale under ● ON. Refresh = new values + new data-expires. -->
 <section id="trend-houses" data-expires="2026-12-23T16:00:00Z" aria-labelledby="trend-houses-h" style="box-sizing:border-box;margin:22px auto;max-width:min(1120px,calc(100% - 32px));padding:clamp(20px,4vw,30px);border-radius:28px;background:linear-gradient(155deg,rgba(255,255,255,.13),rgba(255,255,255,.045) 55%,rgba(10,6,32,.28));border:1px solid rgba(255,255,255,.20);box-shadow:0 18px 40px rgba(2,0,18,.38);color:#f4f1ff">
+  <details class="strategy-house watcher-house" id="live-watcher-house" open><summary>Live Watcher · Trend of the day <span class="house-count">● OPEN</span> <span class="house-tap">· tap to close ▾</span></summary>
+
   <p class="expire-pill" data-expire-badge data-live-text="● ON · Always on · Wed 23 Dec 2026, 12:33 GMT" data-expired-text="○ OFF · Horizon Wed 23 Dec 16:00 GMT · Read Wed 23 Dec 2026, 12:33 GMT" style="display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;padding:6px 12px;border-radius:999px;background:#35b558;color:#061b0c;font-size:.85rem;font-weight:800">● ON · Always on · Wed 23 Dec 2026, 12:33 GMT</p>
   <h2 id="trend-houses-h" style="margin:0 0 8px;font-size:clamp(1.65rem,4vw,2.35rem);line-height:1.12;color:#fff">Trend of the day</h2>
   <p style="margin:0 0 18px;color:#cbc1f2;line-height:1.55">Fartcoin and Bitcoin, above the Fartcoin house. If a trend flips bearish, it shows here. <b style="color:#fff">Fartcoin Trend Wed 23 Dec 12:33 GMT — $0.06495, 4h BULLISH · 1h BULLISH · 15m NEUTRAL, sync none, horizon Wed 23 Dec 16:00 GMT.</b> <b style="color:#fff">Bitcoin Trend Wed 23 Dec 12:33 GMT — BTC $47,328.96, 4h BULLISH · 1h BULLISH · 15m BULLISH, sync bullish, horizon Wed 23 Dec 16:00 GMT.</b> Fartcoin sync none — 4h BULLISH · 1h BULLISH · 15m NEUTRAL; Bitcoin sync bullish — 4h BULLISH · 1h BULLISH · 15m BULLISH.</p>
@@ -1674,6 +1689,7 @@ window.__cfOpen=openPage;window.__cfHome=home;
     </article>
   </div>
   <p style="margin:16px 0 0;color:#cbc1f2;font-size:.92rem;line-height:1.55"><b style="color:#fff">Research/paper only — not financial advice, no trade instruction.</b> Direction call only, read 12:33 GMT; horizon ends Wed 23 Dec 16:00 GMT — watcher refreshes before then. Fartcoin Trend Wed 23 Dec 12:33 GMT — $0.06495, 4h BULLISH · 1h BULLISH · 15m NEUTRAL, sync none, horizon Wed 23 Dec 16:00 GMT. Bitcoin Trend Wed 23 Dec 12:33 GMT — BTC $47,328.96, 4h BULLISH · 1h BULLISH · 15m BULLISH, sync bullish, horizon Wed 23 Dec 16:00 GMT. Paper only £0.</p>
+  </details>
 </section>
 
 <div class="v9wrap" id="today-tabs">
@@ -2451,7 +2467,7 @@ window.__cfOpen=openPage;window.__cfHome=home;
       <article class="tool-card wide" id="trading-proof-standard">
         <div class="bar" style="background:#f59e0b"></div>
         <span class="tool-snapshot">Proof standard · Sun 20 Dec 2026 · £0 paper only · Same structure as site/app publish183 / app v241</span>
-        <h3 id="free-strategies"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg> Proof standard — PROVEN (0) · Free candidates 19 · Paid candidates 15</h3>
+        <h3><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg> Proof standard — PROVEN (0) · Free candidates 19 · Paid candidates 15</h3>
         <p style="line-height:1.55"><b>No system proven yet — forward ≥30 trades ≥+0.10R fee required. Promotion automatic only on proof gate + watcher evidence.</b> CANDIDATE PASS: none yet (Gate 4 best-trade/t-stat + Gate 5 checker incomplete everywhere; forward &lt;30 all). THIN WATCH = IS+OOS fee positive, proof incomplete. UNPROVEN = a gate failed. T21-B + EW1 demoted out of Paid into Free UNPROVEN watch 20 Dec — Paid holds strongest candidates only, still locked, charging closed.</p>
         <h3><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg> PROVEN FORWARD — 0 systems</h3>
         <p style="line-height:1.55"><b>Empty, honestly.</b> No system proven yet — forward ≥30 trades ≥+0.10R fee required.</p>
@@ -2460,7 +2476,7 @@ window.__cfOpen=openPage;window.__cfHome=home;
         <h3>Proof standard — 8 gates</h3>
         <ol style="line-height:1.55"><li>Frozen spec, one change at a time</li><li>Long backtest, real fees (maker 0.01% / taker 0.04% stop), no assumed slippage, IS + OOS fee &gt;0</li><li>OOS n≥30, total n≥80, sides stated (one-side labelled), beats control</li><li>Robustness: survives best-trade removal, drawdown/win% shown, t-stat shown</li><li>Non-builder checker reproduces the numbers</li><li>Watcher guard: 15m watcher never off, immediate paper-log on trigger, outcome logged once</li><li>Forward paper proof: ≥30 forward trades and ≥+0.10R mean fee-adjusted, review dates honoured</li><li>Kill/demote: forward negative or thin at review = demote, stop Paid use, state plainly</li></ol>
         <p style="line-height:1.55"><b>Labels:</b> PROVEN FORWARD (Gates 1–7) · CANDIDATE PASS (Gates 1–6, forward running) · THIN WATCH (backtest positive but proof incomplete) · UNPROVEN (a gate failed / evidence missing). When in doubt, the weaker label. <b>Live money stays separate:</b> no system goes live without PROVEN FORWARD + licensed partner for customer use + Abraham's word. £0 paper only, charging closed.</p>
-        <h3><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Free candidates (19) — 11 THIN WATCH + 8 UNPROVEN</h3>
+        <details class="strategy-house free-house" id="free-strategies"><summary>Free candidates · <span class="house-count">19</span> — 11 THIN WATCH + 8 UNPROVEN <span class="house-tap">· tap to open ▾</span></summary><h3><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Free candidates (19) — 11 THIN WATCH + 8 UNPROVEN</h3>
         <p style="line-height:1.55"><b>Free 19, named:</b> P13, BTCSYNC2, BTCSYNC2-S, Trend of the Day P1, T16-B, T20-A, T18-B, T8-B, P18, X6-D, X5-B, X4-B, P12, X3-A, ADX paper, K3 paper, Live Plan, T21-B, EW1. T21-B and EW1 sit here in Free UNPROVEN — demoted out of Paid 20 Dec, not under any Paid heading.</p>
         <p style="line-height:1.55">Free open paper watch. Per-card label, IS/OOS fee, n, forward and missing gate below. Paper/research only, not financial advice.</p>
 <div data-proof-card="P13" style="margin:10px 0"><h4 style="margin:0 0 4px">P13 — Free · THIN WATCH</h4><p data-proof-label="THIN WATCH" data-proof-system="P13" style="line-height:1.5;margin:8px 0;padding:8px 10px;border:2px solid #f59e0b;border-radius:10px;font-size:14px"><b>Proof label: THIN WATCH</b> · Evidence: IS fee +0.068R n139 · OOS fee +0.247R n67 · forward 1 closed 0W–1L -1.0198R fee · Missing gate: Gate 4 best-trade removal + t-stat missing · Gate 5 non-builder checker not evidenced · Gate 7 forward &lt;30 trades. · ○ Flat — P13 A_TREND_AGREE FREE paper LONG CLOSED LOSS at stop Wed 23 Dec 2026 04:00 GMT, entry $0.06564, exit/stop $0.06398143, target $0.06812786, headline -1.000R, fee -1.0198R, capital $12.8674, forward 0W–1L -1.0198R fee, ○ Flat; D/C flat, capital $13.00 each, paper only · forward 0W–1L -1.0198R fee, paper capital $12.8674. Paper only £0 — not proven, not profitable on this evidence.</p></div>
@@ -2482,7 +2498,7 @@ window.__cfOpen=openPage;window.__cfHome=home;
 <div data-proof-card="P1" style="margin:10px 0"><h4 style="margin:0 0 4px">Trend of the Day P1 — Free · UNPROVEN</h4><p data-proof-label="UNPROVEN" data-proof-system="P1" style="line-height:1.5;margin:8px 0;padding:8px 10px;border:2px solid #ef4444;border-radius:10px;font-size:14px"><b>Proof label: UNPROVEN</b> · Evidence: Trend reading only — no frozen system spec found, no R evidence, OOS acc 50.7% · forward: reading only, no paper trade · Missing gate: Gate 1 frozen spec + Gates 2–5 evidence missing · reading-only, never a proven system. Paper only £0 — not proven, not profitable on this evidence.</p></div>
 <div data-proof-card="T21-B" style="margin:10px 0"><h4 style="margin:0 0 4px">T21-B — Free · UNPROVEN</h4><p data-proof-label="UNPROVEN" data-proof-system="T21-B" style="line-height:1.5;margin:8px 0;padding:8px 10px;border:2px solid #ef4444;border-radius:10px;font-size:14px"><b>Proof label: UNPROVEN</b> · Evidence: DEMOTED from Paid 20 Dec · predictor IS fee −2.021%/sig n238 (negative) · OOS fee +1.113%/sig n368 · forward NEUTRAL scored Tue 22 Dec 2026 12:00 GMT (21 Dec 20:00 NEUTRAL, fwd −2.8706%, no R — neutral, not a win/loss) · current NEUTRAL · Missing gate: Gate 2 failed: IS fee negative · Gate 4 best-trade removal + t-stat missing · Gate 5 non-builder checker not evidenced · Gate 7 forward &lt;30 trades. Paper only £0 — not proven, not profitable on this evidence.</p></div>
 <div data-proof-card="EW1" style="margin:10px 0"><h4 style="margin:0 0 4px">EW1 — Free · UNPROVEN</h4><p data-proof-label="UNPROVEN" data-proof-system="EW1" style="line-height:1.5;margin:8px 0;padding:8px 10px;border:2px solid #ef4444;border-radius:10px;font-size:14px"><b>Proof label: UNPROVEN</b> · Evidence: DEMOTED from Paid 20 Dec · IS fee +0.012R n401 · OOS fee +0.101R n89 · forward 1W–3L ≈−1.56R fee · 4 closed · ● EW1 1h-A paper LONG OPEN Wed 23 Dec 08:00 GMT — entry $0.06577, stop $0.06389, target $0.06859, 48h cap, paper only, no orders · previous paper SHORT CLOSED WIN Tue 22 Dec 05:00 GMT — entry 0.06535, stop 0.06725, target/exit 0.0625, headline +1.5R / fee +1.4834R, capital $12.7942, ○ Flat · 4h-D 0 closed $13.00 ○ Flat · Missing gate: Gate 8 demote: forward negative · Gate 4 best-trade removal + t-stat missing · Gate 5 non-builder checker not evidenced · Gate 7 forward &lt;30 trades. Paper only £0 — not proven, not profitable on this evidence.</p></div>
-        <div class="door-systems" id="paid-strategies">
+        </details><details class="strategy-house paid-house" id="paid-strategies"><summary>Paid candidates · <span class="house-count">15</span> — THIN WATCH · charging closed <span class="house-tap">· tap to open ▾</span></summary><div class="door-systems">
         <h3>Paid systems bundle — trading</h3>
         <p style="margin:8px 0"><span class="slate-pill slate-pill-locked">Charging closed</span></p>
         <p style="line-height:1.55">Locked and paper-only — nothing to buy today. This is the trading systems door, not the picks door. Paid candidates (15) — all THIN WATCH, locked headline only.</p>
@@ -2504,7 +2520,7 @@ window.__cfOpen=openPage;window.__cfHome=home;
 <div data-proof-card="TD6L" style="margin:10px 0"><h4 style="margin:0 0 4px">Paid 13 · TD6L — Paid · THIN WATCH</h4><p data-proof-label="THIN WATCH" data-proof-system="TD6L" style="line-height:1.5;margin:8px 0;padding:8px 10px;border:2px solid #f59e0b;border-radius:10px;font-size:14px"><b>Proof label: THIN WATCH</b> · Evidence: recheck 2.07y n296 · IS +0.1121R · OOS +0.2806R n71 · forward 1W–1L fee -0.267R · CLOSED WIN Tue 22 Dec 2026 15:00 GMT · headline +0.296R · CLOSED LOSS Tue 22 Dec 2026 19:00 GMT headline -0.483R fee -0.521R ○ Flat · Paid headline only publicly, entry/stop/target locked · Missing gate: Gate 4 best-trade removal + t-stat missing · Gate 5 non-builder checker not evidenced · Gate 7 forward &lt;30 trades. Paper only £0 — not proven, not profitable on this evidence.</p></div>
 <div data-proof-card="TD6L-T3" style="margin:10px 0"><h4 style="margin:0 0 4px">Paid 14 · TD6L-T3 — Paid · THIN WATCH</h4><p data-proof-label="THIN WATCH" data-proof-system="TD6L-T3" style="line-height:1.5;margin:8px 0;padding:8px 10px;border:2px solid #f59e0b;border-radius:10px;font-size:14px"><b>Proof label: THIN WATCH</b> · Evidence: IS fee +0.1096R n224 · OOS fee +0.4222R n71 · forward 1W–1L fee -0.267R · CLOSED WIN Tue 22 Dec 2026 15:00 GMT · headline +0.296R · CLOSED LOSS Tue 22 Dec 2026 19:00 GMT headline -0.483R fee -0.521R ○ Flat · Paid headline only publicly, entry/stop/target locked · Missing gate: Gate 4 best-trade removal + t-stat missing · Gate 5 non-builder checker not evidenced · Gate 7 forward &lt;30 trades. Paper only £0 — not proven, not profitable on this evidence.</p></div>
 <div data-proof-card="TD6V80" style="margin:10px 0"><h4 style="margin:0 0 4px">Paid 15 · TD6V80 — Paid · THIN WATCH</h4><p data-proof-label="THIN WATCH" data-proof-system="TD6V80" style="line-height:1.5;margin:8px 0;padding:8px 10px;border:2px solid #f59e0b;border-radius:10px;font-size:14px"><b>Proof label: THIN WATCH</b> · Evidence: IS fee +0.0360R n134 (thin; IS longs −0.0688R flag) · OOS fee +0.4827R n36 · forward 1W–0L · CLOSED WIN Tue 22 Dec 2026 15:00 GMT · headline +0.296R · ○ Flat · Paid headline only publicly, entry/stop/target locked · Missing gate: Gate 4 best-trade removal + t-stat missing · Gate 5 non-builder checker not evidenced · Gate 7 forward &lt;30 trades. Paper only £0 — not proven, not profitable on this evidence.</p></div>
-      </article>
+      </details></article>
 
       <article class="tool-card wide" id="btcsync2Card">
         <div class="bar" style="background:#35b558"></div>
@@ -6273,9 +6289,9 @@ if(document.readyState!=='complete'){
  function ema(v,n){var k=2/(n+1),e=v[0];for(var i=1;i<v.length;i++)e=v[i]*k+e*(1-k);return e}
  function label(c,e21,e50){return e21>e50&&c>e21?'BULLISH':(e21<e50&&c<e21?'BEARISH':'NEUTRAL')}
  async function read(sym){var out={};for(var tf of [['4h','4h'],['1h','60m'],['15m','15m']]){var r=await fetch('https://api.mexc.com/api/v3/klines?symbol='+sym+'&interval='+tf[1]+'&limit=200');if(!r.ok)throw new Error(sym);var rows=await r.json(),closes=rows.map(function(x){return parseFloat(x[4])});out[tf[0]]=label(closes[closes.length-1],ema(closes,21),ema(closes,50));out.price=closes[closes.length-1]}return out}
- async function refresh(){var st=document.getElementById('trend-watcher-status');try{var f=await read('FARTCOINUSDT'),b=await read('BTCUSDT');document.getElementById('live-fart-price').textContent='$'+f.price.toFixed(5);document.getElementById('live-btc-price').textContent='$'+b.price.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});var arts=trend.querySelectorAll('article[aria-label$="trend"]');[f,b].forEach(function(o,i){if(!arts[i])return;var bs=arts[i].querySelectorAll('li b');['4h','1h','15m'].forEach(function(tf,j){if(bs[j])bs[j].textContent=o[tf]});var big=arts[i].querySelectorAll('p')[2];if(big)big.textContent='4h '+o['4h']});var now=new Date();st.textContent='● LIVE WATCHER · MEXC · Fartcoin '+f['4h']+'/'+f['1h']+'/'+f['15m']+' · Bitcoin '+b['4h']+'/'+b['1h']+'/'+b['15m']+' · updated '+now.toUTCString().slice(17,25)+' GMT · next 60s';trend.dataset.expires=new Date(Math.ceil(now.getTime()/14400000)*14400000).toISOString()}catch(e){if(st)st.textContent='● LIVE WATCHER · retrying in 60 seconds · last verified read 12:33 GMT'}}
+ async function refresh(){var st=document.getElementById('trend-watcher-status');try{var f=await read('FARTCOINUSDT'),b=await read('BTCUSDT');document.getElementById('live-fart-price').textContent='$'+f.price.toFixed(5);document.getElementById('live-btc-price').textContent='$'+b.price.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});var now=new Date();st.textContent='● LIVE WATCHER · Fartcoin '+f['4h']+'/'+f['1h']+'/'+f['15m']+' · Bitcoin '+b['4h']+'/'+b['1h']+'/'+b['15m']+' · updated '+now.toUTCString().slice(17,25)+' GMT · next 60s';trend.dataset.expires=new Date(Math.ceil(now.getTime()/14400000)*14400000).toISOString()}catch(e){if(st)st.textContent='● LIVE WATCHER · retrying in 60 seconds · last verified read 12:33 GMT'}}
  refresh();setInterval(refresh,60000);
  if(new URLSearchParams(location.search).get('preview')==='trading'){var d=document.querySelector('.cf-door[data-target="trend-houses"]');if(d)d.click()}
 })();
-</script></body>
+</script><script>document.querySelectorAll('a[href="#free-strategies"],a[href="#paid-strategies"]').forEach(function(a){a.addEventListener('click',function(){var d=document.querySelector(a.getAttribute('href'));if(d&&d.tagName==='DETAILS')d.open=true;});});</script></body>
 </html>
