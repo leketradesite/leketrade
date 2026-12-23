@@ -1481,11 +1481,14 @@ body{background:#150838;background-image:none}
 h3 .lucide-icon{color:#ffcf3f}
 </style>
 <!-- Fonts: Bricolage Grotesque + Manrope Latin subsets, SIL Open Font License 1.1; licence: fonts/LICENCES.txt --><style id="trading-live-preview-fix">
-#trend-houses{max-width:min(1280px,calc(100% - 32px))!important;background-color:#150838!important;color:#f4f1ff!important}
-#trend-houses h2,#trend-houses h3,#trend-houses h4{color:#fff!important}
-#trend-houses p,#trend-houses li{color:#f4f1ff}
-#trend-houses #trading-proof-standard{margin-top:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.20);border-radius:20px;padding:20px;color:#f4f1ff}
-#trend-houses #trading-proof-standard p,#trend-houses #trading-proof-standard li{color:#f4f1ff!important}
+#trend-houses{max-width:min(1280px,calc(100% - 32px))!important;background:#fff!important;background-image:none!important;color:#150838!important}
+#trend-houses h2,#trend-houses h3,#trend-houses h4,#trend-houses p,#trend-houses li,#trend-houses b,#trend-houses span,#trend-houses a,#trend-houses summary,#trend-houses details,#trend-houses article{color:#150838!important}
+#trend-houses article,#trend-houses details,#trend-houses summary,#trend-houses li{background:#fff!important;background-image:none!important}
+#trend-houses a[href="#free-strategies"],#trend-houses a[href="#paid-strategies"]{border-color:#150838!important}
+#trend-houses .expire-pill,#trend-houses #trend-watcher-status{background:#35b558!important;color:#061b0c!important}
+#trend-houses #trading-proof-standard{margin-top:18px;background:#fff!important;background-image:none!important;border:1px solid rgba(21,8,56,.20);border-radius:20px;padding:20px;color:#150838!important}
+#trend-houses #trading-proof-standard .door-systems{background:#fff!important;border-color:#57b6ff}
+#trend-houses #trading-proof-standard .slate-pill-locked{background:#fff!important;color:#150838!important;border:1px solid #150838}
 #cf-backbar{overflow:visible;flex-wrap:nowrap;justify-content:space-between;width:100%;max-width:100%;box-sizing:border-box}
 #cf-backbar button{box-sizing:border-box;min-width:0;max-width:100%}
 #cf-backbar button:first-child{background:#ffc94d;color:#1b0b3b;flex:0 1 auto;white-space:normal;line-height:1.15;text-align:center}
@@ -6270,7 +6273,7 @@ if(document.readyState!=='complete'){
  function ema(v,n){var k=2/(n+1),e=v[0];for(var i=1;i<v.length;i++)e=v[i]*k+e*(1-k);return e}
  function label(c,e21,e50){return e21>e50&&c>e21?'BULLISH':(e21<e50&&c<e21?'BEARISH':'NEUTRAL')}
  async function read(sym){var out={};for(var tf of [['4h','4h'],['1h','60m'],['15m','15m']]){var r=await fetch('https://api.mexc.com/api/v3/klines?symbol='+sym+'&interval='+tf[1]+'&limit=200');if(!r.ok)throw new Error(sym);var rows=await r.json(),closes=rows.map(function(x){return parseFloat(x[4])});out[tf[0]]=label(closes[closes.length-1],ema(closes,21),ema(closes,50));out.price=closes[closes.length-1]}return out}
- async function refresh(){var st=document.getElementById('trend-watcher-status');try{var f=await read('FARTCOIN_USDT'),b=await read('BTC_USDT');document.getElementById('live-fart-price').textContent='$'+f.price.toFixed(5);document.getElementById('live-btc-price').textContent='$'+b.price.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});var now=new Date();st.textContent='● LIVE WATCHER · Fartcoin '+f['4h']+'/'+f['1h']+'/'+f['15m']+' · Bitcoin '+b['4h']+'/'+b['1h']+'/'+b['15m']+' · updated '+now.toUTCString().slice(17,25)+' GMT · next 60s';trend.dataset.expires=new Date(Math.ceil(now.getTime()/14400000)*14400000).toISOString()}catch(e){if(st)st.textContent='● LIVE WATCHER · retrying in 60 seconds · last verified read 12:33 GMT'}}
+ async function refresh(){var st=document.getElementById('trend-watcher-status');try{var f=await read('FARTCOINUSDT'),b=await read('BTCUSDT');document.getElementById('live-fart-price').textContent='$'+f.price.toFixed(5);document.getElementById('live-btc-price').textContent='$'+b.price.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});var arts=trend.querySelectorAll('article[aria-label$="trend"]');[f,b].forEach(function(o,i){if(!arts[i])return;var bs=arts[i].querySelectorAll('li b');['4h','1h','15m'].forEach(function(tf,j){if(bs[j])bs[j].textContent=o[tf]});var big=arts[i].querySelectorAll('p')[2];if(big)big.textContent='4h '+o['4h']});var now=new Date();st.textContent='● LIVE WATCHER · MEXC · Fartcoin '+f['4h']+'/'+f['1h']+'/'+f['15m']+' · Bitcoin '+b['4h']+'/'+b['1h']+'/'+b['15m']+' · updated '+now.toUTCString().slice(17,25)+' GMT · next 60s';trend.dataset.expires=new Date(Math.ceil(now.getTime()/14400000)*14400000).toISOString()}catch(e){if(st)st.textContent='● LIVE WATCHER · retrying in 60 seconds · last verified read 12:33 GMT'}}
  refresh();setInterval(refresh,60000);
  if(new URLSearchParams(location.search).get('preview')==='trading'){var d=document.querySelector('.cf-door[data-target="trend-houses"]');if(d)d.click()}
 })();
