@@ -1623,7 +1623,7 @@ window.__cfOpen=openPage;window.__cfHome=home;
 </header>
 
 <section id="fitness-learn-short-page" aria-labelledby="fitness-learn-short-page-h" style="box-sizing:border-box;margin:22px auto;max-width:min(880px,calc(100% - 32px));padding:clamp(20px,4vw,30px);border-radius:20px;background:linear-gradient(180deg,#150838,#1d0b4d);color:#fff;border:1px solid rgba(255,207,63,.55);box-shadow:0 18px 44px rgba(0,0,0,.28)"><div class="houses-filled-351" style="box-sizing:border-box;max-width:min(1120px,calc(100% - 28px));margin:18px auto;background:linear-gradient(135deg,#150838,#150838);border:2px solid #57b6ff;border-radius:26px;padding:22px;color:#f4f1ff"><div style="color:#3ddc97;font-weight:900">● OPEN</div><h2 style="margin:4px 0;font-size:32px">🗣️ Learn</h2><div style="color:#ffe27a;font-weight:800;letter-spacing:.06em">Coaches + languages</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:18px"><div style="background:#1b0b3b;border:1px solid #9d90d6;border-radius:18px;padding:18px"><h3 style="color:#57b6ff;margin:0 0 8px">Coaches together</h3><p style="color:#efeaff;line-height:1.55;margin:0">Conversation-first coaching, teacher voice, Welsh tutor included.</p></div><div style="background:#1b0b3b;border:1px solid #9d90d6;border-radius:18px;padding:18px"><h3 style="color:#57b6ff;margin:0 0 8px">Flags &amp; languages</h3><p style="color:#efeaff;line-height:1.55;margin:0">Each language gets its flag and its own space — enjoy the full page.</p></div><div style="background:#1b0b3b;border:1px solid #9d90d6;border-radius:18px;padding:18px"><h3 style="color:#57b6ff;margin:0 0 8px">Voice coach</h3><p style="color:#efeaff;line-height:1.55;margin:0">Thabo voice coaching; baseline session awaited.</p></div><div style="background:#1b0b3b;border:1px solid #9d90d6;border-radius:18px;padding:18px"><h3 style="color:#57b6ff;margin:0 0 8px">Use it</h3><p style="color:#efeaff;line-height:1.55;margin:0">Pick a flag, start talking — conversation first, grammar second.</p></div></div></div>
-  <p style="display:inline-block;margin:0 0 12px;padding:6px 12px;border-radius:999px;background:#ffcf3f;color:#150838;font-size:.85rem;font-weight:800">Live in app v362</p>
+  <p style="display:inline-block;margin:0 0 12px;padding:6px 12px;border-radius:999px;background:#ffcf3f;color:#150838;font-size:.85rem;font-weight:800">Live in app v363</p>
   <h2 id="fitness-learn-short-page-h" style="margin:0 0 10px;font-size:clamp(1.65rem,4vw,2.35rem);line-height:1.12">Fitness + Learn short page is live</h2>
   <p style="margin:0 0 18px;color:#e7e2ff;font-size:1.05rem;line-height:1.55">Short page, same depth. Each house now opens with its hero, main action and one next step first — so you can start in one tap without scrolling past everything else.</p>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:0 0 18px">
@@ -3138,7 +3138,51 @@ window.__cfOpen=openPage;window.__cfHome=home;
 <div class="card"><h3 class="p">UP NEXT</h3><p id="upNext">Set your workout times and your next session shows here.</p>
 <h3 class="b" style="margin-top:18px">Movement breaks</h3><p>Hourly 3-minute breaks: squats · sit-ups · push-ups · walking in place.</p>
 <h3 class="o" style="margin-top:18px">Progression</h3><p>One lever a fortnight: reps → sets → tempo/pause → one limb. Form first, general fitness information only.</p></div>
-</div></section><script>
+</div></section>
+<section id="panel-calories" hidden><div class="grid">
+<div class="card"><h3 class="o">🥗 Log food &amp; calories</h3>
+<label for="foodName">Food name</label><input id="foodName" placeholder="e.g. rice and chicken">
+<label for="foodKcal">Calories (kcal) for portion</label><input id="foodKcal" type="number" min="0" placeholder="e.g. 450">
+<label for="foodGrams">Portion (grams, if known)</label><input id="foodGrams" type="number" min="0" placeholder="optional">
+<label for="scanMeal">Meal</label><select id="scanMeal"><option value="morning">🌅 Morning</option><option value="lunch">☀️ Lunch</option><option value="dinner">🌙 Dinner</option><option value="snacks">🍎 Snacks</option></select>
+<button class="act" id="addFood" type="button">Add to meal</button><div class="msg" id="foodMsg" role="status"></div>
+<label for="bcCode">Barcode number (packet)</label><input id="bcCode" inputmode="numeric" autocomplete="off" placeholder="e.g. 3017620422003">
+<label for="bcGrams">How much did you eat? (grams)</label><input id="bcGrams" type="number" min="0" value="100">
+<button class="act alt" id="bcLook" type="button">Look up barcode &amp; add</button><div class="msg" id="bcMsg" role="status"></div></div>
+<div class="card"><h3 class="g">Today's food log</h3><p class="total" id="calTotal">0 kcal eaten · 0 burned</p><ul class="loglist" id="calList"></ul>
+<h3 class="b" style="margin-top:18px">🏃 Treadmill run</h3>
+<label for="tmMins">Minutes</label><input id="tmMins" type="number" min="0" placeholder="e.g. 30">
+<label for="tmSpeed">Speed (km/h)</label><input id="tmSpeed" type="number" min="0" step="0.1" placeholder="e.g. 9">
+<button class="act" id="addRun" type="button">Add treadmill run to today</button><div class="msg" id="runMsg" role="status"></div></div>
+<div class="card"><h3 class="y">Your weight &amp; daily need</h3>
+<label for="pWeight">Weight (kg)</label><input id="pWeight" type="number" step="0.1" placeholder="Your weight in kg">
+<label for="pHeight">Height (cm)</label><input id="pHeight" type="number" step="0.1" placeholder="Your height in cm">
+<label for="pAge">Age</label><input id="pAge" type="number" placeholder="Your age">
+<label for="pSex">Sex</label><select id="pSex"><option value="male">Man</option><option value="female">Woman</option></select>
+<label for="pAct">Activity</label><select id="pAct"><option value="1.2">Mostly sitting</option><option value="1.375">Light movement</option><option value="1.55" selected>Active most days</option><option value="1.725">Very active</option></select>
+<label for="pGoal">Goal</label><select id="pGoal"><option value="-500">Lose weight</option><option value="0" selected>Stay the same</option><option value="300">Gain muscle</option></select>
+<button class="act alt" id="saveProfile" type="button">Save &amp; calculate</button><div class="msg" id="profileMsg" role="status"></div>
+<p class="note">Your settings stay yours, saved only on this device. General information only.</p></div>
+</div></section>
+<section id="panel-fasting" hidden><div class="grid">
+<div class="card"><h3 class="p">Today's fast</h3><div class="timer" id="timer">00:00:00</div>
+<p id="fastStarted">No fast running — tap I started fast, or edit the start time if you began earlier.</p>
+<p>Milestones 12h · 16h · 20h · 24h, then daily. Choose a fasting window that suits you.</p>
+<button class="act" id="startFast" type="button">I started fast</button>
+<button class="act alt" id="endFast" type="button">End fast &amp; claim medal</button>
+<label for="fastStartInput">When did you start fasting?</label><input type="datetime-local" id="fastStartInput">
+<button class="act ghost" id="saveFastStart" type="button">Save start time</button><div class="msg" id="fastMsg" role="status"></div></div>
+<div class="card"><h3 class="y">🏅 Medals &amp; rank</h3><p class="total" id="rank">No medal yet</p><p id="medalLine">Only from what you really logged. Nothing pre-filled.</p>
+<h3 class="g" style="margin-top:18px">🧾 Day 1 receipt</h3><p id="receiptLine">Log a workout or a fast and your Day 1 receipt starts here.</p></div>
+</div></section>
+<section id="panel-routine" hidden><div class="grid">
+<div class="card"><h3 class="b">My personal routine</h3><p class="total" id="routinePct">0% · 0 of 12 parts</p><div id="routineList"></div>
+<button class="act" id="doneRoutine" type="button">Log routine done</button><div class="msg" id="routineMsg" role="status"></div></div>
+<div class="card"><h3 class="g">Use it</h3><p><a href="https://summumx.co.uk/fitness/install.html">Put LekeTrade on your phone →</a></p>
+<p>Log here or in the app — on the live site both read the same saved log on your device. Open today's session and tick rounds off as you go.</p>
+<p class="note">General fitness information only, not medical advice. Stop if something hurts and speak to a clinician about fasting or big changes.</p></div>
+</div></section>
+<script>
 const $=id=>document.getElementById(id);
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const todayKey=new Date().toISOString().slice(0,10);
@@ -3151,8 +3195,8 @@ let calLog=load("lekeCalLog",null);if(!calLog||calLog.date!==todayKey)calLog={da
 let profile=load("lekeCalProfile",null);let fastStart=+localStorage.getItem("lekeFastStart")||0;
 async function hash(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 async function addChain(type,detail){const prev=chain.length?chain[chain.length-1].hash:"GENESIS";const e={n:chain.length+1,type,detail,at:new Date().toISOString(),prev};e.hash=await hash(JSON.stringify(e));chain.push(e);localStorage.setItem("lekeFitnessChain",JSON.stringify(chain));renderMedals();return e}
-function showTab(name){document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.tab===name));["workout","calories","fasting","routine"].forEach(n=>$("panel-"+n).hidden=n!==name)}
-document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>showTab(t.dataset.tab));
+function showTab(name){document.querySelectorAll("#fitness .tab").forEach(t=>t.classList.toggle("on",t.dataset.tab===name));["workout","calories","fasting","routine"].forEach(n=>$("panel-"+n).hidden=n!==name)}
+document.querySelectorAll("#fitness .tab").forEach(t=>t.onclick=()=>showTab(t.dataset.tab));
 $("dailyBtn").onclick=()=>{showTab("workout");$("panel-workout").scrollIntoView({behavior:"smooth",block:"start"})};
 function renderSteps(){const s=sessions[$("wType").value];$("wSteps").innerHTML="<p><b>"+esc(s.t)+"</b><br>"+esc(s.meta)+"</p>"+s.steps.map(x=>'<label class="check"><input type="checkbox" class="wstep"><span>'+esc(x)+"</span></label>").join("")}
 $("wType").onchange=renderSteps;renderSteps();
@@ -3183,7 +3227,7 @@ $("routineList").innerHTML=routineItems.map(x=>'<label class="check"><input type
 function renderRoutine(){const n=document.querySelectorAll(".rt:checked").length;$("routinePct").textContent=Math.round(n/routineItems.length*100)+"% · "+n+" of "+routineItems.length+" parts"}
 document.querySelectorAll(".rt").forEach(c=>c.onchange=renderRoutine);renderRoutine();
 $("doneRoutine").onclick=async()=>{const n=document.querySelectorAll(".rt:checked").length;await addChain("workout","Daily routine logged done ("+n+" of "+routineItems.length+" parts)");$("routineMsg").textContent="✅ Routine logged done — "+n+" of "+routineItems.length+" parts.";renderPoints()};
-</script></article>
+</script></section></article>
 
 
       <article class="fam" id="herbs"><div class="houses-filled-351" style="box-sizing:border-box;max-width:min(1120px,calc(100% - 28px));margin:18px auto;background:linear-gradient(135deg,#150838,#150838);border:2px solid #7ee2a8;border-radius:26px;padding:22px;color:#f4f1ff"><div style="color:#3ddc97;font-weight:900">● OPEN</div><h2 style="margin:4px 0;font-size:32px">🌿 Herbs</h2><div style="color:#ffe27a;font-weight:800;letter-spacing:.06em">Body map, general info</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:18px"><div style="background:#1b0b3b;border:1px solid #9d90d6;border-radius:18px;padding:18px"><h3 style="color:#7ee2a8;margin:0 0 8px">Body map</h3><p style="color:#efeaff;line-height:1.55;margin:0">Clickable body parts — liver, skin, joints, women&#x27;s health and more, each with its own house.</p></div><div style="background:#1b0b3b;border:1px solid #9d90d6;border-radius:18px;padding:18px"><h3 style="color:#7ee2a8;margin:0 0 8px">Research filed</h3><p style="color:#efeaff;line-height:1.55;margin:0">Women&#x27;s health filed 23 Dec; men&#x27;s health/prostate next.</p></div><div style="background:#1b0b3b;border:1px solid #9d90d6;border-radius:18px;padding:18px"><h3 style="color:#7ee2a8;margin:0 0 8px">Ideology</h3><p style="color:#efeaff;line-height:1.55;margin:0">Dr Sebi school at the head; general information only.</p></div><div style="background:#1b0b3b;border:1px solid #9d90d6;border-radius:18px;padding:18px"><h3 style="color:#7ee2a8;margin:0 0 8px">Honest</h3><p style="color:#efeaff;line-height:1.55;margin:0">No advice, doses, cures or formulas. Ordering not live.</p></div></div></div>
