@@ -1,0 +1,5 @@
+Bricolage Grotesque — Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage)
+Manrope — Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
+
+Both families: SIL Open Font License 1.1. Commercial use allowed. Licence file must travel with copied font files; font files must not be sold standalone. Full licence: https://openfontlicense.org
+Self-hosted subset fonts. No Google CSS API used.
