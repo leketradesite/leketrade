@@ -1482,6 +1482,54 @@ h3 .lucide-icon{color:#ffcf3f}
 </style>
 <!-- Fonts: Bricolage Grotesque + Manrope Latin subsets, SIL Open Font License 1.1; licence: fonts/LICENCES.txt --></head>
 <body>
+
+<!-- publish296 v331 coloured corporate front page (Abraham publish-is-a-go 23 Dec 2026) -->
+<style>
+body.cf-front #page-home,body.cf-front .page-switcher{display:none!important}
+#cf-front{min-height:100vh;background:radial-gradient(600px 400px at 15% 0%,rgba(45,212,191,.35),transparent 60%),radial-gradient(700px 500px at 85% 10%,rgba(236,72,153,.32),transparent 60%),radial-gradient(800px 600px at 50% 100%,rgba(124,58,237,.45),transparent 60%),#150838;color:#fff;font-family:inherit;padding:0 16px 48px;box-sizing:border-box}
+#cf-front *{box-sizing:border-box}
+.cf-nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:14px 4px;background:rgba(21,8,56,.92);backdrop-filter:blur(8px)}
+.cf-logo{font-size:28px;font-weight:900;letter-spacing:-.5px;background:none;border:0;cursor:pointer;padding:4px}
+.cf-nav a{color:#e9e4ff;text-decoration:none;font-weight:700;font-size:14px}
+.cf-nav .cf-app{margin-left:auto;background:#ffc94d;color:#1b0b3b;padding:9px 14px;border-radius:999px}
+.cf-hero{max-width:980px;margin:34px auto 8px;text-align:left}
+.cf-eyebrow{color:#ffc94d;font-weight:800;letter-spacing:.14em;font-size:12px}
+.cf-hero h1{font-size:clamp(52px,11vw,110px);line-height:.95;margin:10px 0;font-weight:900}
+.cf-line{font-size:clamp(24px,5vw,42px);font-weight:800;line-height:1.15;margin:8px 0}
+.cf-sub{color:#e9e4ff;font-size:17px;max-width:640px;line-height:1.5}
+.cf-ctas{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 30px}
+.cf-ctas a{padding:14px 20px;border-radius:999px;font-weight:800;text-decoration:none}
+.cf-ctas .a1{background:#ffc94d;color:#1b0b3b}.cf-ctas .a2{border:2px solid #c084fc;color:#fff}
+.cf-grid{max-width:980px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:760px){.cf-grid{grid-template-columns:repeat(3,1fr)}}
+.cf-door{position:relative;text-align:left;border:0;border-radius:24px;padding:20px 16px 26px;cursor:pointer;box-shadow:0 14px 30px rgba(0,0,0,.35);min-height:132px;font-family:inherit}
+.cf-door:after{content:"";position:absolute;left:14px;right:14px;bottom:10px;height:8px;border-radius:99px;background:rgba(0,0,0,.22)}
+.cf-door b{display:block;font-size:20px;margin:8px 0 4px}.cf-door small{font-size:13px;opacity:.95}
+.cf-ic{font-size:28px}.cf-open{position:absolute;top:14px;right:14px;font-size:10px;font-weight:900;letter-spacing:.1em;background:rgba(0,0,0,.35);color:#fff;padding:4px 8px;border-radius:999px}
+#cf-backbar{display:none;position:sticky;top:0;z-index:60;background:rgba(21,8,56,.95);padding:10px 16px;align-items:center;gap:14px}
+body:not(.cf-front) #cf-backbar{display:flex}
+#cf-backbar button{background:#ffc94d;color:#1b0b3b;border:0;border-radius:999px;padding:10px 16px;font-weight:900;cursor:pointer}
+</style>
+<section id="cf-front" aria-label="LekeTrade front page">
+<nav class="cf-nav"><button type="button" class="cf-logo" data-home aria-label="LekeTrade home"><span style="color:#2ee6c8">L</span><span style="color:#7cc7ff">e</span><span style="color:#ffd54f">k</span><span style="color:#ff8fab">e</span><span style="color:#ffffff">T</span><span style="color:#8ce99a">r</span><span style="color:#c084fc">a</span><span style="color:#ffab7a">d</span><span style="color:#ffc94d">e</span></button><a href="#cf-doors">Pages</a><button type="button" class="cf-doorlink" data-target="trend-houses" style="background:none;border:0;color:#e9e4ff;font-weight:700;cursor:pointer">Trading</button><button type="button" class="cf-doorlink" data-target="picks" style="background:none;border:0;color:#e9e4ff;font-weight:700;cursor:pointer">Picks</button><a class="cf-app" href="https://summumx.co.uk/fitness/install.html">Free app</a></nav>
+<div class="cf-hero"><div class="cf-eyebrow">SUMMUM X · ONE ICON. MANY HOUSES.</div><h1><span style="color:#2ee6c8">L</span><span style="color:#7cc7ff">e</span><span style="color:#ffd54f">k</span><span style="color:#ff8fab">e</span><span style="color:#ffffff">T</span><span style="color:#8ce99a">r</span><span style="color:#c084fc">a</span><span style="color:#ffab7a">d</span><span style="color:#ffc94d">e</span></h1>
+<p class="cf-line"><span style="color:#2ee6c8">Trade</span> is <span style="color:#ffd54f">exchange.</span> <span style="color:#ff8fab">Energy.</span> <span style="color:#8ce99a">People</span> to <span style="color:#ffc94d">people.</span></p>
+<p class="cf-sub">Everything we do, in one light front page. Pick a coloured house — the full information waits inside its page.</p>
+<div class="cf-ctas"><a class="a1" href="https://summumx.co.uk/fitness/install.html">Get the free app</a><a class="a2" href="#cf-doors">Choose a page</a></div></div>
+<div class="cf-grid" id="cf-doors"><button type="button" class="cf-door" data-target="trend-houses" style="background:linear-gradient(135deg,#059669,#0d9488,#2563eb);color:#fff"><span class="cf-open">OPEN</span><span class="cf-ic">📈</span><b>Trading</b><small>Trend + paper systems</small></button><button type="button" class="cf-door" data-target="picks" style="background:linear-gradient(135deg,#07332f,#047857,#65a30d);color:#fff"><span class="cf-open">OPEN</span><span class="cf-ic">⚽</span><b>Picks</b><small>Free · Paid · Private · 9W–0L</small></button><button type="button" class="cf-door" data-target="idea" style="background:linear-gradient(135deg,#1e3a8a,#0369a1,#06b6d4);color:#fff"><span class="cf-open">OPEN</span><span class="cf-ic">🌍</span><b>LekeSend</b><small>Paper-only partner route</small></button><button type="button" class="cf-door" data-target="movies" style="background:linear-gradient(135deg,#701a75,#be185d,#f59e0b);color:#fff"><span class="cf-open">OPEN</span><span class="cf-ic">🎬</span><b>Movies</b><small>Tiny Stories, Big Lessons</small></button><button type="button" class="cf-door" data-target="music" style="background:linear-gradient(135deg,#6d28d9,#9333ea,#ec4899);color:#fff"><span class="cf-open">OPEN</span><span class="cf-ic">🎵</span><b>Music</b><small>Lekemusiz house mix</small></button><button type="button" class="cf-door" data-target="games" style="background:linear-gradient(135deg,#0891b2,#059669,#84cc16);color:#fff"><span class="cf-open">OPEN</span><span class="cf-ic">🎮</span><b>Games</b><small>11 games, tap to play</small></button><button type="button" class="cf-door" data-target="fitness" style="background:linear-gradient(135deg,#15803d,#65a30d,#eab308);color:#fff"><span class="cf-open">OPEN</span><span class="cf-ic">🏃</span><b>Fitness</b><small>Plan, breaks, calories</small></button><button type="button" class="cf-door" data-target="fitness-learn-short-page" style="background:linear-gradient(135deg,#f59e0b,#facc15,#fde68a);color:#1b0b3b"><span class="cf-open">OPEN</span><span class="cf-ic">🗣️</span><b>Learn</b><small>Coaches + languages</small></button><button type="button" class="cf-door" data-target="services" style="background:linear-gradient(135deg,#e11d48,#f97316,#facc15);color:#fff"><span class="cf-open">OPEN</span><span class="cf-ic">🎨</span><b>Design</b><small>£25 · £15 · £50</small></button><button type="button" class="cf-door" data-target="finds" style="background:linear-gradient(135deg,#7c3aed,#db2777,#fb923c);color:#fff"><span class="cf-open">OPEN</span><span class="cf-ic">🛍️</span><b>Finds & Clothing</b><small>Bargains + brand</small></button><button type="button" class="cf-door" data-target="news" style="background:linear-gradient(135deg,#0f766e,#0284c7,#6366f1);color:#fff"><span class="cf-open">OPEN</span><span class="cf-ic">📰</span><b>News & Weather</b><small>Today, checked</small></button><button type="button" class="cf-door" data-target="problem-board" style="background:linear-gradient(135deg,#334155,#7c3aed,#0ea5e9);color:#fff"><span class="cf-open">OPEN</span><span class="cf-ic">💼</span><b>Business Help</b><small>Tools + workflow</small></button><button type="button" class="cf-door" data-target="lottery" style="background:linear-gradient(135deg,#92400e,#d97706,#facc15);color:#1b0b3b"><span class="cf-open">OPEN</span><span class="cf-ic">🎟️</span><b>Lottery</b><small>Paper picks, settled</small></button><button type="button" class="cf-door" data-target="herbs" style="background:linear-gradient(135deg,#14532d,#16a34a,#2dd4bf);color:#fff"><span class="cf-open">OPEN</span><span class="cf-ic">🌿</span><b>Herbs</b><small>Body map, general info</small></button><button type="button" class="cf-door" data-target="join" style="background:linear-gradient(135deg,#be123c,#9333ea,#2563eb);color:#fff"><span class="cf-open">OPEN</span><span class="cf-ic">✉️</span><b>Join</b><small>Free list, no spam</small></button></div>
+<p style="max-width:980px;margin:26px auto 0;color:#cfc6f5;font-size:13px">Picks Free · Paid · Private stay separate. Paid contact is in the app only. Paper systems are labelled paper — no live trade, no customer money.</p>
+</section>
+<div id="cf-backbar"><button type="button" data-home>← Back to homepage</button><button type="button" class="cf-logo" data-home aria-label="LekeTrade home"><span style="color:#2ee6c8">L</span><span style="color:#7cc7ff">e</span><span style="color:#ffd54f">k</span><span style="color:#ff8fab">e</span><span style="color:#ffffff">T</span><span style="color:#8ce99a">r</span><span style="color:#c084fc">a</span><span style="color:#ffab7a">d</span><span style="color:#ffc94d">e</span></button></div>
+<script>
+(function(){document.body.classList.add('cf-front');
+function home(){document.body.classList.add('cf-front');window.scrollTo(0,0);}
+function openPage(id){document.body.classList.remove('cf-front');var el=document.getElementById(id);setTimeout(function(){if(el){el.scrollIntoView({behavior:'smooth',block:'start'});var t=el.querySelector('button,[tabindex]');}else window.scrollTo(0,0);},60);}
+document.querySelectorAll('[data-home]').forEach(function(b){b.addEventListener('click',home);});
+document.querySelectorAll('.cf-door,.cf-doorlink').forEach(function(b){b.addEventListener('click',function(){openPage(b.getAttribute('data-target'));});});
+var wm=document.querySelector('.v7bar .wm');if(wm){wm.style.cursor='pointer';wm.setAttribute('role','button');wm.setAttribute('aria-label','LekeTrade home');wm.addEventListener('click',home);}
+})();
+</script>
+
 <a class="skip-link" href="#main">Skip to content ↓</a>
 
 <!-- PAGE SWITCHER — each department its own page, in one home -->
