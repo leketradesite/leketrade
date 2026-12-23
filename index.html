@@ -1483,9 +1483,10 @@ h3 .lucide-icon{color:#ffcf3f}
 <!-- Fonts: Bricolage Grotesque + Manrope Latin subsets, SIL Open Font License 1.1; licence: fonts/LICENCES.txt --></head>
 <body>
 
-<!-- publish296 v331 coloured corporate front page (Abraham publish-is-a-go 23 Dec 2026) -->
+<!-- publish297 v332 house-door repair (Abraham publish-is-a-go 23 Dec 2026) -->
 <style>
 body.cf-front #page-home,body.cf-front .page-switcher{display:none!important}
+body.cf-page #cf-front{display:none!important}.cf-hidden{display:none!important}body.cf-page #page-home{display:block!important}body.cf-page .v9panel{display:block!important}
 #cf-front{min-height:100vh;background:radial-gradient(600px 400px at 15% 0%,rgba(45,212,191,.35),transparent 60%),radial-gradient(700px 500px at 85% 10%,rgba(236,72,153,.32),transparent 60%),radial-gradient(800px 600px at 50% 100%,rgba(124,58,237,.45),transparent 60%),#150838;color:#fff;font-family:inherit;padding:0 16px 48px;box-sizing:border-box}
 #cf-front *{box-sizing:border-box}
 .cf-nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:14px 4px;background:rgba(21,8,56,.92);backdrop-filter:blur(8px)}
@@ -1522,11 +1523,16 @@ body:not(.cf-front) #cf-backbar{display:flex}
 <div id="cf-backbar"><button type="button" data-home>← Back to homepage</button><button type="button" class="cf-logo" data-home aria-label="LekeTrade home"><span style="color:#2ee6c8">L</span><span style="color:#7cc7ff">e</span><span style="color:#ffd54f">k</span><span style="color:#ff8fab">e</span><span style="color:#ffffff">T</span><span style="color:#8ce99a">r</span><span style="color:#c084fc">a</span><span style="color:#ffab7a">d</span><span style="color:#ffc94d">e</span></button></div>
 <script>
 (function(){document.body.classList.add('cf-front');
-function home(){document.body.classList.add('cf-front');window.scrollTo(0,0);}
-function openPage(id){document.body.classList.remove('cf-front');var el=document.getElementById(id);setTimeout(function(){if(el){el.scrollIntoView({behavior:'smooth',block:'start'});var t=el.querySelector('button,[tabindex]');}else window.scrollTo(0,0);},60);}
+function restore(){document.querySelectorAll('.cf-hidden').forEach(function(e){e.classList.remove('cf-hidden');});document.querySelectorAll('[data-cf-opened]').forEach(function(e){e.removeAttribute('open');e.removeAttribute('data-cf-opened');});}
+function home(){restore();document.body.classList.remove('cf-page');document.body.classList.add('cf-front');window.scrollTo(0,0);}
+function openPage(id){var el=document.getElementById(id);if(!el)return;restore();document.body.classList.remove('cf-front');document.body.classList.add('cf-page');
+var node=el;while(node&&node!==document.body){if(node.tagName==='DETAILS'&&!node.open){node.open=true;node.setAttribute('data-cf-opened','1');}
+var parent=node.parentElement;if(!parent)break;Array.prototype.forEach.call(parent.children,function(child){if(child!==node&&child.id!=='cf-backbar'&&child.tagName!=='SCRIPT'&&child.tagName!=='STYLE')child.classList.add('cf-hidden');});node=parent;}
+el.classList.remove('cf-hidden');window.scrollTo(0,0);}
 document.querySelectorAll('[data-home]').forEach(function(b){b.addEventListener('click',home);});
 document.querySelectorAll('.cf-door,.cf-doorlink').forEach(function(b){b.addEventListener('click',function(){openPage(b.getAttribute('data-target'));});});
 var wm=document.querySelector('.v7bar .wm');if(wm){wm.style.cursor='pointer';wm.setAttribute('role','button');wm.setAttribute('aria-label','LekeTrade home');wm.addEventListener('click',home);}
+window.__cfOpen=openPage;window.__cfHome=home;
 })();
 </script>
 
