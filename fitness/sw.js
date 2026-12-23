@@ -3,7 +3,7 @@
    skipWaiting/clients.claim/deleted old caches and phones kept the old app.
    This worker activates immediately, deletes every old cache, and is
    network-first (no-store) for the app page and version.json. */
-const CACHE = "leke-app-v376";
+const CACHE = "leke-app-v377";
 self.addEventListener("install", (e) => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then((c) => c.add("./index.html")).catch(() => {}));
