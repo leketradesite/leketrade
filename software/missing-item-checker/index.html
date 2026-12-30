@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Missing Item Checker — SUMMUM X Software</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#0f172a;color:#f8fafc}main{max-width:760px;margin:auto;padding:24px}textarea{width:100%;min-height:130px;border-radius:12px;padding:12px;font-size:16px;box-sizing:border-box}button{background:#22c55e;border:0;padding:14px 22px;border-radius:12px;font-size:17px;font-weight:700;cursor:pointer;margin:4px 4px 4px 0;color:#052e16;min-height:48px}button:focus-visible,textarea:focus-visible{outline:3px solid #facc15;outline-offset:2px}.card{background:#1e293b;border-radius:16px;padding:18px;margin:16px 0}.pass{color:#4ade80}.fail{color:#f87171}small{color:#cbd5e1}label{font-weight:700;display:block;margin:14px 0 6px}</style></head>
+<body><main><h1>60-Second Missing Item Checker</h1>
+<p>Free · No sign-up · Nothing you paste leaves your browser. Paste the list of items that should be on a page, then paste the page itself. We name every expected item that is missing or only half there — so a page is never called complete while something on the list never landed.</p>
+<label for="exp">Expected items (one per line)</label>
+<textarea id="exp" aria-label="Expected items, one per line">Arsenal 1X @1.20
+Tottenham Hotspur 1X @1.56
+Genk 1X @1.40</textarea>
+<label for="page">Page text (paste the whole page)</label>
+<textarea id="page" aria-label="Page text">Free picks today: Arsenal 1X, Genk 1X. Tally 85W-15L.</textarea>
+<p><button id="run">Check for missing items</button> <button id="good" type="button">Try a complete page</button> <button id="bad" type="button">Try a page with a missing item</button></p>
+<div id="out" class="card" aria-live="polite">Your result will appear here.</div>
+<small>SUMMUM X Software · 29 Dec 2026 · Check only — it reads pasted words, it cannot see your live page, taps or colours, and it cannot add the missing item for you. A name present in the text is not proof the button behind it works. Charging closed.</small></main>
+<script>
+function norm(s){return String(s||'').toLowerCase().replace(/@\s*\d+(?:\.\d+)?/g,' ').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');}
+function checkMissing(expectedText,pageText){
+const expected=String(expectedText||'').split(/\n+/).map(x=>x.trim()).filter(Boolean);
+const page=norm(pageText);const pageWords=new Set(page.split(' ').filter(Boolean));
+const seen=new Map();const duplicates=[];
+for(const e of expected){const k=norm(e);if(seen.has(k))duplicates.push(e);seen.set(k,e);}
+const placeholders=expected.filter(e=>/\b(tbd|tbc|coming soon|placeholder|example|xxx|lorem)\b/i.test(e));
+const tooShort=expected.filter(e=>norm(e).length<3);
+const present=[],missing=[],partial=[];
+for(const e of expected){const k=norm(e);if(!k)continue;
+if((' '+page+' ').includes(' '+k+' ')||page===k){present.push(e);continue;}
+const words=k.split(' ').filter(w=>w.length>2);
+const hits=words.filter(w=>pageWords.has(w));
+if(words.length>1&&hits.length>=Math.ceil(words.length/2))partial.push(e);else missing.push(e);}
+const checks=[
+{name:'Expected list pasted',ok:expected.length>0,fix:'Paste the expected items first, one per line — without the list there is nothing to check the page against.'},
+{name:'Page text pasted',ok:page.length>0,fix:'Paste the whole page text — an empty paste cannot prove any item landed.'},
+{name:'Every expected item is on the page',ok:expected.length>0&&missing.length===0&&partial.length===0,fix:'Missing from the page: '+[...missing,...partial].join('; ')+'. Add each named item, then paste the page again and re-check before calling it complete.'},
+{name:'No item only half there',ok:partial.length===0,fix:'Only partly on the page (some words present, full item not): '+partial.join('; ')+'. Check whether it landed under a shortened or wrong name, and use one exact name everywhere.'},
+{name:'No duplicate expected items',ok:duplicates.length===0,fix:'The expected list repeats: '+duplicates.join('; ')+'. Remove the repeat so the count you check against is the real count.'},
+{name:'No placeholder expected items',ok:placeholders.length===0,fix:'Placeholder items cannot be checked as landed: '+placeholders.join('; ')+'. Replace each with the real item name or remove it from the list.'},
+{name:'Every expected item is specific enough to prove',ok:tooShort.length===0,fix:'Too short to prove it landed: '+tooShort.join('; ')+'. Name the full item, for example the full team or product name, not initials.'}];
+const passed=checks.filter(c=>c.ok).length;
+const verdict=!expected.length||!page.length?'EMPTY — paste the expected list and the page first'
+:passed===7?'COMPLETE — every expected item is on the page ('+present.length+'/'+expected.length+')'
+:'INCOMPLETE — '+present.length+'/'+expected.length+' expected items found; fix the lines below before calling it complete';
+return{expected:expected.length,present,missing,partial,duplicates,placeholders,checks,passed,score:passed+'/7',verdict,
+fixes:checks.filter(c=>!c.ok).map(c=>c.fix)};}
+if(typeof module!=='undefined')module.exports={checkMissing};
+if(typeof document!=='undefined'){const $=id=>document.getElementById(id);
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const run=()=>{const r=checkMissing($('exp').value,$('page').value);
+$('out').innerHTML='<strong class="'+(r.passed===7?'pass':'fail')+'">'+esc(r.verdict)+' ('+r.score+')</strong>'+
+'<p>'+r.present.length+' of '+r.expected+' expected item(s) found</p><ul>'+
+r.checks.map(c=>'<li class="'+(c.ok?'pass':'fail')+'">'+(c.ok?'✓ ':'✗ ')+esc(c.name)+'</li>').join('')+'</ul>'+
+(r.fixes.length?'<p>Copy-in fixes:</p><ul>'+r.fixes.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul>':'');};
+$('run').onclick=run;
+$('good').onclick=()=>{$('exp').value='Arsenal 1X @1.20\nTottenham Hotspur 1X @1.56';$('page').value='Free picks: Arsenal 1X and Tottenham Hotspur 1X. Tally shown.';run();};
+$('bad').onclick=()=>{$('exp').value='Arsenal 1X @1.20\nTottenham Hotspur 1X @1.56\nGenk 1X @1.40';$('page').value='Free picks today: Arsenal 1X, Genk 1X.';run();};run();}
+</script></body></html>
